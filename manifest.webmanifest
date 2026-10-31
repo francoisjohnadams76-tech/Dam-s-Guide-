@@ -1,0 +1,17 @@
+{
+  "name": "Dam's Guide",
+  "short_name": "Dam's Guide",
+  "description": "Jwenn lopital, lekòl, legliz, biznis, otèl ak lye istorik an Ayiti.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f1f5fb",
+  "theme_color": "#1740b8",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
