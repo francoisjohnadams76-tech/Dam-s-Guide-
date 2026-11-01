@@ -78,6 +78,13 @@ const T = {
     search_res: "{n} rezilta pou “{q}”, pi pre a anlè.", search_none: "Pa gen rezilta. Eseye yon lòt mo.",
     min: "min", hr: "è", skip: "Sote",
     ask1: "Kikote ou ye?", ask2: "Ki kote ou vle ale?", ask3: "Kisa ou vle dekouvri?",
+    ch_title: "Asistan Dam's Guide", ch_ph: "Poze yon kesyon...", ch_send: "Voye",
+    ch_hi: "Bonjou! Mwen se asistan Dam's Guide. Mande m pou kote ki nan app la: lopital, lekòl, otèl, legliz... nan yon komin oswa toupre w.",
+    ch_help: "Mwen ka jwenn lopital, lekòl, inivèsite, legliz, otèl, restoran, biznis ak lye istorik. Egzanp: “lopital Delmas”, “lekòl prive pre mwen”, “otèl Kap Ayisyen”. Mwen reponn sèlman ak sa ki nan app la.",
+    ch_found: "Mwen jwenn {n} {what}{where}. Men {k} ki pi pre w:", ch_none: "Mwen pa jwenn {what}{where} nan app la pou kounye a. Eseye yon lòt komin oswa yon lòt kategori.",
+    ch_count: "Gen {n} {what}{where} nan app la.", ch_owner: "Pwopriyetè app la: {name}. Telefòn: {tel}. Imèl: {email}.",
+    ch_thanks: "Pa dekwa! Si ou bezwen lòt bagay, mande m.", ch_fallback: "Mwen pa konprann kesyon an. Eseye: “lopital Delmas”, “lekòl prive pre mwen” oswa “otèl Kap Ayisyen”.",
+    ch_in: "nan", ch_places: "kote", ch_byname: "Men sa mwen jwenn:", ch_s1: "Lopital pre mwen", ch_s2: "Lekòl prive Delmas", ch_s3: "Otèl Cap-Haïtien", ch_s4: "Kontak pwopriyetè",
     tip_q: "Ki kalite {c} ou vle?", tip_leta: "Leta", tip_prive: "Prive", tip_all: "Tout", tip_hint: "Chwazi Leta oswa Prive, oswa wè tout yo.", maps: "Wout sou kat", gps_upd: "Mete GPS ajou", gps_src: "pa GPS", gps_city: "vil chwazi",
     gate_title: "Konekte pou kontinye", gate_text: "Dam's Guide se pou itilizatè ki gen kont. Konekte ak Google, epi tann apwobasyon.",
     gate_btn: "Kontinye ak Google", gate_priv: "Nou sove imèl ak non Google ou sèlman pou jere aksè a app la.",
@@ -108,6 +115,13 @@ const T = {
     search_res: "{n} résultats pour « {q} », du plus proche au plus loin.", search_none: "Aucun résultat. Essayez un autre mot.",
     min: "min", hr: "h", skip: "Passer",
     ask1: "Où êtes-vous ?", ask2: "Où voulez-vous aller ?", ask3: "Que voulez-vous découvrir ?",
+    ch_title: "Assistant Dam's Guide", ch_ph: "Posez une question...", ch_send: "Envoyer",
+    ch_hi: "Bonjour ! Je suis l'assistant de Dam's Guide. Demandez-moi les lieux de l'application : hôpitaux, écoles, hôtels, églises... dans une commune ou près de vous.",
+    ch_help: "Je peux trouver des hôpitaux, écoles, universités, églises, hôtels, restaurants, commerces et lieux historiques. Exemples : « hôpital Delmas », « école privée près de moi », « hôtel Cap-Haïtien ». Je réponds uniquement avec ce qui est dans l'application.",
+    ch_found: "J'ai trouvé {n} {what}{where}. Voici les {k} plus proches de vous :", ch_none: "Je ne trouve pas de {what}{where} dans l'application pour l'instant. Essayez une autre commune ou catégorie.",
+    ch_count: "Il y a {n} {what}{where} dans l'application.", ch_owner: "Propriétaire de l'application : {name}. Téléphone : {tel}. E-mail : {email}.",
+    ch_thanks: "Avec plaisir ! Si vous avez besoin d'autre chose, demandez-moi.", ch_fallback: "Je n'ai pas compris la question. Essayez : « hôpital Delmas », « école privée près de moi » ou « hôtel Cap-Haïtien ».",
+    ch_in: "à", ch_places: "lieux", ch_byname: "Voici ce que j'ai trouvé :", ch_s1: "Hôpital près de moi", ch_s2: "École privée Delmas", ch_s3: "Hôtel Cap-Haïtien", ch_s4: "Contact du propriétaire",
     tip_q: "Quel type de {c} ?", tip_leta: "Public", tip_prive: "Privé", tip_all: "Tout", tip_hint: "Choisissez Public ou Privé, ou voyez tout.", maps: "Itinéraire sur la carte", gps_upd: "Actualiser le GPS", gps_src: "par GPS", gps_city: "ville choisie",
     gate_title: "Connectez-vous pour continuer", gate_text: "Dam's Guide est réservé aux utilisateurs ayant un compte. Connectez-vous avec Google, puis attendez l'approbation.",
     gate_btn: "Continuer avec Google", gate_priv: "Nous gardons uniquement votre e-mail et votre nom Google pour gérer l'accès à l'application.",
@@ -138,6 +152,13 @@ const T = {
     search_res: "{n} results for “{q}”, nearest first.", search_none: "No results. Try another word.",
     min: "min", hr: "h", skip: "Skip",
     ask1: "Where are you?", ask2: "Where do you want to go?", ask3: "What do you want to discover?",
+    ch_title: "Dam's Guide assistant", ch_ph: "Ask a question...", ch_send: "Send",
+    ch_hi: "Hello! I'm the Dam's Guide assistant. Ask me about places in the app: hospitals, schools, hotels, churches... in a commune or near you.",
+    ch_help: "I can find hospitals, schools, universities, churches, hotels, restaurants, businesses and historic sites. Examples: “hospital Delmas”, “private school near me”, “hotel Cap-Haïtien”. I only answer with what is in the app.",
+    ch_found: "I found {n} {what}{where}. Here are the {k} nearest to you:", ch_none: "I can't find any {what}{where} in the app yet. Try another commune or category.",
+    ch_count: "There are {n} {what}{where} in the app.", ch_owner: "App owner: {name}. Phone: {tel}. Email: {email}.",
+    ch_thanks: "You're welcome! Ask me if you need anything else.", ch_fallback: "I didn't understand the question. Try: “hospital Delmas”, “private school near me” or “hotel Cap-Haïtien”.",
+    ch_in: "in", ch_places: "places", ch_byname: "Here is what I found:", ch_s1: "Hospital near me", ch_s2: "Private school Delmas", ch_s3: "Hotel Cap-Haïtien", ch_s4: "Owner contact",
     tip_q: "Which kind of {c}?", tip_leta: "Public", tip_prive: "Private", tip_all: "All", tip_hint: "Choose Public or Private, or see all.", maps: "Route on map", gps_upd: "Update GPS", gps_src: "by GPS", gps_city: "chosen town",
     gate_title: "Sign in to continue", gate_text: "Dam's Guide is for users with an account. Sign in with Google, then wait for approval.",
     gate_btn: "Continue with Google", gate_priv: "We only keep your Google email and name to manage access to the app.",
@@ -155,7 +176,7 @@ const SPLASH = [
 const state = {
   lang: "ht", view: "home", cat: null, tip: null, dep: null, commune: null, dcat: "all", q: "", lq: "", pos: null, open: null,
   online: navigator.onLine !== false, locMsg: "", locBusy: false, tried: false,
-  stage: "splash", authReady: false, user: null, status: null, gateMsg: "",
+  chat: [], chatOpen: false, stage: "splash", authReady: false, user: null, status: null, gateMsg: "",
   places: [], users: [], edit: null, confirmDel: null
 };
 const $ = (id) => document.getElementById(id);
@@ -189,6 +210,7 @@ const I = {
   ist: '<path d="M3 20h18M5 20V10M9.7 20V10M14.3 20V10M19 20V10M3 9l9-6 9 6z"/>',
   uni: '<path d="M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5M22 9v6"/>',
   res: '<path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10"/>',
+  chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/>',
   back: '<path d="M15 5l-7 7 7 7"/>',
   right: '<path d="M9 5l7 7-7 7"/>',
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
@@ -432,7 +454,7 @@ function buildAdmin() {
     '<div><label for="f_com">Komin</label><select id="f_com"></select></div>' +
     '<div class="two"><div><label for="f_lat">Latitid</label><input id="f_lat" type="text" inputmode="decimal" placeholder="18.5413"></div>' +
     '<div><label for="f_lng">Lonjitid</label><input id="f_lng" type="text" inputmode="decimal" placeholder="-72.3390"></div></div>' +
-    '<button class="sbtn" type="button" id="f_gps">Itilize pozisyon mwen kounye a</button>' +
+    '<div class="acts"><button class="sbtn" type="button" id="f_geo">Chèche pozisyon otomatikman</button><button class="sbtn" type="button" id="f_gps">Itilize pozisyon mwen kounye a</button></div>' +
     '<div><label for="f_resp">Responsab</label><input id="f_resp" type="text"></div>' +
     '<div class="two"><div><label for="f_tel">Telefòn</label><input id="f_tel" type="text" inputmode="tel"></div>' +
     '<div><label for="f_color">Koulè bilding lan</label><input id="f_color" type="text"></div></div>' +
@@ -442,7 +464,7 @@ function buildAdmin() {
     '<p class="note" id="f_msg"></p></form>' +
     '<p class="sec">Ajoute plizyè kote ansanm</p>' +
     '<div class="card form"><p class="note">Yon liy pou chak kote:<br>Non | kategori | komin | depatman | lat, lng | responsab | telefòn | koulè | adrès | leta oswa prive<br>Egzanp: Lekòl Nasyonal | lekòl | Hinche | Centre | 19.15, -72.01 | Jan Pyè | +509 3000 0000 | jòn | Rit Prensipal | leta</p>' +
-    '<textarea id="impText" rows="6" aria-label="Lis kote yo"></textarea><button class="btn" type="button" id="impBtn">Enpòte</button><p class="note" id="impMsg"></p></div>' +
+    '<textarea id="impText" rows="6" aria-label="Lis kote yo"></textarea><label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="impGeo" style="width:auto"> Chèche GPS egzak otomatikman (1 liy chak segonn, bezwen entènèt)</label><button class="btn" type="button" id="impBtn">Enpòte</button><p class="note" id="impMsg"></p></div>' +
     '<p class="sec">Kote anrejistre (<span id="admCount">0</span>)</p><div class="list" id="admPlaces"></div>';
   fillCommune("ouest");
 }
@@ -487,6 +509,34 @@ function coordError(c) {
   return "";
 }
 function setMsg(id, text, bad) { const el = $(id); if (el) { el.textContent = text; el.className = "note " + (bad ? "msg-bad" : "msg-ok"); } }
+
+/* Rechèch pozisyon otomatik (OpenStreetMap / Nominatim, gratis). Li bezwen entènèt. */
+async function geocode(q, near) {
+  try {
+    const r = await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=3&countrycodes=ht&accept-language=fr&q=" + encodeURIComponent(q), { headers: { Accept: "application/json" } });
+    if (!r.ok) return null;
+    const list = await r.json();
+    for (const x of list) {
+      const c = { lat: parseFloat(x.lat), lng: parseFloat(x.lon), name: x.display_name };
+      if (coordError(c)) continue;
+      if (near && haversine(near, c) > 40) continue;
+      return c;
+    }
+  } catch (e) {}
+  return null;
+}
+const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
+async function geoForm() {
+  const name = $("f_name").value.trim();
+  if (!name) { setMsg("f_msg", "Ekri non kote a anvan.", true); return; }
+  if (!navigator.onLine) { setMsg("f_msg", "Ou bezwen entènèt pou rechèch sa a.", true); return; }
+  setMsg("f_msg", "Y ap chèche pozisyon...", false);
+  const com = $("f_com").value, dep = depById($("f_dep").value).n;
+  let c = await geocode(name + ", " + com + ", " + dep + ", Haiti");
+  if (!c) { await sleep(1100); c = await geocode(name + ", " + com + ", Haiti"); }
+  if (c) { $("f_lat").value = c.lat.toFixed(6); $("f_lng").value = c.lng.toFixed(6); setMsg("f_msg", "Jwenn: " + c.name + ". Verifye si se bon kote a anvan ou sove.", false); return; }
+  setMsg("f_msg", "Pa jwenn kote sa a sou kat la. Eseye yon lòt non, oswa itilize GPS la lè ou la.", true);
+}
 
 async function savePlace() {
   const v = (id) => $(id).value.trim();
@@ -543,13 +593,35 @@ function parseImport(text) {
     const commune = COMM[dep.id].filter((c) => norm(c) === norm(comF))[0] || comF || chefLieu(dep.id);
     const c = parseLatLng(f[4] || "", "");
     const ce = coordError(c);
-    if (ce) { errors.push("Liy " + (i + 1) + ": " + ce); return; }
-    rows.push({ name: nm, cat: cat, dep: dep.id, commune: commune, lat: c.lat, lng: c.lng, resp: f[5] || "", tel: f[6] || "", color: f[7] || "", adr: f[8] || "", tip: TIP_CATS.indexOf(cat) !== -1 ? (/prive|private/.test(norm(f[9] || "")) ? "prive" : /leta|public|etat/.test(norm(f[9] || "")) ? "leta" : "") : "" });
+    const blank = !(f[4] || "").trim();
+    if (ce && !blank) { errors.push("Liy " + (i + 1) + ": " + ce); return; }
+    rows.push({ blank: blank, approx: /apwoksimatif/.test(f[8] || ""), name: nm, cat: cat, dep: dep.id, commune: commune, lat: c.lat, lng: c.lng, resp: f[5] || "", tel: f[6] || "", color: f[7] || "", adr: f[8] || "", tip: TIP_CATS.indexOf(cat) !== -1 ? (/prive|private/.test(norm(f[9] || "")) ? "prive" : /leta|public|etat/.test(norm(f[9] || "")) ? "leta" : "") : "" });
   });
   return { rows: rows, errors: errors };
 }
 async function runImport() {
   const r = parseImport($("impText").value);
+  if ($("impGeo") && $("impGeo").checked && r.rows.length) {
+    if (!navigator.onLine) { setMsg("impMsg", "Ou bezwen entènèt pou rechèch GPS la.", true); return; }
+    const keep = [];
+    for (let i = 0; i < r.rows.length; i++) {
+      const row = r.rows[i];
+      if (row.blank || row.approx) {
+        setMsg("impMsg", "Y ap chèche GPS " + (i + 1) + " / " + r.rows.length + "...", false);
+        const near = row.blank ? null : { lat: row.lat, lng: row.lng };
+        const c = await geocode(row.name + ", " + row.commune + ", Haiti", near);
+        await sleep(1100);
+        if (c) { row.lat = c.lat; row.lng = c.lng; row.adr = (row.adr || "").replace(/\s*\(pozisyon apwoksimatif\)/, ""); row.blank = false; }
+        else if (row.blank) { r.errors.push(row.name + ": GPS pa jwenn."); continue; }
+      }
+      keep.push(row);
+    }
+    r.rows = keep;
+  } else {
+    const nb = r.rows.filter((x) => x.blank).length;
+    if (nb) { r.rows = r.rows.filter((x) => !x.blank); r.errors.push(nb + " liy san GPS pa enpòte (make kare a pou chèche GPS otomatikman)."); }
+  }
+  r.rows.forEach((x) => { delete x.blank; delete x.approx; });
   if (!r.rows.length) { setMsg("impMsg", r.errors.length ? r.errors.join(" ") : "Pa gen anyen pou enpòte.", true); return; }
   try {
     for (let i = 0; i < r.rows.length; i += 400) {
@@ -561,6 +633,87 @@ async function runImport() {
     setMsg("impMsg", r.rows.length + " kote ajoute." + (r.errors.length ? " " + r.errors.length + " erè: " + r.errors.join(" ") : ""), r.errors.length > 0);
   } catch (e) { setMsg("impMsg", "Erè: " + (e.code || e.message), true); }
 }
+
+
+/* ---------- chatbot gratis (san AI): li reponn sèlman ak done app la ---------- */
+const CHAT_CAT = [
+  ["uni", /\b(inivesite|universite|university|fakilte|faculte)\b/], ["lek", /\b(lekol|ecole|ecoles|school|schools|lise|college)\b/],
+  ["hop", /\b(lopital|hopital|hopitaux|hospital|hospitals|klinik|clinique|medikal)\b/], ["leg", /\b(legliz|eglise|eglises|church|churches|katedral|cathedrale|kapel|chapelle)\b/],
+  ["otl", /\b(otel|hotel|hotels|loje|motel)\b/], ["res", /\b(restoran|restaurant|restaurants|resto|manje|kafe|cafe|food)\b/],
+  ["ist", /\b(istorik|historique|historic|sitadel|citadelle|mize|musee|museum|monimen|fort)\b/], ["biz", /\b(biznis|magazen|boutik|commerce|commerces|magasin|store|stores|shop|business|mache|market)\b/]
+];
+const CHAT_ALIAS = { "potoprens": "Port-au-Prince", "port au prince": "Port-au-Prince", "kap ayisyen": "Cap-Haïtien", "kap": "Cap-Haïtien", "cap haitien": "Cap-Haïtien", "okay": "Les Cayes", "jeremi": "Jérémie", "jakmel": "Jacmel", "gonayiv": "Gonaïves", "sen mak": "Saint-Marc", "mibelas": "Mirebalais", "petyonvil": "Pétion-Ville", "petion ville": "Pétion-Ville", "wanament": "Ouanaminthe", "miragwan": "Miragoâne", "hinch": "Hinche", "leogan": "Léogâne" };
+const wordsOf = (s) => " " + norm(s).replace(/[^a-z0-9]+/g, " ").trim() + " ";
+function chatFindCommune(w) {
+  let best = null;
+  const all = [];
+  Object.keys(COMM).forEach((d) => COMM[d].forEach((c) => all.push({ n: c, dep: d, k: wordsOf(c) })));
+  Object.keys(CHAT_ALIAS).forEach((al) => { const c = all.filter((x) => x.n === CHAT_ALIAS[al])[0]; if (c) all.push({ n: c.n, dep: c.dep, k: wordsOf(al) }); });
+  all.forEach((x) => { if (w.indexOf(x.k) !== -1 && (!best || x.k.length > best.k.length)) best = x; });
+  return best;
+}
+function chatFindDep(w) {
+  let best = null;
+  DEPS.forEach((d) => { const k = wordsOf(d.n); if (w.indexOf(k) !== -1 && (!best || k.length > best.k.length)) best = { d: d, k: k }; });
+  return best ? best.d : null;
+}
+function chatAnswer(q) {
+  const n = norm(q), w = wordsOf(q);
+  if (/\b(mesi|merci|thanks|thank)\b/.test(n)) return { text: t("ch_thanks") };
+  if (/^(bonjou|bonswa|alo|salut|hello|hi|hey|bonjour|bonsoir)\b/.test(n)) return { text: t("ch_hi") };
+  let cat = ""; CHAT_CAT.forEach((c) => { if (!cat && c[1].test(n)) cat = c[0]; });
+  if (!cat && /\b(ede|help|aide|kisa ou ka|what can)\b/.test(n)) return { text: t("ch_help") };
+  if (!cat && /(kontak|contact|pwopriyete|proprietaire|owner|telefon|phone|imel|email|nimewo)/.test(n)) return { text: t("ch_owner", { name: OWNER.name, tel: OWNER.tel, email: OWNER.email }) };
+  const tip = TIP_CATS.indexOf(cat) !== -1 || !cat ? (/\b(prive|prives|privee|private)\b/.test(n) ? "prive" : /\b(leta|public|publique|etat|state)\b/.test(n) ? "leta" : "") : "";
+  const cm = chatFindCommune(w), dep = cm ? depById(cm.dep) : chatFindDep(w);
+  const near = /(pre mwen|pi pre|toupre|pres de moi|pres d ici|pres de|proche|near|nearby|closest|nearest)/.test(n);
+  const count = /\b(konbyen|combien|how many)\b/.test(n);
+  const stop0 = /^(ki|kote|gen|yon|nan|pou|the|les|des|une|est|ou|sa|mwen|pre|pi|near|konbyen|combien|many|how|prive|private|privee|leta|public|publique|etat|state|moi|pres|de|du|la|le|un|in|at|to|of|and|ak|epi)$/;
+  const rest = n.replace(/[^a-z0-9]+/g, " ").split(" ").filter((x) => x.length >= 3 && !stop0.test(x) && !CHAT_CAT.some((c) => c[1].test(x)));
+  if (!cm && !dep && rest.length) {
+    const sc0 = state.places.map((p) => { const hay = wordsOf(p.name); return { p: p, s: rest.filter((x) => hay.indexOf(" " + x) !== -1).length }; }).filter((x) => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 5);
+    if (sc0.length) { const l0 = sortByDist(sc0.map((x) => x.p)); return { text: t("ch_byname"), ids: l0.map((p) => p.id) }; }
+  }
+  if (cat || cm || dep || near) {
+    let list = state.places.filter((p) => (!cat || p.cat === cat) && (!tip || p.tip === tip) && (!cm || (p.commune === cm.n && p.dep === cm.dep)) && (!cm && dep ? p.dep === dep.id : true));
+    const what = (cat ? t("c_" + cat).toLowerCase() : t("ch_places")) + (tip ? " " + t("tip_" + tip).toLowerCase() : "");
+    const where = cm ? " " + t("ch_in") + " " + cm.n : dep ? " " + t("ch_in") + " " + dep.n : "";
+    if (!list.length) return { text: t("ch_none", { what: what, where: where }) };
+    if (count) return { text: t("ch_count", { n: list.length, what: what, where: where }) };
+    list = sortByDist(list).slice(0, 5);
+    return { text: t("ch_found", { n: state.places.filter((p) => list.length && (!cat || p.cat === cat) && (!tip || p.tip === tip) && (!cm || (p.commune === cm.n && p.dep === cm.dep)) && (!cm && dep ? p.dep === dep.id : true)).length, what: what, where: where, k: list.length }), ids: list.map((p) => p.id) };
+  }
+  const stop = /^(ki|kote|gen|yon|nan|pou|the|les|des|une|est|ou|sa|mwen)$/;
+  const ws = n.replace(/[^a-z0-9]+/g, " ").split(" ").filter((x) => x.length >= 3 && !stop.test(x));
+  if (ws.length) {
+    const sc = state.places.map((p) => { const hay = wordsOf(p.name + " " + (p.adr || "")); return { p: p, s: ws.filter((x) => hay.indexOf(" " + x) !== -1).length }; }).filter((x) => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 5);
+    if (sc.length) { const l = sortByDist(sc.map((x) => x.p)); return { text: t("ch_byname"), ids: l.map((p) => p.id) }; }
+  }
+  return { text: t("ch_fallback") };
+}
+function renderChat() {
+  $("chatTitle").textContent = t("ch_title");
+  $("chatIn").placeholder = t("ch_ph");
+  $("chatSend").textContent = t("ch_send");
+  $("chatChips").innerHTML = ["ch_s1", "ch_s2", "ch_s3", "ch_s4"].map((k) => '<button class="chip" type="button" data-chat="' + esc(t(k)) + '">' + esc(t(k)) + "</button>").join("");
+  if (!state.chat.length) state.chat.push({ r: "b", text: t("ch_hi") });
+  $("chatLog").innerHTML = state.chat.map((m) => {
+    let h = '<div class="msg ' + m.r + '">' + esc(m.text);
+    (m.ids || []).forEach((id) => { const p = findPlace(id); if (p) { p.km = road(p); h += '<button class="cplace" type="button" data-open="' + esc(id) + '"><b>' + esc(p.name) + "</b><small>" + esc(p.commune) + " · " + esc(depById(p.dep).n) + " · " + fmtDist(p.km) + "</small></button>"; } });
+    return h + "</div>";
+  }).join("");
+  $("chatLog").scrollTop = $("chatLog").scrollHeight;
+}
+function chatSend(text) {
+  text = String(text || "").trim(); if (!text) return;
+  state.chat.push({ r: "u", text: text });
+  const a = chatAnswer(text);
+  state.chat.push({ r: "b", text: a.text, ids: a.ids });
+  $("chatIn").value = "";
+  renderChat();
+}
+function openChat() { state.chatOpen = true; $("chat").hidden = false; renderChat(); }
+function closeChat() { state.chatOpen = false; $("chat").hidden = true; }
 
 /* ---------- render prensipal ---------- */
 function render() {
@@ -579,6 +732,7 @@ function render() {
   else renderInfo();
   renderNav();
   renderSheet();
+  if (state.chatOpen) renderChat();
 }
 
 /* ---------- gate: login / apwobasyon ---------- */
@@ -609,6 +763,7 @@ function route() {
   const ok = !!state.user && state.status === "approved";
   $("app").hidden = !ok;
   $("gate").hidden = ok;
+  if (!ok) closeChat();
   if (ok) { render(); if (!state.tried && state.online && navigator.geolocation) locate(); } else renderGate();
 }
 
@@ -813,10 +968,15 @@ document.addEventListener("click", (e) => {
     }, () => setMsg("f_msg", "GPS la pa disponib. Tape pozisyon an ak men.", true), { enableHighAccuracy: true, timeout: 10000 });
     return;
   }
+  if (tg.closest("#chatFab")) { openChat(); return; }
+  if (tg.closest("[data-chatclose]")) { closeChat(); return; }
+  if ((el = tg.closest("[data-chat]"))) { chatSend(el.getAttribute("data-chat")); return; }
+  if (tg.closest("#f_geo")) { geoForm(); return; }
   if (tg.closest("#f_cancel")) { resetForm(false); return; }
   if (tg.closest("#impBtn")) { runImport(); return; }
 });
-document.addEventListener("submit", (e) => { if (e.target.id === "plForm") { e.preventDefault(); savePlace(); } });
+document.addEventListener("submit", (e) => {
+  if (e.target.id === "chatForm") { e.preventDefault(); chatSend($("chatIn").value); return; } if (e.target.id === "plForm") { e.preventDefault(); savePlace(); } });
 document.addEventListener("change", (e) => {
   if (e.target.id === "citySel" && e.target.value) { setCity(e.target.value); state.locMsg = ""; render(); }
   if (e.target.id === "f_dep") fillCommune(e.target.value);

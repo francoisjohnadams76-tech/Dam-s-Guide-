@@ -1,6 +1,6 @@
 // Dam's Guide: kache fichye yo pou app la mache san entènèt.
 // Li eseye entènèt la anvan (pou nouvèl vèsyon parèt vit), epi li itilize kopi sou telefòn lan si pa gen entènèt.
-var CACHE = "dams-guide-v6";
+var CACHE = "dams-guide-v8";
 var FILES = ["./", "./index.html", "./manifest.webmanifest", "./app.js", "./icon-192.png"];
 
 self.addEventListener("install", function (e) {
@@ -15,6 +15,7 @@ self.addEventListener("activate", function (e) {
 });
 self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET") return;
+  if (e.request.url.indexOf("nominatim.openstreetmap.org") !== -1) return;
   e.respondWith(
     fetch(e.request).then(function (res) {
       var copy = res.clone();

@@ -241,6 +241,22 @@ h1, h2, h3 { text-wrap: balance; }
   .place, .tile, .dep-row, .imgtile { animation: rise 0.22s ease both; }
   @keyframes rise { from { opacity: 0.4; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 }
+
+#sheet { z-index: 30 !important; }
+.fab { position: fixed; right: 14px; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 15; width: 56px; height: 56px; border-radius: 50%; border: 0; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.28); }
+#chat { position: fixed; inset: 0; z-index: 25; background: var(--bg); color: var(--ink); display: flex; flex-direction: column; }
+#chat[hidden] { display: none; }
+.chat-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; padding-top: calc(12px + env(safe-area-inset-top)); border-bottom: 1px solid var(--line); background: var(--surface); }
+.chat-head b { font-size: 17px; }
+#chatLog { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.msg { max-width: 86%; padding: 10px 13px; border-radius: 16px; line-height: 1.4; white-space: pre-wrap; }
+.msg.b { align-self: flex-start; background: var(--surface); border: 1px solid var(--line); }
+.msg.u { align-self: flex-end; background: var(--accent); color: var(--accent-ink); }
+.cplace { display: block; width: 100%; text-align: left; margin-top: 8px; background: var(--accent-soft); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; font: inherit; }
+.cplace small { display: block; color: var(--muted); }
+.chat-chips { display: flex; gap: 8px; overflow-x: auto; padding: 6px 14px; scrollbar-width: none; }
+#chatForm { display: flex; gap: 8px; padding: 10px 14px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); }
+#chatForm input { flex: 1; height: 46px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; padding: 0 12px; min-width: 0; }
 </style>
 </head>
 <body>
@@ -319,6 +335,13 @@ h1, h2, h3 { text-wrap: balance; }
     <div class="view" id="v-search" hidden></div>
   </main>
   <nav class="nav" id="nav"></nav>
+  <button class="fab" id="chatFab" type="button" aria-label="Chatbot"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></svg></button>
+  <div id="chat" hidden role="dialog" aria-modal="true">
+    <div class="chat-head"><b id="chatTitle"></b><button class="icon-btn" type="button" data-chatclose="1" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div id="chatLog" aria-live="polite"></div>
+    <div class="chat-chips" id="chatChips"></div>
+    <form id="chatForm" autocomplete="off"><input id="chatIn" type="text" enterkeyhint="send"><button class="btn" type="submit" id="chatSend"></button></form>
+  </div>
 </section>
 
 <div id="sheet" hidden role="dialog" aria-modal="true">
