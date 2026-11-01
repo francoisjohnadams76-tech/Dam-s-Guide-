@@ -78,10 +78,12 @@ const T = {
     search_res: "{n} rezilta pou “{q}”, pi pre a anlè.", search_none: "Pa gen rezilta. Eseye yon lòt mo.",
     min: "min", hr: "è", skip: "Sote",
     ask1: "Kikote ou ye?", ask2: "Ki kote ou vle ale?", ask3: "Kisa ou vle dekouvri?",
+    live_busy: "Y ap chèche sou kat OpenStreetMap...", live_title: "Sou kat la (OpenStreetMap)", live_none: "Mwen pa jwenn anyen sou kat la pou zòn sa a.", live_note: "Done: © OpenStreetMap contributors", live_more: "Wè plis kote sou kat la",
+    reg_review: "Verifye enfòmasyon yo", reg_confirm: "Konfime ak voye", reg_edit: "Modifye", reg_opt: "(opsyonèl)", reg_check: "Verifye",
     reg_add: "Ajoute yon biznis", reg_title: "Ajoute yon biznis", reg_left: "Ou gen {n} demand ki rete.", reg_full: "Ou fin itilize 3 demand ou yo. Kontakte administratè a pou plis.",
     reg_s1: "Ki sèvis ou vle enskri?", reg_s2: "Kote li ye?", reg_s3: "Enfòmasyon yo", reg_next: "Kontinye", reg_back: "Retounen", lbl_name: "Non", lbl_adr: "Adrès", lbl_tel: "Nimewo telefòn", lbl_resp: "Non responsab",
-    lbl_st: "Leta oswa prive", lbl_photo: "Foto", lbl_gps: "Pozisyon GPS (opsyonèl)", reg_gps_btn: "Itilize pozisyon mwen", reg_submit: "Soumèt",
-    reg_need: "Ranpli tout chan obligatwa yo: non, adrès, telefòn, responsab, leta/prive ak foto.", reg_done: "Mèsi! Demann ou an voye. Administratè a ap verifye l anvan li parèt nan app la.",
+    lbl_st: "Leta oswa prive", lbl_photo: "Foto", reg_submit: "Soumèt",
+    reg_need: "Ranpli non, adrès ak responsab (epi leta/prive pou lekòl ak inivèsite, restoran/bar pou restoran).", reg_done: "Mèsi! Demann ou an voye. Administratè a ap verifye l anvan li parèt nan app la.",
     reg_err: "Erè pandan voye a. Verifye entènèt la epi eseye ankò.", reg_mine: "Demann ou yo", st_pending: "An atant", st_approved: "Apwouve", st_rejected: "Rejte", reg_sub: "Restoran, bar oswa tou de",
     sub_restoran: "Restoran", sub_bar: "Bar", sub_both: "Restoran ak Bar", reg_close: "Fèmen", reg_offline: "Ou bezwen entènèt pou voye demann nan.", no_pos: "Pozisyon poko disponib pou kote sa a.",
     tip_restoran: "Restoran", tip_bar: "Bar", tip_q_res: "Restoran oswa bar?", tip_hint_res: "Chwazi Restoran oswa Bar, oswa wè tout yo.", st_label: "Estati",
@@ -122,10 +124,12 @@ const T = {
     search_res: "{n} résultats pour « {q} », du plus proche au plus loin.", search_none: "Aucun résultat. Essayez un autre mot.",
     min: "min", hr: "h", skip: "Passer",
     ask1: "Où êtes-vous ?", ask2: "Où voulez-vous aller ?", ask3: "Que voulez-vous découvrir ?",
+    live_busy: "Recherche sur la carte OpenStreetMap...", live_title: "Sur la carte (OpenStreetMap)", live_none: "Je ne trouve rien sur la carte pour cette zone.", live_note: "Données : © contributeurs OpenStreetMap", live_more: "Voir plus de lieux sur la carte",
+    reg_review: "Vérifiez les informations", reg_confirm: "Confirmer et envoyer", reg_edit: "Modifier", reg_opt: "(facultatif)", reg_check: "Vérifier",
     reg_add: "Ajouter une entreprise", reg_title: "Ajouter une entreprise", reg_left: "Il vous reste {n} demande(s).", reg_full: "Vous avez utilisé vos 3 demandes. Contactez l'administrateur pour en avoir plus.",
     reg_s1: "Quel service voulez-vous enregistrer ?", reg_s2: "Où se trouve-t-il ?", reg_s3: "Informations", reg_next: "Continuer", reg_back: "Retour", lbl_name: "Nom", lbl_adr: "Adresse", lbl_tel: "Numéro de téléphone", lbl_resp: "Nom du responsable",
-    lbl_st: "Public ou privé", lbl_photo: "Photo", lbl_gps: "Position GPS (facultatif)", reg_gps_btn: "Utiliser ma position", reg_submit: "Soumettre",
-    reg_need: "Remplissez tous les champs obligatoires : nom, adresse, téléphone, responsable, public/privé et photo.", reg_done: "Merci ! Votre demande est envoyée. L'administrateur la vérifiera avant qu'elle apparaisse dans l'application.",
+    lbl_st: "Public ou privé", lbl_photo: "Photo", reg_submit: "Soumettre",
+    reg_need: "Remplissez nom, adresse et responsable (et public/privé pour écoles et universités, restaurant/bar pour restaurants).", reg_done: "Merci ! Votre demande est envoyée. L'administrateur la vérifiera avant qu'elle apparaisse dans l'application.",
     reg_err: "Erreur d'envoi. Vérifiez Internet et réessayez.", reg_mine: "Vos demandes", st_pending: "En attente", st_approved: "Approuvée", st_rejected: "Refusée", reg_sub: "Restaurant, bar ou les deux",
     sub_restoran: "Restaurant", sub_bar: "Bar", sub_both: "Restaurant et bar", reg_close: "Fermer", reg_offline: "Il faut Internet pour envoyer la demande.", no_pos: "Position pas encore disponible pour ce lieu.",
     tip_restoran: "Restaurant", tip_bar: "Bar", tip_q_res: "Restaurant ou bar ?", tip_hint_res: "Choisissez Restaurant ou Bar, ou voyez tout.", st_label: "Statut",
@@ -166,10 +170,12 @@ const T = {
     search_res: "{n} results for “{q}”, nearest first.", search_none: "No results. Try another word.",
     min: "min", hr: "h", skip: "Skip",
     ask1: "Where are you?", ask2: "Where do you want to go?", ask3: "What do you want to discover?",
+    live_busy: "Searching the OpenStreetMap map...", live_title: "On the map (OpenStreetMap)", live_none: "I can't find anything on the map for this area.", live_note: "Data: © OpenStreetMap contributors", live_more: "See more places on the map",
+    reg_review: "Check the details", reg_confirm: "Confirm and send", reg_edit: "Edit", reg_opt: "(optional)", reg_check: "Check",
     reg_add: "Add a business", reg_title: "Add a business", reg_left: "You have {n} request(s) left.", reg_full: "You have used your 3 requests. Contact the administrator for more.",
     reg_s1: "Which service do you want to register?", reg_s2: "Where is it?", reg_s3: "Details", reg_next: "Continue", reg_back: "Back", lbl_name: "Name", lbl_adr: "Address", lbl_tel: "Phone number", lbl_resp: "Person in charge",
-    lbl_st: "Public or private", lbl_photo: "Photo", lbl_gps: "GPS position (optional)", reg_gps_btn: "Use my position", reg_submit: "Submit",
-    reg_need: "Fill in all required fields: name, address, phone, person in charge, public/private and photo.", reg_done: "Thank you! Your request was sent. The administrator will check it before it appears in the app.",
+    lbl_st: "Public or private", lbl_photo: "Photo", reg_submit: "Submit",
+    reg_need: "Fill in name, address and person in charge (and public/private for schools and universities, restaurant/bar for restaurants).", reg_done: "Thank you! Your request was sent. The administrator will check it before it appears in the app.",
     reg_err: "Error while sending. Check the internet and try again.", reg_mine: "Your requests", st_pending: "Pending", st_approved: "Approved", st_rejected: "Rejected", reg_sub: "Restaurant, bar or both",
     sub_restoran: "Restaurant", sub_bar: "Bar", sub_both: "Restaurant & bar", reg_close: "Close", reg_offline: "You need the internet to send the request.", no_pos: "Position not available yet for this place.",
     tip_restoran: "Restaurant", tip_bar: "Bar", tip_q_res: "Restaurant or bar?", tip_hint_res: "Choose Restaurant or Bar, or see all.", st_label: "Status",
@@ -197,7 +203,7 @@ const SPLASH = [
 const state = {
   lang: "ht", view: "home", cat: null, tip: null, dep: null, commune: null, dcat: "all", q: "", lq: "", pos: null, open: null,
   online: navigator.onLine !== false, locMsg: "", locBusy: false, tried: false,
-  chat: [], chatOpen: false, reg: null, subCount: 0, mine: [], subs: [], photos: {}, osm: null, stage: "splash", authReady: false, user: null, status: null, gateMsg: "",
+  chat: [], chatOpen: false, reg: null, subCount: 0, mine: [], subs: [], photos: {}, osm: null, live: {}, liveRes: {}, liveSrch: {}, stage: "splash", authReady: false, user: null, status: null, gateMsg: "",
   places: [], users: [], edit: null, confirmDel: null
 };
 const $ = (id) => document.getElementById(id);
@@ -213,7 +219,7 @@ function norm(s) { return String(s == null ? "" : s).toLowerCase().normalize("NF
 const depById = (id) => DEPS.filter((d) => d.id === id)[0] || { id: id, n: String(id || ""), cl: "" };
 const chefLieu = (depId) => (COMM[depId] || [""])[0];
 const isAdmin = () => !!(state.user && state.user.email === ADMIN_EMAIL && state.user.emailVerified);
-const findPlace = (id) => state.places.filter((p) => p.id === id)[0];
+const findPlace = (id) => state.places.filter((p) => p.id === id)[0] || state.live[id];
 
 /* ---------- icônes ---------- */
 const I = {
@@ -316,8 +322,8 @@ function placeItem(p) {
   let lines = fin ? "<span>~" + fmtDur(p.km / 30 * 60) + " " + t("by_car") + "</span>" : "";
   if (fin && p.km <= 10) lines += "<span>~" + fmtDur(p.km / 5 * 60) + " " + t("on_foot") + "</span>";
   return '<li><button class="place" type="button" data-open="' + esc(p.id) + '"><div class="info">' +
-    '<span class="tag" style="--dot:' + (CCOL[p.cat] || "var(--muted)") + '"><span class="dot"></span>' + esc(t("c_" + p.cat)) + tagExtra(p) + "</span>" +
-    "<h3>" + esc(p.name) + "</h3><p>" + esc(p.commune) + " · " + esc(depById(p.dep).n) + "</p></div>" +
+    '<span class="tag" style="--dot:' + (CCOL[p.cat] || "var(--muted)") + '"><span class="dot"></span>' + esc(catLabel(p)) + tagExtra(p) + "</span>" +
+    "<h3>" + esc(p.name) + "</h3><p>" + esc(p.commune ? p.commune + " · " + depById(p.dep).n : (p.adr || "")) + "</p></div>" +
     '<div class="dist"><strong>' + (fin ? fmtDist(p.km) : "—") + "</strong>" + lines + "</div></button></li>";
 }
 function placeList(list, emptyHtml) {
@@ -392,7 +398,12 @@ function renderDep() {
     '<p class="note">' + esc(cm) + (isCl ? " · " + t("cl_note") : "") + " · " + t("n_places", { n: list.length }) + "</p>";
   const empty = '<div class="empty"><span>' + esc(t(state.dcat !== "all" ? "dep_empty_cat" : "dep_empty", { c: cm })) + "</span>" +
     (!isCl ? '<button class="btn soft" type="button" data-commune="' + esc(chefLieu(d.id)) + '">' + esc(t("see_cl", { c: chefLieu(d.id) })) + "</button>" : "") + "</div>";
-  v.innerHTML = head + placeList(list, empty);
+  const lkey = liveKeyOf(d.id, cm, state.dcat);
+  const lr = state.liveRes[lkey];
+  if (!lr && (!list.length || true) && state.online) { liveCommune(d.id, cm, state.dcat).then(() => { if (state.view === "dep" && state.dep === d.id && (state.commune || chefLieu(d.id)) === cm) renderDep(); }); state.liveRes[lkey] = state.liveRes[lkey] || { busy: true, rows: [] }; }
+  else if (!lr && !state.online) { liveCommune(d.id, cm, state.dcat); }
+  const emptyMsg = t(state.dcat !== "all" ? "dep_empty_cat" : "dep_empty", { c: cm });
+  v.innerHTML = head + placeList(list, "") + liveSection(lkey, list, emptyMsg) + (list.length || !state.liveRes[lkey] || !state.liveRes[lkey].done || state.liveRes[lkey].rows.length ? "" : (!isCl ? '<button class="btn soft" type="button" data-commune="' + esc(chefLieu(d.id)) + '">' + esc(t("see_cl", { c: chefLieu(d.id) })) + "</button>" : ""));
 }
 
 function nearestTown() {
@@ -439,7 +450,14 @@ function renderSearch() {
     const hay = norm(p.name + " " + p.commune + " " + t("c_" + p.cat) + " " + depById(p.dep).n + " " + (p.resp || "") + " " + (p.adr || ""));
     return words.every((w) => hay.indexOf(w) !== -1);
   });
-  $("v-search").innerHTML = '<p class="sub">' + esc(t("search_res", { n: found.length, q: state.q })) + "</p>" + placeList(found, '<div class="empty">' + t("search_none") + "</div>");
+  const ls = state.liveSrch[norm(state.q).trim()];
+  const lrows = ls && ls.rows ? ls.rows.filter((r) => !found.some((p) => norm(p.name) === norm(r.name))) : [];
+  let extra = "";
+  if (state.q.trim().length >= 3) {
+    if (!ls || ls.busy) extra = '<p class="note">' + esc(t("live_busy")) + "</p>";
+    else if (lrows.length) extra = '<p class="sec">' + esc(t("live_title")) + "</p>" + placeList(lrows, "") + '<p class="note">' + esc(t("live_note")) + "</p>";
+  }
+  $("v-search").innerHTML = '<p class="sub">' + esc(t("search_res", { n: found.length, q: state.q })) + "</p>" + placeList(found, found.length || lrows.length || (!ls || ls.busy) ? "" : '<div class="empty">' + t("search_none") + "</div>") + extra;
 }
 
 function renderNav() {
@@ -459,10 +477,10 @@ function renderSheet() {
   const row = (k, v, copy) => "<dt>" + k + "</dt><dd" + (v ? "" : ' class="na"') + ">" + (v ? esc(v) : t("na")) + (v && copy ? '<button class="copy" type="button" data-copy="' + esc(v) + '">' + t("copy") + "</button>" : "") + "</dd>";
   const walk = fin && km <= 10 ? "<span>~" + fmtDur(km / 5 * 60) + " " + t("on_foot") + "</span>" : "";
   $("panel").innerHTML =
-    '<div class="sheet-head"><div><span class="tag" style="--dot:' + (CCOL[p.cat] || "var(--muted)") + '"><span class="dot"></span>' + esc(t("c_" + p.cat)) + tagExtra(p) + "</span><h2>" + esc(p.name) + '</h2></div><button class="icon-btn" type="button" data-close="1" aria-label="' + esc(t("close")) + '">' + svg("close", 20, 2.2) + '</button></div><div id="sPhoto"></div>' +
+    '<div class="sheet-head"><div><span class="tag" style="--dot:' + (CCOL[p.cat] || "var(--muted)") + '"><span class="dot"></span>' + esc(catLabel(p)) + tagExtra(p) + "</span><h2>" + esc(p.name) + '</h2></div><button class="icon-btn" type="button" data-close="1" aria-label="' + esc(t("close")) + '">' + svg("close", 20, 2.2) + '</button></div><div id="sPhoto"></div>' +
     (!fin ? '<div class="how"><div><span>' + esc(t("no_pos")) + "</span></div></div>" : '<div class="how"><div><span>' + esc(t("dist_from", { p: posLabel() })) + '</span><p class="big">' + fmtDist(km) + '</p></div><div style="text-align:right"><span>~' + fmtDur(km / 30 * 60) + " " + t("by_car") + "</span>" + walk + "</div></div>") +
     '<dl class="kv">' + row(t("address"), p.adr || (p.commune + ", " + d.n)) + row(t("commune"), p.commune) + row(t("dept"), d.n) +
-    row(t("resp"), p.resp) + row(t("phone"), p.tel, true) + row(t("color"), p.color) + row(t("category"), t("c_" + p.cat)) +
+    row(t("resp"), p.resp) + row(t("phone"), p.tel, true) + row(t("color"), p.color) + row(t("category"), catLabel(p)) +
     (fin ? row(t("position"), Number(p.lat).toFixed(4) + ", " + Number(p.lng).toFixed(4)) : "") + "</dl>" +
     (!fin ? "" : '<div class="acts" style="margin-top:14px"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + Number(p.lat) + "," + Number(p.lng) + '&travelmode=driving">' + esc(t("maps")) + '</a><button class="sbtn" type="button" data-gps="1">' + esc(state.locBusy ? t("btn_busy") : t("gps_upd")) + "</button></div>");
   if (p.hasPhoto) loadPhoto(p.id);
@@ -773,9 +791,16 @@ function renderReg() {
   $("regTitle").textContent = t("reg_title");
   const left = quotaLeft();
   let h = "";
+  const needTip = r.cat === "lek" || r.cat === "uni";
   const chip = (attr, val, label, on) => '<button class="chip" type="button" ' + attr + '="' + val + '" aria-pressed="' + on + '">' + esc(label) + "</button>";
-  const inp = (key, label, type) => '<div class="field"><label class="lbl" for="rg_' + key + '">' + esc(label) + ' *</label><input id="rg_' + key + '" data-reg="' + key + '" type="' + (type || "text") + '" value="' + esc(r[key]) + '"></div>';
+  const inp = (key, label, type, opt) => '<div class="field"><label class="lbl" for="rg_' + key + '">' + esc(label) + (opt ? " " + esc(t("reg_opt")) : " *") + '</label><input id="rg_' + key + '" data-reg="' + key + '" type="' + (type || "text") + '" value="' + esc(r[key]) + '"></div>';
   if (r.step === 3) {
+    const rw = (k, v) => v ? "<dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd>" : "";
+    h = '<h2 class="h-title" style="font-size:20px">' + esc(t("reg_review")) + '</h2><div class="card"><dl class="kv">' + rw(t("lbl_name"), r.name) + rw(t("category"), t("c_" + r.cat) + (r.sub ? " · " + t("sub_" + r.sub) : "")) + rw(t("dept"), depById(r.dep).n) + rw(t("commune"), r.commune) + rw(t("lbl_adr"), r.adr) + rw(t("lbl_resp"), r.resp) + rw(t("lbl_tel"), r.tel) + rw(t("lbl_st"), r.tip ? t("tip_" + r.tip) : "") + "</dl>" +
+      (r.photo ? '<img src="' + esc(r.photo) + '" alt="" style="width:100%;max-height:200px;object-fit:cover;border-radius:12px;margin-top:8px">' : "") + "</div>" +
+      (r.msg ? '<p class="note msg-bad">' + esc(r.msg) + "</p>" : "") +
+      '<div class="acts" style="margin-top:14px"><button class="sbtn" type="button" data-regstep="2">' + esc(t("reg_edit")) + '</button><button class="btn" type="button" data-regsubmit="1"' + (r.busy ? " disabled" : "") + ">" + esc(t("reg_confirm")) + "</button></div>";
+  } else if (r.step === 4) {
     h = '<div class="card"><p>' + esc(t("reg_done")) + '</p></div><button class="btn" type="button" data-regclose="1" style="width:100%;margin-top:12px">' + esc(t("reg_close")) + "</button>" + mineHtml();
   } else if (!isAdmin() && left <= 0) {
     h = '<div class="empty">' + esc(t("reg_full")) + "</div>" + mineHtml();
@@ -789,13 +814,12 @@ function renderReg() {
       '<div class="acts" style="margin-top:14px"><button class="sbtn" type="button" data-regstep="0">' + esc(t("reg_back")) + '</button><button class="btn" type="button" data-regnext="1"' + (r.dep && r.commune ? "" : " disabled") + ">" + esc(t("reg_next")) + "</button></div>";
   } else {
     h = '<h2 class="h-title" style="font-size:20px">' + esc(t("reg_s3")) + '</h2><p class="note">' + esc(t("c_" + r.cat)) + " · " + esc(r.commune) + " · " + esc(depById(r.dep).n) + "</p>" +
-      inp("name", t("lbl_name")) + inp("adr", t("lbl_adr")) + inp("tel", t("lbl_tel"), "tel") + inp("resp", t("lbl_resp")) +
-      '<p class="lbl">' + esc(t("lbl_st")) + ' *</p><div class="chips">' + chip("data-regtip", "leta", t("tip_leta"), r.tip === "leta") + chip("data-regtip", "prive", t("tip_prive"), r.tip === "prive") + "</div>" +
+      inp("name", t("lbl_name")) + inp("adr", t("lbl_adr")) + inp("tel", t("lbl_tel"), "tel", true) + inp("resp", t("lbl_resp")) +
+      '<p class="lbl">' + esc(t("lbl_st")) + (needTip ? " *" : " " + esc(t("reg_opt"))) + '</p><div class="chips">' + chip("data-regtip", "leta", t("tip_leta"), r.tip === "leta") + chip("data-regtip", "prive", t("tip_prive"), r.tip === "prive") + "</div>" +
       (r.cat === "res" ? '<p class="lbl">' + esc(t("reg_sub")) + ' *</p><div class="chips">' + ["restoran", "bar", "both"].map((k) => chip("data-regsub", k, t("sub_" + k), r.sub === k)).join("") + "</div>" : "") +
-      '<div class="field"><label class="lbl" for="rg_photo">' + esc(t("lbl_photo")) + ' *</label><input id="rg_photo" type="file" accept="image/*">' + (r.photo ? '<img src="' + esc(r.photo) + '" alt="" style="width:100%;max-height:200px;object-fit:cover;border-radius:12px;margin-top:8px">' : "") + "</div>" +
-      '<p class="lbl">' + esc(t("lbl_gps")) + '</p><div class="acts"><button class="sbtn" type="button" data-reggps="1">' + esc(t("reg_gps_btn")) + "</button>" + (r.lat !== "" ? '<span class="note">' + Number(r.lat).toFixed(4) + ", " + Number(r.lng).toFixed(4) + "</span>" : "") + "</div>" +
+      '<div class="field"><label class="lbl" for="rg_photo">' + esc(t("lbl_photo")) + " " + esc(t("reg_opt")) + '</label><input id="rg_photo" type="file" accept="image/*">' + (r.photo ? '<img src="' + esc(r.photo) + '" alt="" style="width:100%;max-height:200px;object-fit:cover;border-radius:12px;margin-top:8px">' : "") + "</div>" +
       (r.msg ? '<p class="note ' + (r.bad ? "msg-bad" : "msg-ok") + '">' + esc(r.msg) + "</p>" : "") +
-      '<div class="acts" style="margin-top:14px"><button class="sbtn" type="button" data-regstep="1">' + esc(t("reg_back")) + '</button><button class="btn" type="button" data-regsubmit="1"' + (r.busy ? " disabled" : "") + ">" + esc(t("reg_submit")) + "</button></div>";
+      '<div class="acts" style="margin-top:14px"><button class="sbtn" type="button" data-regstep="1">' + esc(t("reg_back")) + '</button><button class="btn" type="button" data-regreview="1">' + esc(t("reg_check")) + "</button></div>";
   }
   $("regBody").innerHTML = h;
 }
@@ -818,18 +842,16 @@ function compressImage(file, cb) {
 }
 async function submitReg() {
   const r = state.reg; if (!r || r.busy) return;
-  if (!r.name.trim() || !r.adr.trim() || !r.tel.trim() || !r.resp.trim() || !r.tip || !r.photo || (r.cat === "res" && !r.sub)) { r.msg = t("reg_need"); r.bad = true; renderReg(); return; }
   if (!navigator.onLine) { r.msg = t("reg_offline"); r.bad = true; renderReg(); return; }
   r.busy = true; r.msg = ""; renderReg();
   try {
     const sref = doc(collection(db, "submissions"));
     const data = { uid: state.user.uid, email: state.user.email || "", status: "pending", name: r.name.trim(), cat: r.cat, dep: r.dep, commune: r.commune, adr: r.adr.trim(), tel: r.tel.trim(), resp: r.resp.trim(), tip: r.tip, sub: r.cat === "res" ? r.sub : "", photo: r.photo, createdAt: serverTimestamp() };
-    if (r.lat !== "") { data.lat = Number(r.lat); data.lng = Number(r.lng); }
     const b = writeBatch(db);
     b.set(sref, data);
     if (!isAdmin()) b.update(doc(db, "users", state.user.uid), { subCount: (state.subCount || 0) + 1 });
     await b.commit();
-    r.step = 3; r.busy = false; renderReg();
+    r.step = 4; r.busy = false; renderReg();
   } catch (e) { r.busy = false; r.msg = t("reg_err") + " (" + ((e && e.code) || "") + ")"; r.bad = true; renderReg(); }
 }
 
@@ -955,6 +977,85 @@ async function loadPhoto(id) {
     const el = $("sPhoto");
     if (el && state.open === id && state.photos[id]) el.innerHTML = '<img src="' + esc(state.photos[id]) + '" alt="" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin:10px 0">';
   } catch (e) {}
+}
+
+
+/* ---------- rezilta an dirèk soti nan OpenStreetMap (lè pa gen done lokal) ---------- */
+const catLabel = (p) => (p.cat ? t("c_" + p.cat) : p.typeLabel || "");
+function lsGet(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+const liveStore = lsGet("dg-live") || {};
+function liveSave(key, rows) {
+  liveStore[key] = rows;
+  const ks = Object.keys(liveStore); if (ks.length > 25) delete liveStore[ks[0]];
+  lsSet("dg-live", liveStore);
+}
+const LIVE_ALL = ["hop", "lek", "uni", "leg", "otl", "res", "ist"];
+const liveKeyOf = (dep, com, cat) => dep + "|" + com + "|" + cat;
+function liveRegister(rows) { rows.forEach((r) => { state.live[r.id] = r; }); }
+async function liveCommune(dep, com, cat) {
+  const key = liveKeyOf(dep, com, cat);
+  if (state.liveRes[key] && (state.liveRes[key].busy || state.liveRes[key].done)) return;
+  if (liveStore[key]) { liveRegister(liveStore[key]); state.liveRes[key] = { done: true, rows: liveStore[key] }; return; }
+  if (!navigator.onLine) { state.liveRes[key] = { done: true, rows: [], off: true }; return; }
+  state.liveRes[key] = { busy: true, rows: [] };
+  try {
+    const r1 = await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ht&polygon_geojson=1&q=" + encodeURIComponent(com + ", " + depById(dep).n + ", Haiti"));
+    const l1 = r1.ok ? await r1.json() : [];
+    if (!l1.length) { state.liveRes[key] = { done: true, rows: [] }; return; }
+    const bb = l1[0].boundingbox.map(parseFloat), geo = l1[0].geojson;
+    const cats = cat === "all" ? LIVE_ALL : [cat];
+    const q = "[out:json][timeout:60];(" + cats.map((c) => OSM_Q[c] + "(" + bb[0] + "," + bb[2] + "," + bb[1] + "," + bb[3] + ");").join("") + ");out center tags 400;";
+    const r2 = await fetch("https://overpass-api.de/api/interpreter", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "data=" + encodeURIComponent(q) });
+    if (!r2.ok) { state.liveRes[key] = { done: true, rows: [], err: true }; return; }
+    const data = await r2.json(), rows = [], seen = {};
+    (data.elements || []).forEach((el) => {
+      const tg = el.tags || {}, name = (tg.name || tg["name:fr"] || "").trim();
+      const lat = el.lat !== undefined ? el.lat : el.center && el.center.lat, lng = el.lon !== undefined ? el.lon : el.center && el.center.lon;
+      const c = osmClass(tg);
+      if (!name || !c || cats.indexOf(c.cat) === -1 || !isFinite(lat) || !isFinite(lng) || !inGeo(lat, lng, geo)) return;
+      const id = "osm:" + el.type[0] + el.id; if (seen[id]) return; seen[id] = 1;
+      const ot = tg["operator:type"] || "";
+      rows.push({ id: id, live: true, name: name, cat: c.cat, sub: c.sub || "", tip: /public|government/.test(ot) ? "leta" : /private/.test(ot) ? "prive" : "", lat: lat, lng: lng, dep: dep, commune: com,
+        adr: [tg["addr:housenumber"], tg["addr:street"]].filter(Boolean).join(" ") || tg["addr:full"] || "", tel: tg.phone || tg["contact:phone"] || "", resp: tg.operator || "" });
+    });
+    liveRegister(rows); liveSave(key, rows);
+    state.liveRes[key] = { done: true, rows: rows };
+  } catch (e) { state.liveRes[key] = { done: true, rows: [], err: true }; }
+}
+function liveSection(key, localList, emptyHtml) {
+  const lr = state.liveRes[key];
+  const names = {}; localList.forEach((p) => { names[norm(p.name)] = 1; });
+  let rows = lr && lr.rows ? lr.rows.filter((r) => !names[norm(r.name)]) : [];
+  let h = "";
+  if (lr && lr.busy) h += '<p class="note">' + esc(t("live_busy")) + "</p>";
+  if (rows.length) h += '<p class="sec">' + esc(t("live_title")) + "</p>" + placeList(rows, "") + '<p class="note">' + esc(t("live_note")) + "</p>";
+  else if (lr && lr.done && !localList.length) h += '<div class="empty">' + esc(lr.off ? emptyHtml : t("live_none")) + "</div>";
+  else if (!lr && !localList.length) h += emptyHtml ? '<div class="empty">' + esc(emptyHtml) + "</div>" : "";
+  return h;
+}
+async function liveSearch(q) {
+  const key = norm(q).trim();
+  if (state.liveSrch[key]) return;
+  if (!navigator.onLine) { state.liveSrch[key] = { done: true, rows: [] }; return; }
+  state.liveSrch[key] = { busy: true, rows: [] };
+  try {
+    const r = await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=8&countrycodes=ht&accept-language=fr&q=" + encodeURIComponent(q));
+    const l = r.ok ? await r.json() : [];
+    const rows = l.map((x) => {
+      const tg = {}; tg[x.class] = x.type;
+      const c = osmClass(tg);
+      return { id: "osm:" + (x.osm_type || "n")[0] + x.osm_id, live: true, name: (x.name || x.display_name.split(",")[0]).trim(), cat: c ? c.cat : "", sub: c && c.sub || "", typeLabel: x.type ? String(x.type).replace(/_/g, " ") : "", tip: "", lat: parseFloat(x.lat), lng: parseFloat(x.lon), dep: "", commune: "", adr: x.display_name, tel: "", resp: "" };
+    }).filter((x) => isFinite(x.lat) && isFinite(x.lng));
+    liveRegister(rows); state.liveSrch[key] = { done: true, rows: rows };
+  } catch (e) { state.liveSrch[key] = { done: true, rows: [], err: true }; }
+}
+let liveTimer = null;
+function queueLiveSearch() {
+  clearTimeout(liveTimer);
+  const q = state.q.trim();
+  if (q.length < 3) return;
+  liveTimer = setTimeout(async () => { await liveSearch(q); if (state.q.trim() === q) renderSearch(); }, 700);
 }
 
 /* ---------- render prensipal ---------- */
@@ -1231,10 +1332,10 @@ document.addEventListener("click", (e) => {
   if (tg.closest("[data-regnext]")) { if (state.reg.dep && state.reg.commune) { state.reg.step = 2; renderReg(); } return; }
   if ((el = tg.closest("[data-regtip]"))) { state.reg.tip = el.getAttribute("data-regtip"); renderReg(); return; }
   if ((el = tg.closest("[data-regsub]"))) { state.reg.sub = el.getAttribute("data-regsub"); renderReg(); return; }
-  if (tg.closest("[data-reggps]")) {
-    if (!navigator.geolocation) return;
-    navigator.geolocation.getCurrentPosition((r) => { state.reg.lat = r.coords.latitude.toFixed(6); state.reg.lng = r.coords.longitude.toFixed(6); renderReg(); }, () => {}, { enableHighAccuracy: true, timeout: 10000 });
-    return;
+  if (tg.closest("[data-regreview]")) {
+    const r = state.reg;
+    if (!r.name.trim() || !r.adr.trim() || !r.resp.trim() || ((r.cat === "lek" || r.cat === "uni") && !r.tip) || (r.cat === "res" && !r.sub)) { r.msg = t("reg_need"); r.bad = true; renderReg(); return; }
+    r.msg = ""; r.step = 3; renderReg(); return;
   }
   if (tg.closest("[data-regsubmit]")) { submitReg(); return; }
   if ((el = tg.closest("[data-sapprove]"))) { approveSub(el.getAttribute("data-sapprove")); return; }
@@ -1262,7 +1363,7 @@ document.addEventListener("change", (e) => {
   }
 });
 document.addEventListener("input", (e) => {
-  if (e.target.id === "q") { state.q = e.target.value; render(); }
+  if (e.target.id === "q") { state.q = e.target.value; render(); queueLiveSearch(); }
   if (e.target.dataset && e.target.dataset.reg && e.target.tagName === "INPUT" && state.reg) state.reg[e.target.dataset.reg] = e.target.value;
   if (e.target.id === "lq") {
     state.lq = e.target.value; const pos = e.target.selectionStart; renderLoc();
