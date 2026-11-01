@@ -1,6 +1,7 @@
 // Dam's Guide: kache fichye yo pou app la mache san entènèt.
-var CACHE = "dams-guide-v2";
-var FILES = ["./", "./index.html", "./manifest.webmanifest"];
+// Li eseye entènèt la anvan (pou nouvèl vèsyon parèt vit), epi li itilize kopi sou telefòn lan si pa gen entènèt.
+var CACHE = "dams-guide-v3";
+var FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }));
@@ -15,12 +16,12 @@ self.addEventListener("activate", function (e) {
 self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET") return;
   e.respondWith(
-    caches.match(e.request).then(function (hit) {
-      return hit || fetch(e.request).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
-        return res;
-      }).catch(function () { return caches.match("./index.html"); });
+    fetch(e.request).then(function (res) {
+      var copy = res.clone();
+      caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+      return res;
+    }).catch(function () {
+      return caches.match(e.request).then(function (hit) { return hit || caches.match("./index.html"); });
     })
   );
 });
