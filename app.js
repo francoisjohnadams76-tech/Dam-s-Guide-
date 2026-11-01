@@ -57,7 +57,7 @@ const COMM = {
 const T = {
   ht: {
     nav_cat: "Kategori", nav_dep: "Depatman", nav_home: "Home", nav_loc: "Lokalizasyon", nav_info: "Info",
-    c_hop: "Lopital", c_lek: "Lekòl", c_leg: "Legliz", c_biz: "Biznis ak magazen", c_otl: "Otèl", c_ist: "Lye istorik",
+    c_hop: "Lopital", c_uni: "Inivèsite", c_res: "Restoran", c_lek: "Lekòl", c_leg: "Legliz", c_biz: "Biznis ak magazen", c_otl: "Otèl", c_ist: "Lye istorik",
     search_ph: "Chèche yon kote, kategori, komin...", search_aria: "Rechèch",
     cat_title: "Kategori", cat_sub: "Chwazi kalite kote w ap chèche a.", n_places: "{n} kote",
     cat_list_sub: "{n} kote nan tout peyi a, pi pre a anlè.", cat_empty: "Poko gen kote anrejistre nan kategori sa a.",
@@ -78,6 +78,7 @@ const T = {
     search_res: "{n} rezilta pou “{q}”, pi pre a anlè.", search_none: "Pa gen rezilta. Eseye yon lòt mo.",
     min: "min", hr: "è", skip: "Sote",
     ask1: "Kikote ou ye?", ask2: "Ki kote ou vle ale?", ask3: "Kisa ou vle dekouvri?",
+    tip_q: "Ki kalite {c} ou vle?", tip_leta: "Leta", tip_prive: "Prive", tip_all: "Tout", tip_hint: "Chwazi Leta oswa Prive, oswa wè tout yo.", maps: "Wout sou kat", gps_upd: "Mete GPS ajou", gps_src: "pa GPS", gps_city: "vil chwazi",
     gate_title: "Konekte pou kontinye", gate_text: "Dam's Guide se pou itilizatè ki gen kont. Konekte ak Google, epi tann apwobasyon.",
     gate_btn: "Kontinye ak Google", gate_priv: "Nou sove imèl ak non Google ou sèlman pou jere aksè a app la.",
     gate_offline: "Ou pa gen entènèt. Ou bezwen entènèt pou premye koneksyon an.", gate_err: "Koneksyon an echwe. Eseye ankò.",
@@ -86,7 +87,7 @@ const T = {
   },
   fr: {
     nav_cat: "Catégories", nav_dep: "Départements", nav_home: "Accueil", nav_loc: "Localisation", nav_info: "Infos",
-    c_hop: "Hôpital", c_lek: "École", c_leg: "Église", c_biz: "Commerces et magasins", c_otl: "Hôtel", c_ist: "Lieu historique",
+    c_hop: "Hôpital", c_uni: "Université", c_res: "Restaurant", c_lek: "École", c_leg: "Église", c_biz: "Commerces et magasins", c_otl: "Hôtel", c_ist: "Lieu historique",
     search_ph: "Chercher un lieu, une catégorie, une commune...", search_aria: "Recherche",
     cat_title: "Catégories", cat_sub: "Choisissez le type de lieu que vous cherchez.", n_places: "{n} lieux",
     cat_list_sub: "{n} lieux dans tout le pays, du plus proche au plus loin.", cat_empty: "Aucun lieu enregistré dans cette catégorie pour l'instant.",
@@ -107,6 +108,7 @@ const T = {
     search_res: "{n} résultats pour « {q} », du plus proche au plus loin.", search_none: "Aucun résultat. Essayez un autre mot.",
     min: "min", hr: "h", skip: "Passer",
     ask1: "Où êtes-vous ?", ask2: "Où voulez-vous aller ?", ask3: "Que voulez-vous découvrir ?",
+    tip_q: "Quel type de {c} ?", tip_leta: "Public", tip_prive: "Privé", tip_all: "Tout", tip_hint: "Choisissez Public ou Privé, ou voyez tout.", maps: "Itinéraire sur la carte", gps_upd: "Actualiser le GPS", gps_src: "par GPS", gps_city: "ville choisie",
     gate_title: "Connectez-vous pour continuer", gate_text: "Dam's Guide est réservé aux utilisateurs ayant un compte. Connectez-vous avec Google, puis attendez l'approbation.",
     gate_btn: "Continuer avec Google", gate_priv: "Nous gardons uniquement votre e-mail et votre nom Google pour gérer l'accès à l'application.",
     gate_offline: "Vous n'avez pas Internet. Il faut Internet pour la première connexion.", gate_err: "La connexion a échoué. Réessayez.",
@@ -115,7 +117,7 @@ const T = {
   },
   en: {
     nav_cat: "Categories", nav_dep: "Departments", nav_home: "Home", nav_loc: "Location", nav_info: "Info",
-    c_hop: "Hospital", c_lek: "School", c_leg: "Church", c_biz: "Businesses & stores", c_otl: "Hotel", c_ist: "Historic site",
+    c_hop: "Hospital", c_uni: "University", c_res: "Restaurant", c_lek: "School", c_leg: "Church", c_biz: "Businesses & stores", c_otl: "Hotel", c_ist: "Historic site",
     search_ph: "Search a place, category, commune...", search_aria: "Search",
     cat_title: "Categories", cat_sub: "Choose the kind of place you are looking for.", n_places: "{n} places",
     cat_list_sub: "{n} places across the country, nearest first.", cat_empty: "No places saved in this category yet.",
@@ -136,6 +138,7 @@ const T = {
     search_res: "{n} results for “{q}”, nearest first.", search_none: "No results. Try another word.",
     min: "min", hr: "h", skip: "Skip",
     ask1: "Where are you?", ask2: "Where do you want to go?", ask3: "What do you want to discover?",
+    tip_q: "Which kind of {c}?", tip_leta: "Public", tip_prive: "Private", tip_all: "All", tip_hint: "Choose Public or Private, or see all.", maps: "Route on map", gps_upd: "Update GPS", gps_src: "by GPS", gps_city: "chosen town",
     gate_title: "Sign in to continue", gate_text: "Dam's Guide is for users with an account. Sign in with Google, then wait for approval.",
     gate_btn: "Continue with Google", gate_priv: "We only keep your Google email and name to manage access to the app.",
     gate_offline: "You are offline. You need the internet for your first sign-in.", gate_err: "Sign-in failed. Please try again.",
@@ -150,7 +153,7 @@ const SPLASH = [
 ];
 
 const state = {
-  lang: "ht", view: "home", cat: null, dep: null, commune: null, dcat: "all", q: "", lq: "", pos: null, open: null,
+  lang: "ht", view: "home", cat: null, tip: null, dep: null, commune: null, dcat: "all", q: "", lq: "", pos: null, open: null,
   online: navigator.onLine !== false, locMsg: "", locBusy: false, tried: false,
   stage: "splash", authReady: false, user: null, status: null, gateMsg: "",
   places: [], users: [], edit: null, confirmDel: null
@@ -184,6 +187,8 @@ const I = {
   biz: '<path d="M4 9l1.6-5h12.8L20 9M4 9v11h16V9M4 9c0 1.7 1.3 3 2.7 3S9.4 10.7 9.4 9c0 1.7 1.3 3 2.6 3s2.6-1.3 2.6-3c0 1.7 1.3 3 2.7 3s2.7-1.3 2.7-3"/>',
   otl: '<path d="M3 19V6M3 15h18v4M21 15v-2.5A3.5 3.5 0 0 0 17.5 9H11v6"/><circle cx="7" cy="11.5" r="1.6"/>',
   ist: '<path d="M3 20h18M5 20V10M9.7 20V10M14.3 20V10M19 20V10M3 9l9-6 9 6z"/>',
+  uni: '<path d="M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5M22 9v6"/>',
+  res: '<path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10"/>',
   back: '<path d="M15 5l-7 7 7 7"/>',
   right: '<path d="M9 5l7 7-7 7"/>',
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
@@ -224,9 +229,20 @@ const ART = {
     '<rect x="75.5" y="44" width="9" height="24" fill="#c8102e"/><rect x="68" y="51.5" width="24" height="9" fill="#c8102e"/>' +
     '<rect x="72" y="74" width="16" height="22" fill="#0d1b36"/><rect x="42" y="72" width="16" height="13" fill="#9fb4dc"/><rect x="102" y="72" width="16" height="13" fill="#9fb4dc"/>')
 };
-const CAT_KEYS = ["hop", "lek", "leg", "biz", "otl", "ist"];
-const HOME_ORDER = ["otl", "lek", "leg", "ist", "biz", "hop"];
-const CCOL = { hop: "var(--c-hop)", lek: "var(--c-lek)", leg: "var(--c-leg)", biz: "var(--c-biz)", otl: "var(--c-otl)", ist: "var(--c-ist)" };
+ART.uni = scene("#e1ecf9", "#8cc08a",
+  '<rect x="26" y="56" width="108" height="40" fill="#f2efe6"/><polygon points="20,56 80,26 140,56" fill="#0a6aa8"/>' +
+  '<g fill="#d8d2bf"><rect x="36" y="60" width="9" height="36"/><rect x="56" y="60" width="9" height="36"/><rect x="95" y="60" width="9" height="36"/><rect x="115" y="60" width="9" height="36"/></g>' +
+  '<rect x="70" y="70" width="20" height="26" fill="#0d1b36"/><circle cx="80" cy="42" r="6" fill="#f2efe6"/>' +
+  '<polygon points="80,8 100,16 80,24 60,16" fill="#0d1b36"/><rect x="76" y="22" width="8" height="5" fill="#0d1b36"/><rect x="99" y="16" width="1.8" height="10" fill="#c8a24a"/>');
+ART.res = scene("#fdeadb", "#cfd6e6",
+  '<rect x="26" y="46" width="108" height="50" fill="#fff6ea"/><rect x="22" y="38" width="116" height="12" fill="#c4500a"/>' +
+  '<g fill="#fff6ea"><rect x="36" y="38" width="10" height="12"/><rect x="58" y="38" width="10" height="12"/><rect x="80" y="38" width="10" height="12"/><rect x="102" y="38" width="10" height="12"/><rect x="124" y="38" width="10" height="12"/></g>' +
+  '<rect x="34" y="60" width="50" height="24" fill="#bcd6f2"/><rect x="96" y="58" width="26" height="38" fill="#5a2d0c"/>' +
+  '<circle cx="59" cy="76" r="9" fill="#fff"/><circle cx="59" cy="76" r="5" fill="#e8a33d"/><rect x="62" y="22" width="36" height="12" rx="3" fill="#0d1b36"/>');
+const CAT_KEYS = ["hop", "lek", "uni", "leg", "biz", "res", "otl", "ist"];
+const TIP_CATS = ["lek", "uni"];
+const HOME_ORDER = ["otl", "lek", "uni", "leg", "ist", "biz", "res", "hop"];
+const CCOL = { hop: "var(--c-hop)", lek: "var(--c-lek)", leg: "var(--c-leg)", biz: "var(--c-biz)", otl: "var(--c-otl)", ist: "var(--c-ist)", uni: "var(--c-uni)", res: "var(--c-res)" };
 
 const OWNER = { name: "John-Adams François", tel: "+509 3442 2018", email: "francoisjohnadams76@gmail.com" };
 const VERSION = "2.0";
@@ -248,7 +264,7 @@ function placeItem(p) {
   let lines = "<span>~" + fmtDur(p.km / 30 * 60) + " " + t("by_car") + "</span>";
   if (p.km <= 10) lines += "<span>~" + fmtDur(p.km / 5 * 60) + " " + t("on_foot") + "</span>";
   return '<li><button class="place" type="button" data-open="' + esc(p.id) + '"><div class="info">' +
-    '<span class="tag" style="--dot:' + (CCOL[p.cat] || "var(--muted)") + '"><span class="dot"></span>' + esc(t("c_" + p.cat)) + "</span>" +
+    '<span class="tag" style="--dot:' + (CCOL[p.cat] || "var(--muted)") + '"><span class="dot"></span>' + esc(t("c_" + p.cat)) + (p.tip ? " · " + esc(t("tip_" + p.tip)) : "") + "</span>" +
     "<h3>" + esc(p.name) + "</h3><p>" + esc(p.commune) + " · " + esc(depById(p.dep).n) + "</p></div>" +
     '<div class="dist"><strong>' + fmtDist(p.km) + "</strong>" + lines + "</div></button></li>";
 }
@@ -259,8 +275,13 @@ function placeList(list, emptyHtml) {
 const statusPill = () => '<span class="pill ' + (state.online ? "on" : "") + '"><i></i>' + (state.online ? t("online") : t("offline")) + "</span>";
 
 /* ---------- views ---------- */
+function gpsBar() {
+  const src = state.pos.src === "gps" ? t("gps_src") : t("gps_city");
+  return '<div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px"><div style="min-width:0"><span class="lbl">' + t("you_are") + '</span><p style="margin:2px 0 0;font-weight:600">' + esc(posLabel()) + ' <span style="font-weight:400;opacity:.7">(' + src + ")</span></p></div>" +
+    '<button class="sbtn" type="button" data-gps="1">' + (state.locBusy ? t("btn_busy") : t("gps_upd")) + "</button></div>";
+}
 function renderHome() {
-  $("v-home").innerHTML = '<div class="imggrid">' + HOME_ORDER.map((k) =>
+  $("v-home").innerHTML = gpsBar() + '<div class="imggrid">' + HOME_ORDER.map((k) =>
     '<button class="imgtile" type="button" data-catgo="' + k + '"><span class="pic">' + ART[k] + "</span><b>" + esc(t("c_" + k)) + "</b></button>"
   ).join("") + "</div>";
 }
@@ -275,9 +296,20 @@ function renderCat() {
       }).join("") + "</div>";
     return;
   }
-  const list = state.places.filter((p) => p.cat === state.cat);
+  const isTip = TIP_CATS.indexOf(state.cat) !== -1;
+  if (isTip && state.tip === null) {
+    const cnt = (x) => state.places.filter((p) => p.cat === state.cat && p.tip === x).length;
+    const big = (k, n) => '<button class="tile" type="button" data-tip="' + k + '" style="--dot:' + CCOL[state.cat] + '"><b>' + esc(t("tip_" + k)) + "</b><span>" + t("n_places", { n: n }) + "</span></button>";
+    v.innerHTML = '<button class="back" type="button" data-back="cat">' + svg("back", 20, 2.2) + t("nav_cat") + "</button>" +
+      '<h1 class="h-title" style="color:' + CCOL[state.cat] + '">' + esc(t("tip_q", { c: t("c_" + state.cat).toLowerCase() })) + '</h1><p class="sub">' + t("tip_hint") + "</p>" +
+      '<div class="tiles">' + big("leta", cnt("leta")) + big("prive", cnt("prive")) + "</div>" +
+      '<button class="btn soft" type="button" data-tip="all" style="margin-top:14px;width:100%">' + esc(t("tip_all")) + "</button>";
+    return;
+  }
+  const list = state.places.filter((p) => p.cat === state.cat && (!isTip || state.tip === "all" || p.tip === state.tip));
+  const tipChips = isTip ? '<div class="chips" style="margin-bottom:8px">' + ["leta", "prive", "all"].map((k) => '<button class="chip" type="button" data-tip="' + k + '" aria-pressed="' + (state.tip === k) + '">' + esc(t("tip_" + k)) + "</button>").join("") + "</div>" : "";
   v.innerHTML = '<button class="back" type="button" data-back="cat">' + svg("back", 20, 2.2) + t("nav_cat") + "</button>" +
-    '<h1 class="h-title" style="color:' + CCOL[state.cat] + '">' + esc(t("c_" + state.cat)) + "</h1>" +
+    '<h1 class="h-title" style="color:' + CCOL[state.cat] + '">' + esc(t("c_" + state.cat)) + "</h1>" + tipChips +
     '<p class="sub">' + t("cat_list_sub", { n: list.length }) + "</p>" +
     placeList(list, '<div class="empty">' + t("cat_empty") + "</div>");
 }
@@ -374,16 +406,17 @@ function renderSheet() {
   const row = (k, v, copy) => "<dt>" + k + "</dt><dd" + (v ? "" : ' class="na"') + ">" + (v ? esc(v) : t("na")) + (v && copy ? '<button class="copy" type="button" data-copy="' + esc(v) + '">' + t("copy") + "</button>" : "") + "</dd>";
   const walk = km <= 10 ? "<span>~" + fmtDur(km / 5 * 60) + " " + t("on_foot") + "</span>" : "";
   $("panel").innerHTML =
-    '<div class="sheet-head"><div><span class="tag" style="--dot:' + (CCOL[p.cat] || "var(--muted)") + '"><span class="dot"></span>' + esc(t("c_" + p.cat)) + "</span><h2>" + esc(p.name) + '</h2></div><button class="icon-btn" type="button" data-close="1" aria-label="' + esc(t("close")) + '">' + svg("close", 20, 2.2) + "</button></div>" +
+    '<div class="sheet-head"><div><span class="tag" style="--dot:' + (CCOL[p.cat] || "var(--muted)") + '"><span class="dot"></span>' + esc(t("c_" + p.cat)) + (p.tip ? " · " + esc(t("tip_" + p.tip)) : "") + "</span><h2>" + esc(p.name) + '</h2></div><button class="icon-btn" type="button" data-close="1" aria-label="' + esc(t("close")) + '">' + svg("close", 20, 2.2) + "</button></div>" +
     '<div class="how"><div><span>' + esc(t("dist_from", { p: posLabel() })) + '</span><p class="big">' + fmtDist(km) + '</p></div><div style="text-align:right"><span>~' + fmtDur(km / 30 * 60) + " " + t("by_car") + "</span>" + walk + "</div></div>" +
     '<dl class="kv">' + row(t("address"), p.adr || (p.commune + ", " + d.n)) + row(t("commune"), p.commune) + row(t("dept"), d.n) +
     row(t("resp"), p.resp) + row(t("phone"), p.tel, true) + row(t("color"), p.color) + row(t("category"), t("c_" + p.cat)) +
-    row(t("position"), Number(p.lat).toFixed(4) + ", " + Number(p.lng).toFixed(4)) + "</dl>";
+    row(t("position"), Number(p.lat).toFixed(4) + ", " + Number(p.lng).toFixed(4)) + "</dl>" +
+    '<div class="acts" style="margin-top:14px"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + Number(p.lat) + "," + Number(p.lng) + '&travelmode=driving">' + esc(t("maps")) + '</a><button class="sbtn" type="button" data-gps="1">' + esc(state.locBusy ? t("btn_busy") : t("gps_upd")) + "</button></div>";
   sh.hidden = false;
 }
 
 /* ---------- panèl administratè (Kreyòl sèlman) ---------- */
-const CAT_NAMES = { hop: "Lopital", lek: "Lekòl", leg: "Legliz", biz: "Biznis ak magazen", otl: "Otèl", ist: "Lye istorik" };
+const CAT_NAMES = { hop: "Lopital", uni: "Inivèsite", res: "Restoran", lek: "Lekòl", leg: "Legliz", biz: "Biznis ak magazen", otl: "Otèl", ist: "Lye istorik" };
 function buildAdmin() {
   if ($("admUsers")) return;
   $("v-admin").innerHTML =
@@ -404,10 +437,11 @@ function buildAdmin() {
     '<div class="two"><div><label for="f_tel">Telefòn</label><input id="f_tel" type="text" inputmode="tel"></div>' +
     '<div><label for="f_color">Koulè bilding lan</label><input id="f_color" type="text"></div></div>' +
     '<div><label for="f_adr">Adrès</label><input id="f_adr" type="text"></div>' +
+    '<div><label for="f_tip">Leta oswa prive (lekòl ak inivèsite)</label><select id="f_tip"><option value="">Pa aplikab</option><option value="leta">Leta</option><option value="prive">Prive</option></select></div>' +
     '<div class="acts"><button class="btn" type="submit" id="f_save">Sove</button><button class="sbtn" type="button" id="f_cancel" hidden>Anile modifikasyon</button></div>' +
     '<p class="note" id="f_msg"></p></form>' +
     '<p class="sec">Ajoute plizyè kote ansanm</p>' +
-    '<div class="card form"><p class="note">Yon liy pou chak kote:<br>Non | kategori | komin | depatman | lat, lng | responsab | telefòn | koulè | adrès<br>Egzanp: Lekòl Nasyonal | lekòl | Hinche | Centre | 19.15, -72.01 | Jan Pyè | +509 3000 0000 | jòn | Rit Prensipal</p>' +
+    '<div class="card form"><p class="note">Yon liy pou chak kote:<br>Non | kategori | komin | depatman | lat, lng | responsab | telefòn | koulè | adrès | leta oswa prive<br>Egzanp: Lekòl Nasyonal | lekòl | Hinche | Centre | 19.15, -72.01 | Jan Pyè | +509 3000 0000 | jòn | Rit Prensipal | leta</p>' +
     '<textarea id="impText" rows="6" aria-label="Lis kote yo"></textarea><button class="btn" type="button" id="impBtn">Enpòte</button><p class="note" id="impMsg"></p></div>' +
     '<p class="sec">Kote anrejistre (<span id="admCount">0</span>)</p><div class="list" id="admPlaces"></div>';
   fillCommune("ouest");
@@ -460,7 +494,7 @@ async function savePlace() {
   const c = parseLatLng(v("f_lat"), v("f_lng"));
   const err = coordError(c);
   if (err) { setMsg("f_msg", err, true); return; }
-  const data = { name: v("f_name"), cat: v("f_cat"), dep: v("f_dep"), commune: v("f_com"), lat: c.lat, lng: c.lng, resp: v("f_resp"), tel: v("f_tel"), color: v("f_color"), adr: v("f_adr") };
+  const data = { name: v("f_name"), cat: v("f_cat"), dep: v("f_dep"), commune: v("f_com"), lat: c.lat, lng: c.lng, resp: v("f_resp"), tel: v("f_tel"), color: v("f_color"), adr: v("f_adr"), tip: TIP_CATS.indexOf(v("f_cat")) !== -1 ? v("f_tip") : "" };
   try {
     if (state.edit) { await updateDoc(doc(db, "places", state.edit), Object.assign({}, data, { updatedAt: serverTimestamp() })); setMsg("f_msg", "Modifikasyon sove.", false); }
     else { await addDoc(collection(db, "places"), Object.assign({}, data, { createdAt: serverTimestamp() })); setMsg("f_msg", "Kote a ajoute.", false); }
@@ -469,7 +503,7 @@ async function savePlace() {
 }
 function resetForm(keepMsg) {
   state.edit = null;
-  ["f_name", "f_lat", "f_lng", "f_resp", "f_tel", "f_color", "f_adr"].forEach((id) => { $(id).value = ""; });
+  ["f_name", "f_lat", "f_lng", "f_resp", "f_tel", "f_color", "f_adr", "f_tip"].forEach((id) => { $(id).value = ""; });
   $("formTitle").textContent = "Ajoute yon kote"; $("f_cancel").hidden = true;
   if (!keepMsg) setMsg("f_msg", "", false);
 }
@@ -478,14 +512,16 @@ function editPlace(id) {
   state.edit = id;
   $("f_name").value = p.name || ""; $("f_cat").value = p.cat; $("f_dep").value = p.dep; fillCommune(p.dep, p.commune);
   $("f_lat").value = p.lat; $("f_lng").value = p.lng; $("f_resp").value = p.resp || ""; $("f_tel").value = p.tel || "";
-  $("f_color").value = p.color || ""; $("f_adr").value = p.adr || "";
+  $("f_color").value = p.color || ""; $("f_adr").value = p.adr || ""; $("f_tip").value = p.tip || "";
   $("formTitle").textContent = "Modifye kote a"; $("f_cancel").hidden = false; setMsg("f_msg", "", false);
   $("formTitle").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 function catFromWord(w) {
   const n = norm(w);
   if (/lopital|hopital|hospital|klinik|clinique/.test(n)) return "hop";
-  if (/lekol|ecole|school|inivesite|universite|college|lise/.test(n)) return "lek";
+  if (/inivesite|universite|university|faculte|fakilte/.test(n)) return "uni";
+  if (/restoran|restaurant|resto|manje|kafe|cafe/.test(n)) return "res";
+  if (/lekol|ecole|school|college|lise/.test(n)) return "lek";
   if (/legliz|eglise|church|katedral|cathedrale|chapel|kapel/.test(n)) return "leg";
   if (/otel|hotel/.test(n)) return "otl";
   if (/istorik|historique|historic|fort|sitadel|citadelle|monimen|mize|musee|sit/.test(n)) return "ist";
@@ -508,7 +544,7 @@ function parseImport(text) {
     const c = parseLatLng(f[4] || "", "");
     const ce = coordError(c);
     if (ce) { errors.push("Liy " + (i + 1) + ": " + ce); return; }
-    rows.push({ name: nm, cat: cat, dep: dep.id, commune: commune, lat: c.lat, lng: c.lng, resp: f[5] || "", tel: f[6] || "", color: f[7] || "", adr: f[8] || "" });
+    rows.push({ name: nm, cat: cat, dep: dep.id, commune: commune, lat: c.lat, lng: c.lng, resp: f[5] || "", tel: f[6] || "", color: f[7] || "", adr: f[8] || "", tip: TIP_CATS.indexOf(cat) !== -1 ? (/prive|private/.test(norm(f[9] || "")) ? "prive" : /leta|public|etat/.test(norm(f[9] || "")) ? "leta" : "") : "" });
   });
   return { rows: rows, errors: errors };
 }
@@ -573,7 +609,7 @@ function route() {
   const ok = !!state.user && state.status === "approved";
   $("app").hidden = !ok;
   $("gate").hidden = ok;
-  if (ok) render(); else renderGate();
+  if (ok) { render(); if (!state.tried && state.online && navigator.geolocation) locate(); } else renderGate();
 }
 
 let unsubUser = null, unsubPlaces = null, unsubUsers = null;
@@ -746,20 +782,23 @@ document.addEventListener("click", (e) => {
   if ((el = tg.closest("[data-go]"))) {
     const k = el.getAttribute("data-go");
     if (state.q.trim()) { state.q = ""; $("q").value = ""; $("searchRow").hidden = true; $("searchBtn").setAttribute("aria-expanded", "false"); }
-    if (state.view === k) { if (k === "cat") state.cat = null; if (k === "dep") { state.dep = null; state.commune = null; state.dcat = "all"; } }
+    if (state.view === k) { if (k === "cat") { state.cat = null; state.tip = null; } if (k === "dep") { state.dep = null; state.commune = null; state.dcat = "all"; } }
     state.view = k;
     render();
     $("main").scrollTop = 0;
     if (k === "loc" && state.online && !state.tried) locate();
     return;
   }
+  if (tg.closest("[data-gps]")) { locate(); return; }
+  if ((el = tg.closest("[data-tip]"))) { state.tip = el.getAttribute("data-tip"); renderCat(); $("main").scrollTop = 0; return; }
   if ((el = tg.closest("[data-catgo]"))) {
     if (state.q.trim()) { state.q = ""; $("q").value = ""; }
+    state.tip = null;
     state.cat = el.getAttribute("data-catgo"); state.view = "cat"; render(); $("main").scrollTop = 0; return;
   }
   if ((el = tg.closest("[data-depgo]"))) { state.dep = el.getAttribute("data-depgo"); state.commune = null; state.dcat = "all"; render(); $("main").scrollTop = 0; return; }
   if ((el = tg.closest("[data-back]"))) {
-    if (el.getAttribute("data-back") === "cat") state.cat = null; else { state.dep = null; state.commune = null; state.dcat = "all"; }
+    if (el.getAttribute("data-back") === "cat") { state.cat = null; state.tip = null; } else { state.dep = null; state.commune = null; state.dcat = "all"; }
     render(); return;
   }
   if ((el = tg.closest("[data-commune]"))) { state.commune = el.getAttribute("data-commune"); renderDep(); return; }
