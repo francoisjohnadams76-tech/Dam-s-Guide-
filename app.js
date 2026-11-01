@@ -1,0 +1,809 @@
+/* Dam's Guide: app prive. Login Google, apwobasyon pa administratè, done sou Firebase (Firestore). */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {
+  initializeFirestore, getFirestore, persistentLocalCache, persistentMultipleTabManager,
+  doc, getDoc, setDoc, updateDoc, deleteDoc, addDoc, collection, onSnapshot, serverTimestamp,
+  writeBatch, terminate, clearIndexedDbPersistence
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD6aNisgFExlygSy9h-q_1Y8plfm642O54",
+  authDomain: "dam-s-guide.firebaseapp.com",
+  projectId: "dam-s-guide",
+  storageBucket: "dam-s-guide.firebasestorage.app",
+  messagingSenderId: "397188829899",
+  appId: "1:397188829899:web:f47a88bebe0ff2e46d414e"
+};
+/* Administratè a: sèl imèl sa a ka apwouve itilizatè ak ajoute kote. Li dwe menm ak règ Firestore yo. */
+const ADMIN_EMAIL = "francoisjohnadams76@gmail.com";
+
+const fbApp = initializeApp(firebaseConfig);
+const auth = getAuth(fbApp);
+let db;
+try {
+  db = initializeFirestore(fbApp, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
+} catch (e) {
+  db = getFirestore(fbApp);
+}
+
+const DEPS = [
+  { id: "ouest", n: "Ouest", cl: "Port-au-Prince", lat: 18.5944, lng: -72.3074 },
+  { id: "artibonite", n: "Artibonite", cl: "Gonaïves", lat: 19.4451, lng: -72.6896 },
+  { id: "nord", n: "Nord", cl: "Cap-Haïtien", lat: 19.7578, lng: -72.2042 },
+  { id: "nord-est", n: "Nord-Est", cl: "Fort-Liberté", lat: 19.658, lng: -71.839 },
+  { id: "nord-ouest", n: "Nord-Ouest", cl: "Port-de-Paix", lat: 19.9394, lng: -72.8306 },
+  { id: "centre", n: "Centre", cl: "Hinche", lat: 19.15, lng: -72.0167 },
+  { id: "sud", n: "Sud", cl: "Les Cayes", lat: 18.2, lng: -73.75 },
+  { id: "sud-est", n: "Sud-Est", cl: "Jacmel", lat: 18.2342, lng: -72.5347 },
+  { id: "grandanse", n: "Grand'Anse", cl: "Jérémie", lat: 18.65, lng: -74.1167 },
+  { id: "nippes", n: "Nippes", cl: "Miragoâne", lat: 18.4439, lng: -73.0889 }
+];
+/* Komin yo, chef-lieu an premye. */
+const COMM = {
+  "ouest": ["Port-au-Prince", "Delmas", "Carrefour", "Pétion-Ville", "Kenscoff", "Gressier", "Tabarre", "Cité Soleil", "Croix-des-Bouquets", "Thomazeau", "Ganthier", "Fonds-Verrettes", "Cornillon", "Arcahaie", "Cabaret", "Léogâne", "Petit-Goâve", "Grand-Goâve", "Anse-à-Galets", "Pointe-à-Raquette"],
+  "artibonite": ["Gonaïves", "Ennery", "L'Estère", "Gros-Morne", "Anse-Rouge", "Terre-Neuve", "Marmelade", "Saint-Michel-de-l'Attalaye", "Saint-Marc", "Verrettes", "La Chapelle", "Dessalines", "Desdunes", "Grande-Saline", "Petite-Rivière de l'Artibonite"],
+  "nord": ["Cap-Haïtien", "Limonade", "Quartier-Morin", "Plaine-du-Nord", "Milot", "Acul-du-Nord", "Limbé", "Port-Margot", "Bas-Limbé", "Pilate", "Plaisance", "Borgne", "Dondon", "Grande-Rivière-du-Nord", "Bahon", "Saint-Raphaël", "Pignon", "Ranquitte", "La Victoire"],
+  "nord-est": ["Fort-Liberté", "Ferrier", "Perches", "Ouanaminthe", "Capotille", "Mont-Organisé", "Vallières", "Carice", "Mombin-Crochu", "Trou-du-Nord", "Caracol", "Sainte-Suzanne", "Terrier-Rouge"],
+  "nord-ouest": ["Port-de-Paix", "Bassin-Bleu", "Chansolme", "Jean-Rabel", "Môle-Saint-Nicolas", "Baie-de-Henne", "Bombardopolis", "Saint-Louis-du-Nord", "Anse-à-Foleur", "La Tortue"],
+  "centre": ["Hinche", "Maïssade", "Cerca-la-Source", "Thomassique", "Mirebalais", "Saut-d'Eau", "Boucan-Carré", "Lascahobas", "Belladère", "Savanette", "Thomonde", "Cerca-Carvajal"],
+  "sud": ["Les Cayes", "Torbeck", "Chantal", "Camp-Perrin", "Maniche", "Île-à-Vache", "Port-Salut", "Saint-Jean-du-Sud", "Arniquet", "Aquin", "Cavaillon", "Saint-Louis-du-Sud", "Roche-à-Bateaux", "Port-à-Piment", "Chardonnières", "Les Anglais", "Tiburon", "Côteaux"],
+  "sud-est": ["Jacmel", "Cayes-Jacmel", "Marigot", "La Vallée", "Bainet", "Côtes-de-Fer", "Belle-Anse", "Anse-à-Pitres", "Thiotte", "Grand-Gosier"],
+  "grandanse": ["Jérémie", "Abricots", "Bonbon", "Chambellan", "Moron", "Roseaux", "Anse-d'Hainault", "Dame-Marie", "Les Irois", "Corail", "Pestel", "Beaumont"],
+  "nippes": ["Miragoâne", "Petite-Rivière-de-Nippes", "Fonds-des-Nègres", "Paillant", "Anse-à-Veau", "L'Asile", "Petit-Trou-de-Nippes", "Plaisance-du-Sud", "Arnaud", "Baradères", "Grand-Boucan"]
+};
+
+/* ---------- langues ---------- */
+const T = {
+  ht: {
+    nav_cat: "Kategori", nav_dep: "Depatman", nav_home: "Home", nav_loc: "Lokalizasyon", nav_info: "Info",
+    c_hop: "Lopital", c_lek: "Lekòl", c_leg: "Legliz", c_biz: "Biznis ak magazen", c_otl: "Otèl", c_ist: "Lye istorik",
+    search_ph: "Chèche yon kote, kategori, komin...", search_aria: "Rechèch",
+    cat_title: "Kategori", cat_sub: "Chwazi kalite kote w ap chèche a.", n_places: "{n} kote",
+    cat_list_sub: "{n} kote nan tout peyi a, pi pre a anlè.", cat_empty: "Poko gen kote anrejistre nan kategori sa a.",
+    dep_title: "Depatman", dep_sub: "Chwazi yon depatman pou w wè komin yo ak kote ki ladan yo.", dep_row: "Chef-lieu: {cl} · {n} komin",
+    lbl_commune: "Komin", lbl_cat: "Kategori", all: "Tout", cl_note: "chef-lieu depatman an",
+    dep_empty: "Poko gen done pou {c}.", dep_empty_cat: "Poko gen done pou {c} nan kategori sa a.", see_cl: "Wè done chef-lieu a ({c})",
+    loc_title: "Lokalizasyon", online: "Online", offline: "San entènèt (offline)", you_are: "Kote ou ye", nearest: "Vil ki pi pre",
+    btn_gps: "Jwenn pozisyon mwen kounye a", btn_busy: "Y ap chèche pozisyon ou...", or_city: "Oswa chwazi vil ki pi pre w", choose: "Chwazi...",
+    pick_place: "Chwazi yon kote pou wè distans ak adrès", find_ph: "Chèche yon kote", none: "Pa gen kote ki koresponn.",
+    no_gps: "Aparèy sa a pa gen GPS. Chwazi yon vil nan lis la.", gps_ok: "Pozisyon ou mete ajou.",
+    gps_fail: "GPS la pa disponib. Aksepte pèmisyon lokalizasyon an, oswa chwazi vil ki pi pre w nan lis la.", gps_label: "Pozisyon aktyèl ou",
+    info_sub: "Jwenn kote ki enpòtan toupre w nan tout peyi Dayiti.", version: "Vèsyon", mode: "Mòd", mode_v: "Pi fò fonksyon mache san entènèt",
+    places: "Kote anrejistre", depts: "Depatman", communes: "Komin", owner: "Pwopriyetè app la", name: "Non", phone: "Telefòn", email: "Imèl", language: "Lang",
+    info_note: "Entènèt sèvi pou konekte w ak pou mete done yo ajou. Rès la fonksyone sou aparèy la.",
+    dist_from: "Distans depi {p}", by_car: "an machin", on_foot: "a pye", address: "Adrès", commune: "Komin", dept: "Depatman", resp: "Responsab",
+    color: "Koulè", category: "Kategori", position: "Pozisyon", copy: "Kopye", copied: "Kopye!", na: "Poko ranpli", example: "Egzanp",
+    ex_note: "", close: "Fèmen",
+    search_res: "{n} rezilta pou “{q}”, pi pre a anlè.", search_none: "Pa gen rezilta. Eseye yon lòt mo.",
+    min: "min", hr: "è", skip: "Sote",
+    ask1: "Kikote ou ye?", ask2: "Ki kote ou vle ale?", ask3: "Kisa ou vle dekouvri?",
+    gate_title: "Konekte pou kontinye", gate_text: "Dam's Guide se pou itilizatè ki gen kont. Konekte ak Google, epi tann apwobasyon.",
+    gate_btn: "Kontinye ak Google", gate_priv: "Nou sove imèl ak non Google ou sèlman pou jere aksè a app la.",
+    gate_offline: "Ou pa gen entènèt. Ou bezwen entènèt pou premye koneksyon an.", gate_err: "Koneksyon an echwe. Eseye ankò.",
+    gate_wait: "Y ap chaje...", pend_title: "Kont ou an atant", pend_text: "Mèsi! Demann ou an voye. Administratè a ap apwouve kont ou, epi ou ap wè done yo otomatikman.",
+    block_title: "Aksè refize", block_text: "Kont sa a pa gen aksè nan Dam's Guide.", signout: "Dekonekte", account: "Kont ou", admin_btn: "Panèl administratè"
+  },
+  fr: {
+    nav_cat: "Catégories", nav_dep: "Départements", nav_home: "Accueil", nav_loc: "Localisation", nav_info: "Infos",
+    c_hop: "Hôpital", c_lek: "École", c_leg: "Église", c_biz: "Commerces et magasins", c_otl: "Hôtel", c_ist: "Lieu historique",
+    search_ph: "Chercher un lieu, une catégorie, une commune...", search_aria: "Recherche",
+    cat_title: "Catégories", cat_sub: "Choisissez le type de lieu que vous cherchez.", n_places: "{n} lieux",
+    cat_list_sub: "{n} lieux dans tout le pays, du plus proche au plus loin.", cat_empty: "Aucun lieu enregistré dans cette catégorie pour l'instant.",
+    dep_title: "Départements", dep_sub: "Choisissez un département pour voir ses communes et les lieux qu'elles contiennent.", dep_row: "Chef-lieu : {cl} · {n} communes",
+    lbl_commune: "Commune", lbl_cat: "Catégorie", all: "Tout", cl_note: "chef-lieu du département",
+    dep_empty: "Pas encore de données pour {c}.", dep_empty_cat: "Pas encore de données pour {c} dans cette catégorie.", see_cl: "Voir les données du chef-lieu ({c})",
+    loc_title: "Localisation", online: "En ligne", offline: "Hors ligne", you_are: "Vous êtes ici", nearest: "Ville la plus proche",
+    btn_gps: "Trouver ma position maintenant", btn_busy: "Recherche de votre position...", or_city: "Ou choisissez la ville la plus proche", choose: "Choisir...",
+    pick_place: "Choisissez un lieu pour voir la distance et l'adresse", find_ph: "Chercher un lieu", none: "Aucun lieu correspondant.",
+    no_gps: "Cet appareil n'a pas de GPS. Choisissez une ville dans la liste.", gps_ok: "Position mise à jour.",
+    gps_fail: "Le GPS n'est pas disponible. Acceptez l'autorisation de localisation ou choisissez la ville la plus proche.", gps_label: "Votre position actuelle",
+    info_sub: "Trouvez les lieux importants près de vous partout en Haïti.", version: "Version", mode: "Mode", mode_v: "La plupart des fonctions marchent hors ligne",
+    places: "Lieux enregistrés", depts: "Départements", communes: "Communes", owner: "Propriétaire de l'application", name: "Nom", phone: "Téléphone", email: "E-mail", language: "Langue",
+    info_note: "Internet sert à vous connecter et à mettre les données à jour. Le reste fonctionne sur l'appareil.",
+    dist_from: "Distance depuis {p}", by_car: "en voiture", on_foot: "à pied", address: "Adresse", commune: "Commune", dept: "Département", resp: "Responsable",
+    color: "Couleur", category: "Catégorie", position: "Position", copy: "Copier", copied: "Copié", na: "Pas encore renseigné", example: "Exemple",
+    ex_note: "", close: "Fermer",
+    search_res: "{n} résultats pour « {q} », du plus proche au plus loin.", search_none: "Aucun résultat. Essayez un autre mot.",
+    min: "min", hr: "h", skip: "Passer",
+    ask1: "Où êtes-vous ?", ask2: "Où voulez-vous aller ?", ask3: "Que voulez-vous découvrir ?",
+    gate_title: "Connectez-vous pour continuer", gate_text: "Dam's Guide est réservé aux utilisateurs ayant un compte. Connectez-vous avec Google, puis attendez l'approbation.",
+    gate_btn: "Continuer avec Google", gate_priv: "Nous gardons uniquement votre e-mail et votre nom Google pour gérer l'accès à l'application.",
+    gate_offline: "Vous n'avez pas Internet. Il faut Internet pour la première connexion.", gate_err: "La connexion a échoué. Réessayez.",
+    gate_wait: "Chargement...", pend_title: "Compte en attente", pend_text: "Merci ! Votre demande est envoyée. L'administrateur va approuver votre compte, et les données apparaîtront automatiquement.",
+    block_title: "Accès refusé", block_text: "Ce compte n'a pas accès à Dam's Guide.", signout: "Se déconnecter", account: "Votre compte", admin_btn: "Panneau administrateur"
+  },
+  en: {
+    nav_cat: "Categories", nav_dep: "Departments", nav_home: "Home", nav_loc: "Location", nav_info: "Info",
+    c_hop: "Hospital", c_lek: "School", c_leg: "Church", c_biz: "Businesses & stores", c_otl: "Hotel", c_ist: "Historic site",
+    search_ph: "Search a place, category, commune...", search_aria: "Search",
+    cat_title: "Categories", cat_sub: "Choose the kind of place you are looking for.", n_places: "{n} places",
+    cat_list_sub: "{n} places across the country, nearest first.", cat_empty: "No places saved in this category yet.",
+    dep_title: "Departments", dep_sub: "Choose a department to see its communes and the places in them.", dep_row: "Capital: {cl} · {n} communes",
+    lbl_commune: "Commune", lbl_cat: "Category", all: "All", cl_note: "department capital",
+    dep_empty: "No data for {c} yet.", dep_empty_cat: "No data for {c} in this category yet.", see_cl: "See the capital's data ({c})",
+    loc_title: "Location", online: "Online", offline: "Offline", you_are: "You are here", nearest: "Nearest town",
+    btn_gps: "Find my position now", btn_busy: "Finding your position...", or_city: "Or pick the nearest town", choose: "Choose...",
+    pick_place: "Pick a place to see the distance and address", find_ph: "Search a place", none: "No matching places.",
+    no_gps: "This device has no GPS. Pick a town from the list.", gps_ok: "Position updated.",
+    gps_fail: "GPS is not available. Allow location permission, or pick the nearest town from the list.", gps_label: "Your current position",
+    info_sub: "Find the places that matter near you across Haiti.", version: "Version", mode: "Mode", mode_v: "Most features work offline",
+    places: "Saved places", depts: "Departments", communes: "Communes", owner: "App owner", name: "Name", phone: "Phone", email: "Email", language: "Language",
+    info_note: "The internet is used to sign you in and to update the data. Everything else runs on your device.",
+    dist_from: "Distance from {p}", by_car: "by car", on_foot: "on foot", address: "Address", commune: "Commune", dept: "Department", resp: "Person in charge",
+    color: "Color", category: "Category", position: "Position", copy: "Copy", copied: "Copied", na: "Not filled in yet", example: "Example",
+    ex_note: "", close: "Close",
+    search_res: "{n} results for “{q}”, nearest first.", search_none: "No results. Try another word.",
+    min: "min", hr: "h", skip: "Skip",
+    ask1: "Where are you?", ask2: "Where do you want to go?", ask3: "What do you want to discover?",
+    gate_title: "Sign in to continue", gate_text: "Dam's Guide is for users with an account. Sign in with Google, then wait for approval.",
+    gate_btn: "Continue with Google", gate_priv: "We only keep your Google email and name to manage access to the app.",
+    gate_offline: "You are offline. You need the internet for your first sign-in.", gate_err: "Sign-in failed. Please try again.",
+    gate_wait: "Loading...", pend_title: "Account pending", pend_text: "Thank you! Your request was sent. The administrator will approve your account, and the data will appear automatically.",
+    block_title: "Access denied", block_text: "This account does not have access to Dam's Guide.", signout: "Sign out", account: "Your account", admin_btn: "Administrator panel"
+  }
+};
+const SPLASH = [
+  { l: "en", name: "English", code: "EN", text: "Welcome to Dam's Guide", bg: "#1740b8" },
+  { l: "fr", name: "Français", code: "FR", text: "Bienvenue sur Dam's Guide", bg: "#c8102e" },
+  { l: "ht", name: "Kreyòl", code: "HT", text: "Byenvini sou Dam's Guide", bg: "#0b6b45" }
+];
+
+const state = {
+  lang: "ht", view: "home", cat: null, dep: null, commune: null, dcat: "all", q: "", lq: "", pos: null, open: null,
+  online: navigator.onLine !== false, locMsg: "", locBusy: false, tried: false,
+  stage: "splash", authReady: false, user: null, status: null, gateMsg: "",
+  places: [], users: [], edit: null, confirmDel: null
+};
+const $ = (id) => document.getElementById(id);
+function t(k, v) {
+  let s = (T[state.lang] && T[state.lang][k] != null) ? T[state.lang][k] : T.ht[k];
+  if (v) for (const x in v) s = s.split("{" + x + "}").join(v[x]);
+  return s;
+}
+function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function norm(s) { return String(s == null ? "" : s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim(); }
+const depById = (id) => DEPS.filter((d) => d.id === id)[0] || { id: id, n: String(id || ""), cl: "" };
+const chefLieu = (depId) => (COMM[depId] || [""])[0];
+const isAdmin = () => !!(state.user && state.user.email === ADMIN_EMAIL && state.user.emailVerified);
+const findPlace = (id) => state.places.filter((p) => p.id === id)[0];
+
+/* ---------- icônes ---------- */
+const I = {
+  home: '<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',
+  cat: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+  dep: '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/>',
+  loc: '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/>',
+  info: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
+  pin: '<path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/>',
+  hop: '<path d="M5 21V6a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v15M3 21h18M12 9v6M9 12h6"/>',
+  lek: '<path d="M3 9l9-5 9 5-9 5zM7 11.5V16c0 1.2 2.3 2.5 5 2.5s5-1.3 5-2.5v-4.5"/>',
+  leg: '<path d="M12 2v4M10 4h4M6 21V12l6-5 6 5v9zM10 21v-5h4v5"/>',
+  biz: '<path d="M4 9l1.6-5h12.8L20 9M4 9v11h16V9M4 9c0 1.7 1.3 3 2.7 3S9.4 10.7 9.4 9c0 1.7 1.3 3 2.6 3s2.6-1.3 2.6-3c0 1.7 1.3 3 2.7 3s2.7-1.3 2.7-3"/>',
+  otl: '<path d="M3 19V6M3 15h18v4M21 15v-2.5A3.5 3.5 0 0 0 17.5 9H11v6"/><circle cx="7" cy="11.5" r="1.6"/>',
+  ist: '<path d="M3 20h18M5 20V10M9.7 20V10M14.3 20V10M19 20V10M3 9l9-6 9 6z"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  right: '<path d="M9 5l7 7-7 7"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  google: '<path d="M21 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h5a4.3 4.3 0 0 1-1.9 2.8v2.3h3A9 9 0 0 0 21 12.2z"/><path d="M12 21c2.5 0 4.6-.8 6.1-2.3l-3-2.3a5.6 5.6 0 0 1-8.4-2.9H3.6v2.4A9 9 0 0 0 12 21z"/><path d="M6.7 13.5a5.4 5.4 0 0 1 0-3.4V7.7H3.6a9 9 0 0 0 0 8.2z"/><path d="M12 6.6c1.4 0 2.6.5 3.6 1.4l2.7-2.7A9 9 0 0 0 3.6 7.7l3.1 2.4C7.4 8 9.5 6.6 12 6.6z"/>'
+};
+const svg = (k, s, w) => '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 1.9) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[k] + "</svg>";
+
+/* Imaj yo: ilistrasyon orijinal, pa foto. */
+const scene = (sky, ground, inner) => '<svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="160" height="120" fill="' + sky + '"/><rect y="96" width="160" height="24" fill="' + ground + '"/>' + inner + "</svg>";
+const ART = {
+  otl: scene("#f7e4ef", "#cfd6e6",
+    '<rect x="44" y="16" width="72" height="80" fill="#b0357c"/><rect x="40" y="12" width="80" height="8" fill="#7d2358"/>' +
+    '<g fill="#ffe9a8"><rect x="52" y="28" width="12" height="11"/><rect x="74" y="28" width="12" height="11"/><rect x="96" y="28" width="12" height="11"/>' +
+    '<rect x="52" y="46" width="12" height="11"/><rect x="74" y="46" width="12" height="11"/><rect x="96" y="46" width="12" height="11"/>' +
+    '<rect x="52" y="64" width="12" height="11"/><rect x="96" y="64" width="12" height="11"/></g>' +
+    '<rect x="72" y="70" width="16" height="26" fill="#3d1030"/><rect x="62" y="86" width="36" height="4" fill="#ffe9a8"/>'),
+  lek: scene("#e3eafc", "#7fb77e",
+    '<rect x="28" y="54" width="104" height="42" fill="#e8a33d"/><polygon points="24,54 80,26 136,54" fill="#1740b8"/>' +
+    '<rect x="72" y="72" width="16" height="24" fill="#0d1b36"/><rect x="40" y="64" width="18" height="14" fill="#ffffff"/><rect x="102" y="64" width="18" height="14" fill="#ffffff"/>' +
+    '<circle cx="80" cy="44" r="6" fill="#ffffff"/><rect x="144" y="18" width="2.5" height="78" fill="#55627f"/><rect x="146.5" y="18" width="12" height="5" fill="#1740b8"/><rect x="146.5" y="23" width="12" height="5" fill="#c8102e"/>'),
+  leg: scene("#efe9f8", "#9bc58f",
+    '<rect x="36" y="58" width="88" height="38" fill="#f5f1fb"/><polygon points="30,58 80,38 130,58" fill="#7a3fb0"/>' +
+    '<rect x="68" y="26" width="24" height="34" fill="#f5f1fb"/><polygon points="64,26 80,10 96,26" fill="#7a3fb0"/>' +
+    '<rect x="79" y="2" width="2.5" height="11" fill="#3b1d5e"/><rect x="75.5" y="5.5" width="9.5" height="2.5" fill="#3b1d5e"/>' +
+    '<circle cx="80" cy="40" r="5" fill="#7a3fb0"/><rect x="72" y="72" width="16" height="24" rx="8" fill="#3b1d5e"/>' +
+    '<rect x="44" y="68" width="10" height="16" rx="5" fill="#7a3fb0"/><rect x="106" y="68" width="10" height="16" rx="5" fill="#7a3fb0"/>'),
+  ist: scene("#def2ee", "#5fae8a",
+    '<polygon points="18,96 30,50 130,50 142,96" fill="#b9b29a"/>' +
+    '<g fill="#b9b29a"><rect x="30" y="41" width="12" height="11"/><rect x="50" y="41" width="12" height="11"/><rect x="70" y="41" width="12" height="11"/><rect x="90" y="41" width="12" height="11"/><rect x="110" y="41" width="12" height="11"/></g>' +
+    '<rect x="68" y="68" width="24" height="28" rx="12" fill="#5a5846"/><rect x="44" y="62" width="4" height="14" fill="#5a5846"/><rect x="112" y="62" width="4" height="14" fill="#5a5846"/>' +
+    '<rect x="79" y="14" width="2" height="28" fill="#5a5846"/><rect x="81" y="14" width="18" height="6" fill="#1740b8"/><rect x="81" y="20" width="18" height="6" fill="#c8102e"/>'),
+  biz: scene("#fbeed6", "#cfd6e6",
+    '<rect x="28" y="48" width="104" height="48" fill="#ffffff"/><rect x="50" y="18" width="60" height="12" rx="2" fill="#0d1b36"/>' +
+    '<g><rect x="28" y="32" width="21" height="18" fill="#b36b00"/><rect x="49" y="32" width="21" height="18" fill="#ffffff"/><rect x="70" y="32" width="21" height="18" fill="#b36b00"/><rect x="91" y="32" width="21" height="18" fill="#ffffff"/><rect x="112" y="32" width="20" height="18" fill="#b36b00"/></g>' +
+    '<rect x="28" y="48" width="104" height="3" fill="#8a5200"/><rect x="38" y="60" width="44" height="26" fill="#bcd6f2"/><rect x="94" y="60" width="26" height="36" fill="#b36b00"/><circle cx="114" cy="80" r="1.8" fill="#fff"/>'),
+  hop: scene("#fde7ea", "#cfd6e6",
+    '<rect x="34" y="34" width="92" height="62" fill="#ffffff"/><rect x="28" y="28" width="104" height="10" fill="#c8102e"/>' +
+    '<rect x="75.5" y="44" width="9" height="24" fill="#c8102e"/><rect x="68" y="51.5" width="24" height="9" fill="#c8102e"/>' +
+    '<rect x="72" y="74" width="16" height="22" fill="#0d1b36"/><rect x="42" y="72" width="16" height="13" fill="#9fb4dc"/><rect x="102" y="72" width="16" height="13" fill="#9fb4dc"/>')
+};
+const CAT_KEYS = ["hop", "lek", "leg", "biz", "otl", "ist"];
+const HOME_ORDER = ["otl", "lek", "leg", "ist", "biz", "hop"];
+const CCOL = { hop: "var(--c-hop)", lek: "var(--c-lek)", leg: "var(--c-leg)", biz: "var(--c-biz)", otl: "var(--c-otl)", ist: "var(--c-ist)" };
+
+const OWNER = { name: "John-Adams François", tel: "+509 3442 2018", email: "francoisjohnadams76@gmail.com" };
+const VERSION = "2.0";
+
+/* ---------- distances (kalkil sou aparèy la, san entènèt) ---------- */
+function haversine(a, b) {
+  const R = 6371, r = Math.PI / 180, dLa = (b.lat - a.lat) * r, dLn = (b.lng - a.lng) * r;
+  const h = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLn / 2) * Math.sin(dLn / 2);
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+/* Wout yo pa dwat: distans an liy dwat x 1.35. Machin 30 km/è, a pye 5 km/è. */
+const road = (p) => haversine(state.pos, p) * 1.35;
+function fmtDur(min) { min = Math.max(1, Math.round(min)); if (min < 60) return min + " " + t("min"); const h = Math.floor(min / 60), m = min % 60; return h + " " + t("hr") + (m ? " " + (m < 10 ? "0" : "") + m : ""); }
+function fmtDist(km) { if (km < 1) return Math.max(10, Math.round(km * 100) * 10) + " m"; return (km < 10 ? km.toFixed(1) : Math.round(km)) + " km"; }
+function sortByDist(list) { list.forEach((p) => { p.km = road(p); }); return list.slice().sort((a, b) => a.km - b.km); }
+const posLabel = () => (state.pos.src === "gps" ? t("gps_label") : state.pos.label);
+
+function placeItem(p) {
+  let lines = "<span>~" + fmtDur(p.km / 30 * 60) + " " + t("by_car") + "</span>";
+  if (p.km <= 10) lines += "<span>~" + fmtDur(p.km / 5 * 60) + " " + t("on_foot") + "</span>";
+  return '<li><button class="place" type="button" data-open="' + esc(p.id) + '"><div class="info">' +
+    '<span class="tag" style="--dot:' + (CCOL[p.cat] || "var(--muted)") + '"><span class="dot"></span>' + esc(t("c_" + p.cat)) + "</span>" +
+    "<h3>" + esc(p.name) + "</h3><p>" + esc(p.commune) + " · " + esc(depById(p.dep).n) + "</p></div>" +
+    '<div class="dist"><strong>' + fmtDist(p.km) + "</strong>" + lines + "</div></button></li>";
+}
+function placeList(list, emptyHtml) {
+  if (!list.length) return emptyHtml;
+  return '<ul class="list">' + sortByDist(list).map(placeItem).join("") + "</ul>";
+}
+const statusPill = () => '<span class="pill ' + (state.online ? "on" : "") + '"><i></i>' + (state.online ? t("online") : t("offline")) + "</span>";
+
+/* ---------- views ---------- */
+function renderHome() {
+  $("v-home").innerHTML = '<div class="imggrid">' + HOME_ORDER.map((k) =>
+    '<button class="imgtile" type="button" data-catgo="' + k + '"><span class="pic">' + ART[k] + "</span><b>" + esc(t("c_" + k)) + "</b></button>"
+  ).join("") + "</div>";
+}
+
+function renderCat() {
+  const v = $("v-cat");
+  if (!state.cat) {
+    v.innerHTML = '<h1 class="h-title">' + t("cat_title") + '</h1><p class="sub">' + t("cat_sub") + '</p><div class="tiles">' +
+      CAT_KEYS.map((k) => {
+        const n = state.places.filter((p) => p.cat === k).length;
+        return '<button class="tile" type="button" data-catgo="' + k + '" style="--dot:' + CCOL[k] + '"><span class="ic">' + svg(k, 30) + "</span><b>" + esc(t("c_" + k)) + "</b><span>" + t("n_places", { n: n }) + "</span></button>";
+      }).join("") + "</div>";
+    return;
+  }
+  const list = state.places.filter((p) => p.cat === state.cat);
+  v.innerHTML = '<button class="back" type="button" data-back="cat">' + svg("back", 20, 2.2) + t("nav_cat") + "</button>" +
+    '<h1 class="h-title" style="color:' + CCOL[state.cat] + '">' + esc(t("c_" + state.cat)) + "</h1>" +
+    '<p class="sub">' + t("cat_list_sub", { n: list.length }) + "</p>" +
+    placeList(list, '<div class="empty">' + t("cat_empty") + "</div>");
+}
+
+function renderDep() {
+  const v = $("v-dep");
+  if (!state.dep) {
+    v.innerHTML = '<h1 class="h-title">' + t("dep_title") + '</h1><p class="sub">' + t("dep_sub") + '</p><div class="list">' +
+      DEPS.map((d) => {
+        const n = state.places.filter((p) => p.dep === d.id).length;
+        return '<button class="dep-row" type="button" data-depgo="' + d.id + '"><div><b>' + esc(d.n) + "</b><span>" + esc(t("dep_row", { cl: d.cl, n: COMM[d.id].length })) + '</span></div><div class="n">' + t("n_places", { n: n }) + " " + svg("right", 18, 2.2) + "</div></button>";
+      }).join("") + "</div>";
+    return;
+  }
+  const d = depById(state.dep);
+  const cm = state.commune || chefLieu(d.id);
+  const isCl = cm === chefLieu(d.id);
+  const inCom = state.places.filter((p) => p.dep === d.id && p.commune === cm);
+  const list = inCom.filter((p) => state.dcat === "all" || p.cat === state.dcat);
+  const head = '<button class="back" type="button" data-back="dep">' + svg("back", 20, 2.2) + t("nav_dep") + "</button>" +
+    '<h1 class="h-title">' + esc(d.n) + "</h1>" +
+    '<p class="lbl">' + t("lbl_commune") + '</p><div class="chips">' +
+    COMM[d.id].map((c) => '<button class="chip" type="button" data-commune="' + esc(c) + '" aria-pressed="' + (c === cm) + '">' + esc(c) + (c === chefLieu(d.id) ? " ★" : "") + "</button>").join("") + "</div>" +
+    '<p class="lbl">' + t("lbl_cat") + '</p><div class="chips">' +
+    '<button class="chip" type="button" data-dcat="all" aria-pressed="' + (state.dcat === "all") + '">' + t("all") + "</button>" +
+    CAT_KEYS.map((k) => '<button class="chip" type="button" data-dcat="' + k + '" aria-pressed="' + (state.dcat === k) + '"><span class="dot" style="--dot:' + CCOL[k] + '"></span>' + esc(t("c_" + k)) + "</button>").join("") + "</div>" +
+    '<p class="note">' + esc(cm) + (isCl ? " · " + t("cl_note") : "") + " · " + t("n_places", { n: list.length }) + "</p>";
+  const empty = '<div class="empty"><span>' + esc(t(state.dcat !== "all" ? "dep_empty_cat" : "dep_empty", { c: cm })) + "</span>" +
+    (!isCl ? '<button class="btn soft" type="button" data-commune="' + esc(chefLieu(d.id)) + '">' + esc(t("see_cl", { c: chefLieu(d.id) })) + "</button>" : "") + "</div>";
+  v.innerHTML = head + placeList(list, empty);
+}
+
+function nearestTown() {
+  let best = null;
+  DEPS.forEach((d) => { const k = haversine(state.pos, d); if (!best || k < best.k) best = { d: d, k: k }; });
+  return best;
+}
+function renderLoc() {
+  const nt = nearestTown();
+  const opts = DEPS.map((d) => '<option value="' + d.id + '"' + (state.pos.src === "city" && state.pos.id === d.id ? " selected" : "") + ">" + esc(d.cl) + " (" + esc(d.n) + ")</option>").join("");
+  const q = norm(state.lq || "");
+  const found = q ? state.places.filter((p) => norm(p.name + " " + p.commune + " " + t("c_" + p.cat)).indexOf(q) !== -1) : state.places;
+  $("v-loc").innerHTML =
+    '<h1 class="h-title">' + t("loc_title") + "</h1><p>" + statusPill() + "</p>" +
+    '<div class="card"><span class="lbl">' + t("you_are") + '</span><p class="big">' + esc(posLabel()) + "</p>" +
+    '<p class="note">' + state.pos.lat.toFixed(4) + ", " + state.pos.lng.toFixed(4) + " · " + t("nearest") + ": " + esc(nt.d.cl) + " (" + fmtDist(nt.k * 1.35) + ")</p></div>" +
+    '<button class="btn" type="button" id="gpsBtn">' + (state.locBusy ? t("btn_busy") : t("btn_gps")) + "</button>" +
+    (state.locMsg ? '<p class="note">' + esc(state.locMsg) + "</p>" : "") +
+    '<div class="field"><label class="lbl" for="citySel">' + t("or_city") + '</label><select id="citySel"><option value="">' + t("choose") + "</option>" + opts + "</select></div>" +
+    '<p class="sec">' + t("pick_place") + "</p>" +
+    '<div class="field"><input id="lq" type="search" placeholder="' + esc(t("find_ph")) + '" value="' + esc(state.lq || "") + '" aria-label="' + esc(t("find_ph")) + '"></div>' +
+    placeList(found.slice(0, 20), '<div class="empty">' + t("none") + "</div>");
+}
+
+function renderInfo() {
+  const row = (k, v, copy) => "<dt>" + k + "</dt><dd" + (v ? "" : ' class="na"') + ">" + (v ? esc(v) : t("na")) + (v && copy ? '<button class="copy" type="button" data-copy="' + esc(v) + '">' + t("copy") + "</button>" : "") + "</dd>";
+  const comm = Object.keys(COMM).reduce((a, k) => a + COMM[k].length, 0);
+  const u = state.user;
+  $("v-info").innerHTML =
+    '<div class="logo-big">' + svg("pin", 46, 1.8) + '</div><h1 class="h-title">Dam\'s Guide</h1><p class="sub">' + t("info_sub") + "</p>" +
+    (u ? '<p class="sec">' + t("account") + '</p><div class="card"><dl class="kv">' + row(t("name"), u.displayName || "") + row(t("email"), u.email || "") + "</dl>" +
+      '<div class="acts" style="margin-top:12px"><button class="sbtn" type="button" data-signout="1">' + t("signout") + "</button>" +
+      (isAdmin() ? '<button class="sbtn ok" type="button" data-go="admin">' + t("admin_btn") + "</button>" : "") + "</div></div>" : "") +
+    '<div class="card"><dl class="kv">' + row(t("version"), VERSION) + row(t("mode"), t("mode_v")) + row(t("places"), String(state.places.length)) + row(t("depts"), "10") + row(t("communes"), String(comm)) + "</dl></div>" +
+    '<p class="sec">' + t("owner") + '</p><div class="card"><dl class="kv">' + row(t("name"), OWNER.name) + row(t("phone"), OWNER.tel, true) + row(t("email"), OWNER.email, true) + "</dl></div>" +
+    '<p class="sec">' + t("language") + '</p><div class="chips">' + SPLASH.map((s) =>
+      '<button class="chip" type="button" data-lang="' + s.l + '" aria-pressed="' + (state.lang === s.l) + '">' + s.name + "</button>").join("") + "</div>" +
+    '<p class="note">' + t("info_note") + "</p>";
+}
+
+function renderSearch() {
+  const words = norm(state.q).split(/\s+/);
+  const found = state.places.filter((p) => {
+    const hay = norm(p.name + " " + p.commune + " " + t("c_" + p.cat) + " " + depById(p.dep).n + " " + (p.resp || "") + " " + (p.adr || ""));
+    return words.every((w) => hay.indexOf(w) !== -1);
+  });
+  $("v-search").innerHTML = '<p class="sub">' + esc(t("search_res", { n: found.length, q: state.q })) + "</p>" + placeList(found, '<div class="empty">' + t("search_none") + "</div>");
+}
+
+function renderNav() {
+  const items = [["cat", "nav_cat"], ["dep", "nav_dep"], ["home", "nav_home"], ["loc", "nav_loc"], ["info", "nav_info"]];
+  $("nav").innerHTML = items.map((it) => {
+    const k = it[0], cur = (state.view === k || (k === "info" && state.view === "admin")) && !state.q.trim(), label = t(it[1]);
+    if (k === "home") return '<button class="home" type="button" data-go="home"' + (cur ? ' aria-current="page"' : "") + '><span class="bub">' + svg("home", 26, 2.1) + "</span>" + label + "</button>";
+    return '<button type="button" data-go="' + k + '"' + (cur ? ' aria-current="page"' : "") + ">" + svg(k, 24) + label + "</button>";
+  }).join("");
+}
+
+function renderSheet() {
+  const sh = $("sheet");
+  const p = state.open === null ? null : findPlace(state.open);
+  if (!p) { sh.hidden = true; return; }
+  const d = depById(p.dep), km = road(p);
+  const row = (k, v, copy) => "<dt>" + k + "</dt><dd" + (v ? "" : ' class="na"') + ">" + (v ? esc(v) : t("na")) + (v && copy ? '<button class="copy" type="button" data-copy="' + esc(v) + '">' + t("copy") + "</button>" : "") + "</dd>";
+  const walk = km <= 10 ? "<span>~" + fmtDur(km / 5 * 60) + " " + t("on_foot") + "</span>" : "";
+  $("panel").innerHTML =
+    '<div class="sheet-head"><div><span class="tag" style="--dot:' + (CCOL[p.cat] || "var(--muted)") + '"><span class="dot"></span>' + esc(t("c_" + p.cat)) + "</span><h2>" + esc(p.name) + '</h2></div><button class="icon-btn" type="button" data-close="1" aria-label="' + esc(t("close")) + '">' + svg("close", 20, 2.2) + "</button></div>" +
+    '<div class="how"><div><span>' + esc(t("dist_from", { p: posLabel() })) + '</span><p class="big">' + fmtDist(km) + '</p></div><div style="text-align:right"><span>~' + fmtDur(km / 30 * 60) + " " + t("by_car") + "</span>" + walk + "</div></div>" +
+    '<dl class="kv">' + row(t("address"), p.adr || (p.commune + ", " + d.n)) + row(t("commune"), p.commune) + row(t("dept"), d.n) +
+    row(t("resp"), p.resp) + row(t("phone"), p.tel, true) + row(t("color"), p.color) + row(t("category"), t("c_" + p.cat)) +
+    row(t("position"), Number(p.lat).toFixed(4) + ", " + Number(p.lng).toFixed(4)) + "</dl>";
+  sh.hidden = false;
+}
+
+/* ---------- panèl administratè (Kreyòl sèlman) ---------- */
+const CAT_NAMES = { hop: "Lopital", lek: "Lekòl", leg: "Legliz", biz: "Biznis ak magazen", otl: "Otèl", ist: "Lye istorik" };
+function buildAdmin() {
+  if ($("admUsers")) return;
+  $("v-admin").innerHTML =
+    '<button class="back" type="button" data-go="info">' + svg("back", 20, 2.2) + "Info</button>" +
+    '<h1 class="h-title">Panèl administratè</h1>' +
+    '<div class="stats" id="admStats"></div>' +
+    '<p class="sec">Itilizatè</p><div class="list" id="admUsers"></div>' +
+    '<p class="sec" id="formTitle">Ajoute yon kote</p>' +
+    '<form class="card form" id="plForm" autocomplete="off">' +
+    '<div><label for="f_name">Non kote a</label><input id="f_name" type="text"></div>' +
+    '<div class="two"><div><label for="f_cat">Kategori</label><select id="f_cat">' + CAT_KEYS.map((k) => '<option value="' + k + '">' + CAT_NAMES[k] + "</option>").join("") + "</select></div>" +
+    '<div><label for="f_dep">Depatman</label><select id="f_dep">' + DEPS.map((d) => '<option value="' + d.id + '">' + esc(d.n) + "</option>").join("") + "</select></div></div>" +
+    '<div><label for="f_com">Komin</label><select id="f_com"></select></div>' +
+    '<div class="two"><div><label for="f_lat">Latitid</label><input id="f_lat" type="text" inputmode="decimal" placeholder="18.5413"></div>' +
+    '<div><label for="f_lng">Lonjitid</label><input id="f_lng" type="text" inputmode="decimal" placeholder="-72.3390"></div></div>' +
+    '<button class="sbtn" type="button" id="f_gps">Itilize pozisyon mwen kounye a</button>' +
+    '<div><label for="f_resp">Responsab</label><input id="f_resp" type="text"></div>' +
+    '<div class="two"><div><label for="f_tel">Telefòn</label><input id="f_tel" type="text" inputmode="tel"></div>' +
+    '<div><label for="f_color">Koulè bilding lan</label><input id="f_color" type="text"></div></div>' +
+    '<div><label for="f_adr">Adrès</label><input id="f_adr" type="text"></div>' +
+    '<div class="acts"><button class="btn" type="submit" id="f_save">Sove</button><button class="sbtn" type="button" id="f_cancel" hidden>Anile modifikasyon</button></div>' +
+    '<p class="note" id="f_msg"></p></form>' +
+    '<p class="sec">Ajoute plizyè kote ansanm</p>' +
+    '<div class="card form"><p class="note">Yon liy pou chak kote:<br>Non | kategori | komin | depatman | lat, lng | responsab | telefòn | koulè | adrès<br>Egzanp: Lekòl Nasyonal | lekòl | Hinche | Centre | 19.15, -72.01 | Jan Pyè | +509 3000 0000 | jòn | Rit Prensipal</p>' +
+    '<textarea id="impText" rows="6" aria-label="Lis kote yo"></textarea><button class="btn" type="button" id="impBtn">Enpòte</button><p class="note" id="impMsg"></p></div>' +
+    '<p class="sec">Kote anrejistre (<span id="admCount">0</span>)</p><div class="list" id="admPlaces"></div>';
+  fillCommune("ouest");
+}
+function fillCommune(depId, sel) {
+  $("f_com").innerHTML = (COMM[depId] || []).map((c) => '<option value="' + esc(c) + '"' + (c === sel ? " selected" : "") + ">" + esc(c) + "</option>").join("");
+}
+function fmtDate(ts) { try { return ts && ts.toDate ? ts.toDate().toLocaleDateString() : ""; } catch (e) { return ""; } }
+function renderAdminLists() {
+  if (!$("admUsers")) return;
+  const us = state.users.slice().sort((a, b) => (a.status === "pending" ? -1 : 0) - (b.status === "pending" ? -1 : 0) || String(a.email).localeCompare(String(b.email)));
+  const count = (s) => state.users.filter((u) => u.status === s).length;
+  $("admStats").innerHTML =
+    '<div class="stat"><b>' + state.users.length + "</b><span>Total itilizatè</span></div>" +
+    '<div class="stat"><b>' + count("pending") + "</b><span>An atant</span></div>" +
+    '<div class="stat"><b>' + count("approved") + "</b><span>Apwouve</span></div>" +
+    '<div class="stat"><b>' + count("blocked") + "</b><span>Bloke</span></div>";
+  const lab = { pending: "An atant", approved: "Apwouve", blocked: "Bloke" };
+  $("admUsers").innerHTML = us.length ? us.map((u) => {
+    const acts = (u.status !== "approved" ? '<button class="sbtn ok" type="button" data-uset="approved" data-uid="' + esc(u.id) + '">Apwouve</button>' : "") +
+      (u.status !== "blocked" ? '<button class="sbtn no" type="button" data-uset="blocked" data-uid="' + esc(u.id) + '">Bloke</button>' : "");
+    return '<div class="urow"><div class="em">' + esc(u.name || "(san non)") + '</div><small>' + esc(u.email) + (fmtDate(u.createdAt) ? " · " + fmtDate(u.createdAt) : "") + '</small><div><span class="st ' + esc(u.status) + '">' + esc(lab[u.status] || u.status) + "</span></div>" +
+      (u.email === ADMIN_EMAIL ? "" : '<div class="acts">' + acts + "</div>") + "</div>";
+  }).join("") : '<div class="empty">Poko gen itilizatè.</div>';
+  const ps = state.places.slice().sort((a, b) => String(a.name).localeCompare(String(b.name)));
+  $("admCount").textContent = ps.length;
+  $("admPlaces").innerHTML = ps.length ? ps.map((p) =>
+    '<div class="urow"><div class="em">' + esc(p.name) + "</div><small>" + esc(CAT_NAMES[p.cat] || p.cat) + " · " + esc(p.commune) + " · " + esc(depById(p.dep).n) + '</small><div class="acts">' +
+    '<button class="sbtn" type="button" data-pedit="' + esc(p.id) + '">Modifye</button>' +
+    (state.confirmDel === p.id ? '<button class="sbtn no" type="button" data-pdel="' + esc(p.id) + '">Konfime efase</button>' : '<button class="sbtn no" type="button" data-pdel="' + esc(p.id) + '">Efase</button>') +
+    "</div></div>").join("") : '<div class="empty">Poko gen kote anrejistre.</div>';
+}
+function renderAdmin() { buildAdmin(); renderAdminLists(); }
+
+function parseLatLng(latS, lngS) {
+  let a = String(latS || "").trim(), b = String(lngS || "").trim();
+  if (a.indexOf(",") !== -1 && !b) { const p = a.split(","); a = p[0].trim(); b = (p[1] || "").trim(); }
+  return { lat: parseFloat(a.replace(",", ".")), lng: parseFloat(b.replace(",", ".")) };
+}
+function coordError(c) {
+  if (!isFinite(c.lat) || !isFinite(c.lng)) return "Pozisyon an pa valid. Mete de nimewo (egzanp 18.5413 ak -72.3390).";
+  if (c.lat < 17 || c.lat > 21 || c.lng < -76 || c.lng > -71) return "Pozisyon an pa sanble nan peyi Dayiti. Verifye siy (-) lonjitid la.";
+  return "";
+}
+function setMsg(id, text, bad) { const el = $(id); if (el) { el.textContent = text; el.className = "note " + (bad ? "msg-bad" : "msg-ok"); } }
+
+async function savePlace() {
+  const v = (id) => $(id).value.trim();
+  if (!v("f_name")) { setMsg("f_msg", "Ekri non kote a.", true); return; }
+  const c = parseLatLng(v("f_lat"), v("f_lng"));
+  const err = coordError(c);
+  if (err) { setMsg("f_msg", err, true); return; }
+  const data = { name: v("f_name"), cat: v("f_cat"), dep: v("f_dep"), commune: v("f_com"), lat: c.lat, lng: c.lng, resp: v("f_resp"), tel: v("f_tel"), color: v("f_color"), adr: v("f_adr") };
+  try {
+    if (state.edit) { await updateDoc(doc(db, "places", state.edit), Object.assign({}, data, { updatedAt: serverTimestamp() })); setMsg("f_msg", "Modifikasyon sove.", false); }
+    else { await addDoc(collection(db, "places"), Object.assign({}, data, { createdAt: serverTimestamp() })); setMsg("f_msg", "Kote a ajoute.", false); }
+    resetForm(true);
+  } catch (e) { setMsg("f_msg", "Erè: " + (e.code || e.message), true); }
+}
+function resetForm(keepMsg) {
+  state.edit = null;
+  ["f_name", "f_lat", "f_lng", "f_resp", "f_tel", "f_color", "f_adr"].forEach((id) => { $(id).value = ""; });
+  $("formTitle").textContent = "Ajoute yon kote"; $("f_cancel").hidden = true;
+  if (!keepMsg) setMsg("f_msg", "", false);
+}
+function editPlace(id) {
+  const p = findPlace(id); if (!p) return;
+  state.edit = id;
+  $("f_name").value = p.name || ""; $("f_cat").value = p.cat; $("f_dep").value = p.dep; fillCommune(p.dep, p.commune);
+  $("f_lat").value = p.lat; $("f_lng").value = p.lng; $("f_resp").value = p.resp || ""; $("f_tel").value = p.tel || "";
+  $("f_color").value = p.color || ""; $("f_adr").value = p.adr || "";
+  $("formTitle").textContent = "Modifye kote a"; $("f_cancel").hidden = false; setMsg("f_msg", "", false);
+  $("formTitle").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function catFromWord(w) {
+  const n = norm(w);
+  if (/lopital|hopital|hospital|klinik|clinique/.test(n)) return "hop";
+  if (/lekol|ecole|school|inivesite|universite|college|lise/.test(n)) return "lek";
+  if (/legliz|eglise|church|katedral|cathedrale|chapel|kapel/.test(n)) return "leg";
+  if (/otel|hotel/.test(n)) return "otl";
+  if (/istorik|historique|historic|fort|sitadel|citadelle|monimen|mize|musee|sit/.test(n)) return "ist";
+  if (/biznis|magazen|commerce|store|business|boutik|machann|mache|market|supermarche/.test(n)) return "biz";
+  return "";
+}
+function parseImport(text) {
+  const rows = [], errors = [];
+  text.split(/\r?\n/).forEach((line, i) => {
+    if (!line.trim()) return;
+    const f = line.split("|").map((x) => x.trim());
+    const nm = f[0], cat = catFromWord(f[1] || "");
+    if (!nm) { errors.push("Liy " + (i + 1) + ": non kote a manke."); return; }
+    if (!cat) { errors.push("Liy " + (i + 1) + ": kategori pa rekonèt (" + (f[1] || "vid") + ")."); return; }
+    let dep = DEPS.filter((d) => norm(d.n) === norm(f[3]) || d.id === norm(f[3]))[0];
+    const comF = f[2] || "";
+    if (!dep) dep = DEPS.filter((d) => COMM[d.id].some((c) => norm(c) === norm(comF)))[0];
+    if (!dep) { errors.push("Liy " + (i + 1) + ": depatman pa rekonèt."); return; }
+    const commune = COMM[dep.id].filter((c) => norm(c) === norm(comF))[0] || comF || chefLieu(dep.id);
+    const c = parseLatLng(f[4] || "", "");
+    const ce = coordError(c);
+    if (ce) { errors.push("Liy " + (i + 1) + ": " + ce); return; }
+    rows.push({ name: nm, cat: cat, dep: dep.id, commune: commune, lat: c.lat, lng: c.lng, resp: f[5] || "", tel: f[6] || "", color: f[7] || "", adr: f[8] || "" });
+  });
+  return { rows: rows, errors: errors };
+}
+async function runImport() {
+  const r = parseImport($("impText").value);
+  if (!r.rows.length) { setMsg("impMsg", r.errors.length ? r.errors.join(" ") : "Pa gen anyen pou enpòte.", true); return; }
+  try {
+    for (let i = 0; i < r.rows.length; i += 400) {
+      const b = writeBatch(db);
+      r.rows.slice(i, i + 400).forEach((row) => b.set(doc(collection(db, "places")), Object.assign({}, row, { createdAt: serverTimestamp() })));
+      await b.commit();
+    }
+    $("impText").value = "";
+    setMsg("impMsg", r.rows.length + " kote ajoute." + (r.errors.length ? " " + r.errors.length + " erè: " + r.errors.join(" ") : ""), r.errors.length > 0);
+  } catch (e) { setMsg("impMsg", "Erè: " + (e.code || e.message), true); }
+}
+
+/* ---------- render prensipal ---------- */
+function render() {
+  document.documentElement.lang = state.lang;
+  $("q").placeholder = t("search_ph");
+  $("q").setAttribute("aria-label", t("search_aria"));
+  $("searchBtn").setAttribute("aria-label", t("search_aria"));
+  const searching = state.q.trim().length > 0;
+  ["home", "cat", "dep", "loc", "info", "admin", "search"].forEach((k) => { $("v-" + k).hidden = !(searching ? k === "search" : k === state.view); });
+  if (searching) renderSearch();
+  else if (state.view === "home") renderHome();
+  else if (state.view === "cat") renderCat();
+  else if (state.view === "dep") renderDep();
+  else if (state.view === "loc") renderLoc();
+  else if (state.view === "admin" && isAdmin()) renderAdmin();
+  else renderInfo();
+  renderNav();
+  renderSheet();
+}
+
+/* ---------- gate: login / apwobasyon ---------- */
+function renderGate() {
+  const body = $("gateBody"), foot = $("gateFoot");
+  const langs = '<div class="gate-langs">' + SPLASH.map((s) => '<button type="button" data-lang="' + s.l + '" aria-pressed="' + (state.lang === s.l) + '">' + s.name + "</button>").join("") + "</div>";
+  const out = '<button class="gbtn ghost" type="button" data-signout="1">' + esc(t("signout")) + "</button>";
+  if (!state.authReady || (state.user && state.status === null)) {
+    body.innerHTML = '<p class="gate-text">' + esc(t("gate_wait")) + "</p>"; foot.innerHTML = state.user ? out : ""; return;
+  }
+  if (!state.user) {
+    body.innerHTML = '<h1 class="gate-title">' + esc(t("gate_title")) + '</h1><p class="gate-text">' + esc(t("gate_text")) + "</p>" +
+      (!state.online ? '<p class="gate-err">' + esc(t("gate_offline")) + "</p>" : "") +
+      (state.gateMsg ? '<p class="gate-err">' + esc(state.gateMsg) + "</p>" : "");
+    foot.innerHTML = '<button class="gbtn" type="button" data-signin="1"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + I.google + "</svg>" + esc(t("gate_btn")) + "</button>" +
+      '<p class="gate-small">' + esc(t("gate_priv")) + "</p>" + langs;
+    return;
+  }
+  if (state.status === "blocked") {
+    body.innerHTML = '<h1 class="gate-title">' + esc(t("block_title")) + '</h1><p class="gate-text">' + esc(t("block_text")) + '</p><p class="gate-small">' + esc(state.user.email || "") + "</p>";
+    foot.innerHTML = out + langs; return;
+  }
+  body.innerHTML = '<h1 class="gate-title">' + esc(t("pend_title")) + '</h1><p class="gate-text">' + esc(t("pend_text")) + '</p><p class="gate-small">' + esc(state.user.email || "") + "</p>";
+  foot.innerHTML = out + langs;
+}
+function route() {
+  if (state.stage !== "main") return;
+  const ok = !!state.user && state.status === "approved";
+  $("app").hidden = !ok;
+  $("gate").hidden = ok;
+  if (ok) render(); else renderGate();
+}
+
+let unsubUser = null, unsubPlaces = null, unsubUsers = null;
+function cleanup() {
+  [unsubUser, unsubPlaces, unsubUsers].forEach((f) => { if (f) f(); });
+  unsubUser = unsubPlaces = unsubUsers = null;
+  state.places = []; state.users = []; state.status = null;
+}
+function startPlaces() {
+  unsubPlaces = onSnapshot(collection(db, "places"), (snap) => {
+    state.places = snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
+    route();
+  }, () => {});
+}
+function startUsers() {
+  unsubUsers = onSnapshot(collection(db, "users"), (snap) => {
+    state.users = snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
+    if (state.view === "admin") renderAdminLists();
+  }, () => {});
+}
+async function wipeCache() { try { await terminate(db); await clearIndexedDbPersistence(db); } catch (e) {} }
+function afterStatus() {
+  if (state.status === "approved") {
+    if (!unsubPlaces) startPlaces();
+    if (isAdmin() && !unsubUsers) startUsers();
+  } else {
+    if (unsubPlaces) { unsubPlaces(); unsubPlaces = null; }
+    state.places = [];
+    if (state.status === "blocked") wipeCache();
+  }
+  route();
+}
+onAuthStateChanged(auth, async (u) => {
+  cleanup();
+  state.user = u; state.authReady = true;
+  if (!u) { $("v-admin").innerHTML = ""; route(); return; }
+  const ref = doc(db, "users", u.uid);
+  const admin = isAdmin();
+  if (admin) state.status = "approved";
+  route();
+  try {
+    const s = await getDoc(ref);
+    if (!s.exists()) await setDoc(ref, { email: u.email || "", name: u.displayName || "", status: admin ? "approved" : "pending", createdAt: serverTimestamp() });
+  } catch (e) { /* san entènèt: nou itilize kopi lokal la */ }
+  unsubUser = onSnapshot(ref, (s) => {
+    const st = s.exists() ? s.data().status : "pending";
+    state.status = admin ? "approved" : st;
+    afterStatus();
+  }, () => {});
+  updateDoc(ref, { lastSeen: serverTimestamp() }).catch(() => {});
+});
+
+async function signIn() {
+  state.gateMsg = "";
+  try {
+    const p = new GoogleAuthProvider();
+    p.setCustomParameters({ prompt: "select_account" });
+    await signInWithPopup(auth, p);
+  } catch (e) {
+    const quiet = e && (e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request");
+    state.gateMsg = quiet ? "" : t("gate_err") + " (" + ((e && e.code) || "?") + ")";
+    renderGate();
+  }
+}
+async function signOutNow() {
+  const wasBlocked = state.status === "blocked";
+  try { await signOut(auth); } catch (e) {}
+  state.view = "home";
+  if (wasBlocked) location.reload();
+}
+
+/* ---------- position ---------- */
+function setCity(id) {
+  const d = depById(id).cl ? depById(id) : DEPS[0];
+  store("dg-city", d.id);
+  state.pos = { lat: d.lat, lng: d.lng, label: d.cl, src: "city", id: d.id };
+}
+function locate() {
+  state.tried = true;
+  if (!navigator.geolocation) { state.locMsg = t("no_gps"); render(); return; }
+  state.locBusy = true; state.locMsg = ""; render();
+  const done = (msg) => { state.locBusy = false; state.locMsg = msg; render(); };
+  try {
+    navigator.geolocation.getCurrentPosition((r) => {
+      state.pos = { lat: r.coords.latitude, lng: r.coords.longitude, label: "", src: "gps" };
+      done(t("gps_ok"));
+    }, () => done(t("gps_fail")), { enableHighAccuracy: true, timeout: 10000 });
+  } catch (e) { done(t("gps_fail")); }
+}
+
+/* ---------- splash ---------- */
+let timer = null, spIdx = 0, locked = false;
+function setSegs(cur) {
+  const segs = $("spSegs").children;
+  for (let i = 0; i < segs.length; i++) {
+    segs[i].className = "seg" + (i < cur ? " done" : "");
+    if (i === cur) { void segs[i].offsetWidth; segs[i].className = "seg active"; }
+  }
+}
+function showSplash(i) {
+  spIdx = i;
+  const s = SPLASH[i];
+  $("splash").style.backgroundColor = s.bg;
+  $("spLang").textContent = s.name;
+  const h = $("spText"); h.textContent = s.text; h.className = ""; void h.offsetWidth; h.className = "swap";
+  $("langCode").textContent = s.code;
+  $("skipBtn").textContent = T[s.l].skip;
+  $("splash").setAttribute("lang", s.l);
+  setSegs(i);
+  clearTimeout(timer);
+  timer = setTimeout(() => { if (!locked && i < SPLASH.length - 1) showSplash(i + 1); else toAsk(); }, 3000);
+}
+function toAsk() {
+  clearTimeout(timer);
+  state.stage = "ask";
+  $("splash").hidden = true;
+  $("ask").hidden = false;
+  $("ask").setAttribute("lang", state.lang);
+  $("askBody").innerHTML = '<h1 class="ask-line">' + esc(t("ask1")) + '</h1><h1 class="ask-line">' + esc(t("ask2")) + '</h1><h1 class="ask-line">' + esc(t("ask3")) + "</h1>";
+  $("askSkip").textContent = t("skip");
+  const seg = $("askSeg"); seg.style.setProperty("--dur", "4s"); seg.className = "seg"; void seg.offsetWidth; seg.className = "seg active";
+  timer = setTimeout(toApp, 4000);
+}
+function toApp() {
+  clearTimeout(timer);
+  state.stage = "main";
+  $("splash").hidden = true; $("ask").hidden = true;
+  state.view = "home";
+  route();
+}
+
+/* ---------- events ---------- */
+$("langBtn").addEventListener("click", () => {
+  locked = true;
+  const next = (spIdx + 1) % SPLASH.length;
+  state.lang = SPLASH[next].l;
+  store("dg-lang", state.lang);
+  showSplash(next);
+});
+$("skipBtn").addEventListener("click", toAsk);
+$("askSkip").addEventListener("click", toApp);
+
+document.addEventListener("click", (e) => {
+  const tg = e.target; let el;
+  if (tg.closest("[data-signin]")) { signIn(); return; }
+  if (tg.closest("[data-signout]")) { signOutNow(); return; }
+  if ((el = tg.closest("[data-close]")) || tg.id === "sheet") { state.open = null; render(); return; }
+  if ((el = tg.closest("[data-copy]"))) {
+    const v = el.getAttribute("data-copy");
+    try { navigator.clipboard.writeText(v).then(() => { el.textContent = t("copied"); }, () => { el.textContent = v; }); } catch (err) { el.textContent = v; }
+    return;
+  }
+  if ((el = tg.closest("[data-open]"))) { state.open = el.getAttribute("data-open"); render(); return; }
+  if ((el = tg.closest("[data-lang]"))) {
+    state.lang = el.getAttribute("data-lang"); store("dg-lang", state.lang);
+    if (state.stage === "main") route();
+    return;
+  }
+  if ((el = tg.closest("[data-uset]"))) {
+    updateDoc(doc(db, "users", el.getAttribute("data-uid")), { status: el.getAttribute("data-uset") }).catch(() => {});
+    return;
+  }
+  if ((el = tg.closest("[data-pedit]"))) { editPlace(el.getAttribute("data-pedit")); return; }
+  if ((el = tg.closest("[data-pdel]"))) {
+    const id = el.getAttribute("data-pdel");
+    if (state.confirmDel === id) { state.confirmDel = null; deleteDoc(doc(db, "places", id)).catch(() => {}); }
+    else { state.confirmDel = id; renderAdminLists(); }
+    return;
+  }
+  if ((el = tg.closest("[data-go]"))) {
+    const k = el.getAttribute("data-go");
+    if (state.q.trim()) { state.q = ""; $("q").value = ""; $("searchRow").hidden = true; $("searchBtn").setAttribute("aria-expanded", "false"); }
+    if (state.view === k) { if (k === "cat") state.cat = null; if (k === "dep") { state.dep = null; state.commune = null; state.dcat = "all"; } }
+    state.view = k;
+    render();
+    $("main").scrollTop = 0;
+    if (k === "loc" && state.online && !state.tried) locate();
+    return;
+  }
+  if ((el = tg.closest("[data-catgo]"))) {
+    if (state.q.trim()) { state.q = ""; $("q").value = ""; }
+    state.cat = el.getAttribute("data-catgo"); state.view = "cat"; render(); $("main").scrollTop = 0; return;
+  }
+  if ((el = tg.closest("[data-depgo]"))) { state.dep = el.getAttribute("data-depgo"); state.commune = null; state.dcat = "all"; render(); $("main").scrollTop = 0; return; }
+  if ((el = tg.closest("[data-back]"))) {
+    if (el.getAttribute("data-back") === "cat") state.cat = null; else { state.dep = null; state.commune = null; state.dcat = "all"; }
+    render(); return;
+  }
+  if ((el = tg.closest("[data-commune]"))) { state.commune = el.getAttribute("data-commune"); renderDep(); return; }
+  if ((el = tg.closest("[data-dcat]"))) { state.dcat = el.getAttribute("data-dcat"); renderDep(); return; }
+  if (tg.closest("#gpsBtn")) { locate(); return; }
+  if (tg.closest("#brandBtn")) { state.view = "home"; render(); return; }
+  if (tg.closest("#f_gps")) {
+    if (!navigator.geolocation) { setMsg("f_msg", "Aparèy sa a pa gen GPS.", true); return; }
+    setMsg("f_msg", "Y ap chèche pozisyon...", false);
+    navigator.geolocation.getCurrentPosition((r) => {
+      $("f_lat").value = r.coords.latitude.toFixed(6); $("f_lng").value = r.coords.longitude.toFixed(6); setMsg("f_msg", "Pozisyon ajoute.", false);
+    }, () => setMsg("f_msg", "GPS la pa disponib. Tape pozisyon an ak men.", true), { enableHighAccuracy: true, timeout: 10000 });
+    return;
+  }
+  if (tg.closest("#f_cancel")) { resetForm(false); return; }
+  if (tg.closest("#impBtn")) { runImport(); return; }
+});
+document.addEventListener("submit", (e) => { if (e.target.id === "plForm") { e.preventDefault(); savePlace(); } });
+document.addEventListener("change", (e) => {
+  if (e.target.id === "citySel" && e.target.value) { setCity(e.target.value); state.locMsg = ""; render(); }
+  if (e.target.id === "f_dep") fillCommune(e.target.value);
+});
+document.addEventListener("input", (e) => {
+  if (e.target.id === "q") { state.q = e.target.value; render(); }
+  if (e.target.id === "lq") {
+    state.lq = e.target.value; const pos = e.target.selectionStart; renderLoc();
+    const n = $("lq"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (err) {} }
+  }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && state.open !== null) { state.open = null; render(); } });
+$("searchBtn").addEventListener("click", function () {
+  const open = $("searchRow").hidden;
+  $("searchRow").hidden = !open;
+  this.setAttribute("aria-expanded", String(open));
+  if (open) $("q").focus(); else { state.q = ""; $("q").value = ""; render(); }
+});
+window.addEventListener("online", () => { state.online = true; route(); });
+window.addEventListener("offline", () => { state.online = false; route(); });
+
+/* Enstalasyon san entènèt: sèlman lè paj la sou pwòp sit ou. */
+try {
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => {});
+} catch (e) {}
+
+state.lang = load("dg-lang") || "ht";
+setCity(load("dg-city") || "ouest");
+showSplash(0);

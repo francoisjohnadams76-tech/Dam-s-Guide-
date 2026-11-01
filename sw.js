@@ -1,7 +1,7 @@
 // Dam's Guide: kache fichye yo pou app la mache san entènèt.
 // Li eseye entènèt la anvan (pou nouvèl vèsyon parèt vit), epi li itilize kopi sou telefòn lan si pa gen entènèt.
-var CACHE = "dams-guide-v4";
-var FILES = ["./", "./index.html", "./manifest.webmanifest"];
+var CACHE = "dams-guide-v5";
+var FILES = ["./", "./index.html", "./manifest.webmanifest", "./app.js", "./icon-192.png"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }));
