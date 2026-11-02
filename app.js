@@ -962,16 +962,15 @@ async function osmSearch() {
   if (!navigator.onLine) { state.osm = { msg: "Ou bezwen entènèt.", bad: true }; renderOsm(); return; }
   state.osm = { msg: "Y ap chèche limit komin lan...", bad: false, busy: true }; renderOsm();
   try {
-    const r1 = await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ht&polygon_geojson=1&q=" + encodeURIComponent(com + ", " + depById(dep).n + ", Haiti"));
-    const l1 = r1.ok ? await r1.json() : [];
-    if (!l1.length) { state.osm = { msg: "Mwen pa jwenn komin sa a sou kat la.", bad: true }; renderOsm(); return; }
-    const bb = l1[0].boundingbox.map(parseFloat), geo = l1[0].geojson;
+    const hit = await nomFind(com, depById(dep).n, dep);
+    if (!hit) { state.osm = { msg: "Mwen pa jwenn komin sa a sou kat la. Eseye ankò nan yon minit.", bad: true }; renderOsm(); return; }
+    const bb = hit.boundingbox.map(parseFloat), geo = hit.geojson;
     state.osm = { msg: "Y ap rale kote yo nan OpenStreetMap (sa ka pran 1 minit)...", bad: false, busy: true }; renderOsm();
     const cats = cat === "all" ? Object.keys(OSM_Q) : [cat];
     const q = "[out:json][timeout:90];(" + cats.map((c) => OSM_Q[c] + "(" + bb[0] + "," + bb[2] + "," + bb[1] + "," + bb[3] + ");").join("") + ");out center tags 3000;";
-    const r2 = await fetch("https://overpass-api.de/api/interpreter", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "data=" + encodeURIComponent(q) });
-    if (!r2.ok) { state.osm = { msg: "OpenStreetMap okipe kounye a. Eseye ankò nan yon minit.", bad: true }; renderOsm(); return; }
-    const data = await r2.json(), rows = [], seen = {};
+    const data = await overpass(q);
+    if (!data) { state.osm = { msg: "OpenStreetMap okipe kounye a. Eseye ankò nan yon minit.", bad: true }; renderOsm(); return; }
+    const rows = [], seen = {};
     (data.elements || []).forEach((el) => {
       const tg = el.tags || {}, name = (tg.name || tg["name:fr"] || "").trim();
       const lat = el.lat !== undefined ? el.lat : el.center && el.center.lat, lng = el.lon !== undefined ? el.lon : el.center && el.center.lon;
@@ -1026,7 +1025,7 @@ const LIVE_ALL = ["hop", "lek", "uni", "leg", "otl", "res", "ist"];
 const liveKeyOf = (dep, com, cat) => dep + "|" + com + "|" + cat;
 function liveRegister(rows) { rows.forEach((r) => { state.live[r.id] = r; }); }
 const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter"];
-async function nomFind(com, depName) {
+async function nomFind(com, depName, depId) {
   const qs = [com + ", " + depName + ", Haiti", com + ", Haiti", "commune de " + com + ", Haiti", com];
   for (const q of qs) {
     try {
@@ -1038,6 +1037,8 @@ async function nomFind(com, depName) {
     } catch (e) {}
     await sleep(1100);
   }
+  const d = depId && depById(depId);
+  if (d && com === d.cl) return { boundingbox: [d.lat - 0.1, d.lat + 0.1, d.lng - 0.12, d.lng + 0.12], geojson: null, fallback: true };
   return null;
 }
 async function overpass(q) {
@@ -1059,7 +1060,7 @@ async function liveCommune(dep, com, cat) {
   if (!navigator.onLine) { state.liveRes[key] = { done: true, rows: [], off: true }; return; }
   state.liveRes[key] = { busy: true, rows: [] };
   try {
-    const hit = await nomFind(com, depById(dep).n);
+    const hit = await nomFind(com, depById(dep).n, dep);
     if (!hit) { state.liveRes[key] = { done: true, rows: [], err: true }; return; }
     const bb = hit.boundingbox.map(parseFloat), geo = hit.geojson;
     const cats = cat === "all" ? LIVE_ALL : [cat];
