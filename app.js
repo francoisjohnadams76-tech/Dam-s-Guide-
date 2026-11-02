@@ -78,6 +78,10 @@ const T = {
     search_res: "{n} rezilta pou “{q}”, pi pre a anlè.", search_none: "Pa gen rezilta. Eseye yon lòt mo.",
     min: "min", hr: "è", skip: "Sote",
     ask1: "Kikote ou ye?", ask2: "Ki kote ou vle ale?", ask3: "Kisa ou vle dekouvri?",
+    inst_btn: "Enstale app la", inst_hint: "Nan Chrome: peze meni ⋮ epi chwazi “Enstale app la” (oswa “Ajoute sou ekran dakèy”).", inst_ios: "Sou iPhone: peze bouton Pataje, epi chwazi “Ajoute sou ekran dakèy”.",
+    fb_avi: "Bay yon avi", fb_kritik: "Kite yon kritik", fb_title: "Mesaj pou pwopriyetè a", fb_ph: "Ekri mesaj ou la...", fb_send: "Voye", fb_done: "Mèsi! Mesaj ou an voye.", fb_queued: "Mesaj ou sove sou telefòn lan. Li ap voye otomatikman lè ou gen entènèt.", fb_err: "Erè pandan voye a.", fb_need: "Ekri omwen kèk mo.",
+    news_title: "Nouvèl", news_none: "Pa gen nouvèl pou kounye a.", bell: "Nouvèl", comm_dist: "Distans komin lan depi ou", comm_has: "Sa komin lan genyen",
+    reg_queued: "Demann ou sove sou telefòn lan. Li ap voye otomatikman lè ou gen entènèt.", loc_off: "Ou pa gen entènèt. Chwazi kote ou ye a:", lc_dep: "Depatman", lc_com: "Komin", lc_hint: "Chwazi kote ou ye (san GPS):",
     live_busy: "Y ap chèche sou kat OpenStreetMap...", live_title: "Sou kat la (OpenStreetMap)", live_none: "Mwen pa jwenn anyen sou kat la pou zòn sa a.", live_note: "Done: © OpenStreetMap contributors", live_more: "Wè plis kote sou kat la",
     reg_review: "Verifye enfòmasyon yo", reg_confirm: "Konfime ak voye", reg_edit: "Modifye", reg_opt: "(opsyonèl)", reg_check: "Verifye",
     reg_add: "Ajoute yon biznis", reg_title: "Ajoute yon biznis", reg_left: "Ou gen {n} demand ki rete.", reg_full: "Ou fin itilize 3 demand ou yo. Kontakte administratè a pou plis.",
@@ -124,6 +128,10 @@ const T = {
     search_res: "{n} résultats pour « {q} », du plus proche au plus loin.", search_none: "Aucun résultat. Essayez un autre mot.",
     min: "min", hr: "h", skip: "Passer",
     ask1: "Où êtes-vous ?", ask2: "Où voulez-vous aller ?", ask3: "Que voulez-vous découvrir ?",
+    inst_btn: "Installer l'application", inst_hint: "Dans Chrome : menu ⋮ puis « Installer l'application » (ou « Ajouter à l'écran d'accueil »).", inst_ios: "Sur iPhone : touchez Partager, puis « Sur l'écran d'accueil ».",
+    fb_avi: "Donner un avis", fb_kritik: "Laisser une critique", fb_title: "Message au propriétaire", fb_ph: "Écrivez votre message...", fb_send: "Envoyer", fb_done: "Merci ! Votre message est envoyé.", fb_queued: "Message enregistré sur le téléphone. Il sera envoyé automatiquement avec Internet.", fb_err: "Erreur d'envoi.", fb_need: "Écrivez quelques mots.",
+    news_title: "Nouvelles", news_none: "Pas de nouvelles pour le moment.", bell: "Nouvelles", comm_dist: "Distance de la commune depuis vous", comm_has: "Ce que contient la commune",
+    reg_queued: "Demande enregistrée sur le téléphone. Elle sera envoyée automatiquement avec Internet.", loc_off: "Pas d'Internet. Choisissez où vous êtes :", lc_dep: "Département", lc_com: "Commune", lc_hint: "Choisissez où vous êtes (sans GPS) :",
     live_busy: "Recherche sur la carte OpenStreetMap...", live_title: "Sur la carte (OpenStreetMap)", live_none: "Je ne trouve rien sur la carte pour cette zone.", live_note: "Données : © contributeurs OpenStreetMap", live_more: "Voir plus de lieux sur la carte",
     reg_review: "Vérifiez les informations", reg_confirm: "Confirmer et envoyer", reg_edit: "Modifier", reg_opt: "(facultatif)", reg_check: "Vérifier",
     reg_add: "Ajouter une entreprise", reg_title: "Ajouter une entreprise", reg_left: "Il vous reste {n} demande(s).", reg_full: "Vous avez utilisé vos 3 demandes. Contactez l'administrateur pour en avoir plus.",
@@ -170,6 +178,10 @@ const T = {
     search_res: "{n} results for “{q}”, nearest first.", search_none: "No results. Try another word.",
     min: "min", hr: "h", skip: "Skip",
     ask1: "Where are you?", ask2: "Where do you want to go?", ask3: "What do you want to discover?",
+    inst_btn: "Install the app", inst_hint: "In Chrome: tap the ⋮ menu then “Install app” (or “Add to Home screen”).", inst_ios: "On iPhone: tap Share, then “Add to Home Screen”.",
+    fb_avi: "Give feedback", fb_kritik: "Leave a complaint", fb_title: "Message to the owner", fb_ph: "Write your message...", fb_send: "Send", fb_done: "Thank you! Your message was sent.", fb_queued: "Message saved on your phone. It will be sent automatically when you are online.", fb_err: "Error while sending.", fb_need: "Write a few words.",
+    news_title: "News", news_none: "No news for now.", bell: "News", comm_dist: "Commune distance from you", comm_has: "What the commune has",
+    reg_queued: "Request saved on your phone. It will be sent automatically when you are online.", loc_off: "You are offline. Pick where you are:", lc_dep: "Department", lc_com: "Commune", lc_hint: "Pick where you are (no GPS):",
     live_busy: "Searching the OpenStreetMap map...", live_title: "On the map (OpenStreetMap)", live_none: "I can't find anything on the map for this area.", live_note: "Data: © OpenStreetMap contributors", live_more: "See more places on the map",
     reg_review: "Check the details", reg_confirm: "Confirm and send", reg_edit: "Edit", reg_opt: "(optional)", reg_check: "Check",
     reg_add: "Add a business", reg_title: "Add a business", reg_left: "You have {n} request(s) left.", reg_full: "You have used your 3 requests. Contact the administrator for more.",
@@ -203,7 +215,7 @@ const SPLASH = [
 const state = {
   lang: "ht", view: "home", cat: null, tip: null, dep: null, commune: null, dcat: "all", q: "", lq: "", pos: null, open: null,
   online: navigator.onLine !== false, locMsg: "", locBusy: false, tried: false,
-  chat: [], chatOpen: false, reg: null, subCount: 0, mine: [], subs: [], photos: {}, osm: null, live: {}, liveRes: {}, liveSrch: {}, stage: "splash", authReady: false, user: null, status: null, gateMsg: "",
+  chat: [], chatOpen: false, reg: null, subCount: 0, mine: [], subs: [], photos: {}, osm: null, live: {}, liveRes: {}, liveSrch: {}, news: [], anno: "", ov: null, fb: null, instHint: false, feedback: [], stage: "splash", authReady: false, user: null, status: null, gateMsg: "",
   places: [], users: [], edit: null, confirmDel: null
 };
 const $ = (id) => document.getElementById(id);
@@ -339,9 +351,9 @@ function gpsBar() {
     '<button class="sbtn" type="button" data-gps="1">' + (state.locBusy ? t("btn_busy") : t("gps_upd")) + "</button></div>";
 }
 function renderHome() {
-  $("v-home").innerHTML = gpsBar() + '<div class="imggrid">' + HOME_ORDER.map((k) =>
+  $("v-home").innerHTML = annoHtml() + gpsBar() + '<div class="imggrid">' + HOME_ORDER.map((k) =>
     '<button class="imgtile" type="button" data-catgo="' + k + '"><span class="pic">' + ART[k] + "</span><b>" + esc(t("c_" + k)) + "</b></button>"
-  ).join("") + '</div><button class="btn" type="button" data-regopen="1" style="width:100%;margin-top:16px">+ ' + esc(t("reg_add")) + (isAdmin() ? "" : " (" + quotaLeft() + "/" + REG_MAX + ")") + "</button>";
+  ).join("") + '</div><button class="btn" type="button" data-regopen="1" style="width:100%;margin-top:16px">+ ' + esc(t("reg_add")) + (isAdmin() ? "" : " (" + quotaLeft() + "/" + REG_MAX + ")") + "</button>" + installHtml();
 }
 
 function renderCat() {
@@ -373,6 +385,12 @@ function renderCat() {
     placeList(list, '<div class="empty">' + t("cat_empty") + "</div>");
 }
 
+function communeSummary(depId, com, inCom) {
+  const c = communeCenter(depId, com), km = haversine(state.pos, c) * 1.35;
+  const parts = CAT_KEYS.map((k) => ({ k: k, n: inCom.filter((p) => p.cat === k).length })).filter((x) => x.n > 0).map((x) => t("c_" + x.k) + " " + x.n);
+  return '<div class="card" style="margin:8px 0"><p class="note" style="margin:0"><b>' + esc(t("comm_dist")) + ":</b> " + (c.approx ? "≈ " : "") + fmtDist(km) + " · ~" + fmtDur(km / 30 * 60) + " " + esc(t("by_car")) + "</p>" +
+    (parts.length ? '<p class="note" style="margin:6px 0 0"><b>' + esc(t("comm_has")) + ":</b> " + esc(parts.join(" · ")) + "</p>" : "") + "</div>";
+}
 function renderDep() {
   const v = $("v-dep");
   if (!state.dep) {
@@ -395,7 +413,7 @@ function renderDep() {
     '<p class="lbl">' + t("lbl_cat") + '</p><div class="chips">' +
     '<button class="chip" type="button" data-dcat="all" aria-pressed="' + (state.dcat === "all") + '">' + t("all") + "</button>" +
     CAT_KEYS.map((k) => '<button class="chip" type="button" data-dcat="' + k + '" aria-pressed="' + (state.dcat === k) + '"><span class="dot" style="--dot:' + CCOL[k] + '"></span>' + esc(t("c_" + k)) + "</button>").join("") + "</div>" +
-    '<p class="note">' + esc(cm) + (isCl ? " · " + t("cl_note") : "") + " · " + t("n_places", { n: list.length }) + "</p>";
+    '<p class="note">' + esc(cm) + (isCl ? " · " + t("cl_note") : "") + " · " + t("n_places", { n: list.length }) + "</p>" + communeSummary(d.id, cm, inCom);
   const empty = '<div class="empty"><span>' + esc(t(state.dcat !== "all" ? "dep_empty_cat" : "dep_empty", { c: cm })) + "</span>" +
     (!isCl ? '<button class="btn soft" type="button" data-commune="' + esc(chefLieu(d.id)) + '">' + esc(t("see_cl", { c: chefLieu(d.id) })) + "</button>" : "") + "</div>";
   const lkey = liveKeyOf(d.id, cm, state.dcat);
@@ -422,7 +440,9 @@ function renderLoc() {
     '<p class="note">' + state.pos.lat.toFixed(4) + ", " + state.pos.lng.toFixed(4) + " · " + t("nearest") + ": " + esc(nt.d.cl) + " (" + fmtDist(nt.k * 1.35) + ")</p></div>" +
     '<button class="btn" type="button" id="gpsBtn">' + (state.locBusy ? t("btn_busy") : t("btn_gps")) + "</button>" +
     (state.locMsg ? '<p class="note">' + esc(state.locMsg) + "</p>" : "") +
-    '<div class="field"><label class="lbl" for="citySel">' + t("or_city") + '</label><select id="citySel"><option value="">' + t("choose") + "</option>" + opts + "</select></div>" +
+    (!state.online ? '<p class="note msg-bad">' + esc(t("loc_off")) + "</p>" : '<p class="lbl">' + esc(t("lc_hint")) + "</p>") +
+    '<div class="two"><div class="field"><label class="lbl" for="lc_dep">' + esc(t("lc_dep")) + '</label><select id="lc_dep"><option value="">' + t("choose") + "</option>" + DEPS.map((d) => '<option value="' + d.id + '"' + (state.pos.id === d.id ? " selected" : "") + ">" + esc(d.n) + "</option>").join("") + "</select></div>" +
+    '<div class="field"><label class="lbl" for="lc_com">' + esc(t("lc_com")) + '</label><select id="lc_com"><option value="">' + t("choose") + "</option>" + (state.pos.id ? (COMM[state.pos.id] || []).map((c) => '<option value="' + esc(c) + '"' + (state.pos.com === c ? " selected" : "") + ">" + esc(c) + "</option>").join("") : "") + "</select></div></div>" +
     '<p class="sec">' + t("pick_place") + "</p>" +
     '<div class="field"><input id="lq" type="search" placeholder="' + esc(t("find_ph")) + '" value="' + esc(state.lq || "") + '" aria-label="' + esc(t("find_ph")) + '"></div>' +
     placeList(found.slice(0, 20), '<div class="empty">' + t("none") + "</div>");
@@ -439,6 +459,7 @@ function renderInfo() {
       (isAdmin() ? '<button class="sbtn ok" type="button" data-go="admin">' + t("admin_btn") + "</button>" : "") + "</div></div>" : "") +
     '<div class="card"><dl class="kv">' + row(t("version"), VERSION) + row(t("mode"), t("mode_v")) + row(t("places"), String(state.places.length)) + row(t("depts"), "10") + row(t("communes"), String(comm)) + "</dl></div>" +
     '<p class="sec">' + t("owner") + '</p><div class="card"><dl class="kv">' + row(t("name"), OWNER.name) + row(t("phone"), OWNER.tel, true) + row(t("email"), OWNER.email, true) + "</dl></div>" +
+    '<div class="acts" style="margin:14px 0"><button class="sbtn" type="button" data-fbopen="avi">' + esc(t("fb_avi")) + '</button><button class="sbtn" type="button" data-fbopen="kritik">' + esc(t("fb_kritik")) + "</button></div>" + installHtml() +
     '<p class="sec">' + t("language") + '</p><div class="chips">' + SPLASH.map((s) =>
       '<button class="chip" type="button" data-lang="' + s.l + '" aria-pressed="' + (state.lang === s.l) + '">' + s.name + "</button>").join("") + "</div>" +
     '<p class="note">' + t("info_note") + "</p>";
@@ -495,6 +516,10 @@ function buildAdmin() {
     '<button class="back" type="button" data-go="info">' + svg("back", 20, 2.2) + "Info</button>" +
     '<h1 class="h-title">Panèl administratè</h1>' +
     '<div class="stats" id="admStats"></div>' +
+    '<p class="sec">Anons ak nouvèl</p><div class="card form"><label for="an_text">Anons ki pase sou Home (kite vid pou retire l)</label><textarea id="an_text" rows="2" maxlength="300"></textarea>' +
+    '<div class="acts"><button class="btn" type="button" id="an_save">Pibliye anons</button><button class="sbtn no" type="button" id="an_clear">Retire anons</button></div>' +
+    '<label for="nw_title">Nouvèl (bouton klòch la)</label><input id="nw_title" type="text" maxlength="80" placeholder="Tit"><textarea id="nw_text" rows="3" maxlength="500" placeholder="Mesaj"></textarea><button class="btn" type="button" id="nw_send">Pibliye nouvèl</button><p class="note" id="nw_msg"></p><div class="list" id="admNews"></div></div>' +
+    '<p class="sec">Kritik ak avi (<span id="admFbCount">0</span>)</p><div class="list" id="admFb"></div>' +
     '<p class="sec">Demand an atant (<span id="admSubCount">0</span>)</p><div class="list" id="admSubs"></div>' +
     '<p class="sec">Itilizatè</p><div class="list" id="admUsers"></div>' +
     '<p class="sec" id="formTitle">Ajoute yon kote</p>' +
@@ -546,12 +571,16 @@ function renderAdminLists() {
       (u.email === ADMIN_EMAIL ? "" : "<small>Demand: " + (u.subCount || 0) + "/3</small>" + '<div class="acts">' + acts + '<button class="sbtn" type="button" data-ureset="' + esc(u.id) + '">Rann 3 demand ankò</button></div>') + "</div>";
   }).join("") : '<div class="empty">Poko gen itilizatè.</div>';
   $("admSubCount").textContent = state.subs.length;
+  if ($("an_text") && !$("an_text").value && document.activeElement !== $("an_text")) $("an_text").value = state.anno || "";
+  $("admNews").innerHTML = state.news.slice().sort((x, y) => tsMs(y.createdAt) - tsMs(x.createdAt)).map((n) => '<div class="urow"><div class="em">' + esc(n.title) + "</div><small>" + esc(n.text) + '</small><div class="acts"><button class="sbtn no" type="button" data-ndel="' + esc(n.id) + '">Efase</button></div></div>').join("");
+  $("admFbCount").textContent = state.feedback.length;
+  $("admFb").innerHTML = state.feedback.length ? state.feedback.slice().sort((x, y) => tsMs(y.createdAt) - tsMs(x.createdAt)).map((f) => '<div class="urow"><div class="em">' + (f.type === "kritik" ? "Kritik" : "Avi") + " · " + esc(f.name || f.email) + "</div><small>" + esc(f.email) + " · " + new Date(tsMs(f.createdAt)).toLocaleDateString() + '</small><div style="white-space:pre-wrap">' + esc(f.text) + '</div><div class="acts"><button class="sbtn no" type="button" data-fdel="' + esc(f.id) + '">Efase</button></div></div>').join("") : '<div class="empty">Pa gen mesaj.</div>';
   $("admSubs").innerHTML = state.subs.length ? state.subs.map(subHtml).join("") : '<div class="empty">Pa gen demand an atant.</div>';
-  const ps = state.places.slice().sort((a, b) => String(a.name).localeCompare(String(b.name)));
+  const ps = state.places.slice().sort((a, b) => String(a.name).localeCompare(String(b.name))).slice(0, 150);
   $("admCount").textContent = ps.length;
   $("admPlaces").innerHTML = ps.length ? ps.map((p) =>
     '<div class="urow"><div class="em">' + esc(p.name) + "</div><small>" + esc(CAT_NAMES[p.cat] || p.cat) + " · " + esc(p.commune) + " · " + esc(depById(p.dep).n) + '</small><div class="acts">' +
-    '<button class="sbtn" type="button" data-pedit="' + esc(p.id) + '">Modifye</button>' +
+    '<button class="sbtn" type="button" data-pedit="' + esc(p.id) + '">Modifye</button>' + (hasPos(p) ? "" : '<button class="sbtn ok" type="button" data-pgeo="' + esc(p.id) + '">Chèche GPS</button>') +
     (state.confirmDel === p.id ? '<button class="sbtn no" type="button" data-pdel="' + esc(p.id) + '">Konfime efase</button>' : '<button class="sbtn no" type="button" data-pdel="' + esc(p.id) + '">Efase</button>') +
     "</div></div>").join("") : '<div class="empty">Poko gen kote anrejistre.</div>';
 }
@@ -600,13 +629,16 @@ async function geoForm() {
 async function savePlace() {
   const v = (id) => $(id).value.trim();
   if (!v("f_name")) { setMsg("f_msg", "Ekri non kote a.", true); return; }
-  const c = parseLatLng(v("f_lat"), v("f_lng"));
-  const err = coordError(c);
+  const blank = !v("f_lat") && !v("f_lng");
+  const c = blank ? { lat: null, lng: null } : parseLatLng(v("f_lat"), v("f_lng"));
+  const err = blank ? "" : coordError(c);
   if (err) { setMsg("f_msg", err, true); return; }
   const data = { name: v("f_name"), cat: v("f_cat"), dep: v("f_dep"), commune: v("f_com"), lat: c.lat, lng: c.lng, resp: v("f_resp"), tel: v("f_tel"), color: v("f_color"), adr: v("f_adr"), tip: v("f_tip"), sub: v("f_cat") === "res" ? v("f_sub") : "" };
   try {
-    if (state.edit) { await updateDoc(doc(db, "places", state.edit), Object.assign({}, data, { updatedAt: serverTimestamp() })); setMsg("f_msg", "Modifikasyon sove.", false); }
-    else { await addDoc(collection(db, "places"), Object.assign({}, data, { createdAt: serverTimestamp() })); setMsg("f_msg", "Kote a ajoute.", false); }
+    const off = !navigator.onLine;
+    const pr = state.edit ? updateDoc(doc(db, "places", state.edit), Object.assign({}, data, { updatedAt: serverTimestamp() })) : addDoc(collection(db, "places"), Object.assign({}, data, { createdAt: serverTimestamp() }));
+    if (off) { pr.catch(() => {}); setMsg("f_msg", "Sove sou telefòn. Li ap voye otomatikman lè ou gen entènèt.", false); }
+    else { await pr; setMsg("f_msg", state.edit ? "Modifikasyon sove." : "Kote a ajoute.", false); }
     resetForm(true);
   } catch (e) { setMsg("f_msg", "Erè: " + (e.code || e.message), true); }
 }
@@ -801,7 +833,7 @@ function renderReg() {
       (r.msg ? '<p class="note msg-bad">' + esc(r.msg) + "</p>" : "") +
       '<div class="acts" style="margin-top:14px"><button class="sbtn" type="button" data-regstep="2">' + esc(t("reg_edit")) + '</button><button class="btn" type="button" data-regsubmit="1"' + (r.busy ? " disabled" : "") + ">" + esc(t("reg_confirm")) + "</button></div>";
   } else if (r.step === 4) {
-    h = '<div class="card"><p>' + esc(t("reg_done")) + '</p></div><button class="btn" type="button" data-regclose="1" style="width:100%;margin-top:12px">' + esc(t("reg_close")) + "</button>" + mineHtml();
+    h = '<div class="card"><p>' + esc(r.queued ? t("reg_queued") : t("reg_done")) + '</p></div><button class="btn" type="button" data-regclose="1" style="width:100%;margin-top:12px">' + esc(t("reg_close")) + "</button>" + mineHtml();
   } else if (!isAdmin() && left <= 0) {
     h = '<div class="empty">' + esc(t("reg_full")) + "</div>" + mineHtml();
   } else if (r.step === 0) {
@@ -842,7 +874,6 @@ function compressImage(file, cb) {
 }
 async function submitReg() {
   const r = state.reg; if (!r || r.busy) return;
-  if (!navigator.onLine) { r.msg = t("reg_offline"); r.bad = true; renderReg(); return; }
   r.busy = true; r.msg = ""; renderReg();
   try {
     const sref = doc(collection(db, "submissions"));
@@ -850,7 +881,8 @@ async function submitReg() {
     const b = writeBatch(db);
     b.set(sref, data);
     if (!isAdmin()) b.update(doc(db, "users", state.user.uid), { subCount: (state.subCount || 0) + 1 });
-    await b.commit();
+    const pr = b.commit();
+    if (!navigator.onLine) { pr.catch(() => {}); r.queued = true; } else { await pr; r.queued = false; }
     r.step = 4; r.busy = false; renderReg();
   } catch (e) { r.busy = false; r.msg = t("reg_err") + " (" + ((e && e.code) || "") + ")"; r.bad = true; renderReg(); }
 }
@@ -1058,6 +1090,86 @@ function queueLiveSearch() {
   liveTimer = setTimeout(async () => { await liveSearch(q); if (state.q.trim() === q) renderSearch(); }, 700);
 }
 
+
+/* ---------- enstalasyon, anons, nouvèl, kritik/avi ---------- */
+let deferredInstall = null;
+const isStandalone = () => (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent);
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstall = e; if (state.stage === "main") route(); });
+window.addEventListener("appinstalled", () => { deferredInstall = null; if (state.stage === "main") route(); });
+function installHtml() {
+  if (isStandalone()) return "";
+  return '<button class="btn" type="button" data-install="1" style="width:100%;margin-top:12px">' + esc(t("inst_btn")) + "</button>" + (state.instHint ? '<p class="note">' + esc(isIOS() ? t("inst_ios") : t("inst_hint")) + "</p>" : "");
+}
+async function doInstall() {
+  if (deferredInstall) { deferredInstall.prompt(); try { await deferredInstall.userChoice; } catch (e) {} deferredInstall = null; }
+  else state.instHint = true;
+  route();
+}
+const tsMs = (v) => (v && v.toMillis ? v.toMillis() : Date.now());
+const newsSeen = () => Number(load("dg-news-seen") || 0);
+function newsUnread() { const s = newsSeen(); return state.news.filter((n) => tsMs(n.createdAt) > s).length; }
+function renderBell() {
+  const n = newsUnread(), b = $("bellBadge");
+  if (!b) return;
+  b.hidden = n === 0; b.textContent = n > 9 ? "9+" : String(n);
+}
+function annoHtml() { return state.anno ? '<div class="anno" role="note"><div class="anno-in">' + esc(state.anno) + "</div></div>" : ""; }
+function openOv(kind) { state.ov = kind; if (kind === "fb") state.fb = state.fb && !state.fb.done ? state.fb : { type: "avi", text: "", msg: "", bad: false, done: false, busy: false }; if (kind === "news") store("dg-news-seen", String(Date.now())); $("ov").hidden = false; renderOv(); renderBell(); }
+function closeOv() { state.ov = null; $("ov").hidden = true; }
+function renderOv() {
+  if (!state.ov) return;
+  const body = $("ovBody");
+  if (state.ov === "news") {
+    $("ovTitle").textContent = t("news_title");
+    const l = state.news.slice().sort((a, b) => tsMs(b.createdAt) - tsMs(a.createdAt));
+    body.innerHTML = l.length ? l.map((n) => '<div class="card" style="margin-bottom:10px"><b>' + esc(n.title) + '</b><p style="margin:6px 0 0;white-space:pre-wrap">' + esc(n.text) + '</p><small style="color:var(--muted)">' + new Date(tsMs(n.createdAt)).toLocaleDateString() + "</small></div>").join("") : '<div class="empty">' + esc(t("news_none")) + "</div>";
+    return;
+  }
+  const f = state.fb;
+  $("ovTitle").textContent = t("fb_title");
+  if (f.done) { body.innerHTML = '<div class="card"><p>' + esc(f.queued ? t("fb_queued") : t("fb_done")) + '</p></div><button class="btn" type="button" data-ovclose="1" style="width:100%;margin-top:12px">' + esc(t("reg_close")) + "</button>"; return; }
+  body.innerHTML = '<div class="chips">' + ["avi", "kritik"].map((k) => '<button class="chip" type="button" data-fbtype="' + k + '" aria-pressed="' + (f.type === k) + '">' + esc(t("fb_" + k)) + "</button>").join("") + "</div>" +
+    '<div class="field"><textarea id="fb_text" data-fb="text" maxlength="500" rows="7" placeholder="' + esc(t("fb_ph")) + '">' + esc(f.text) + "</textarea></div>" +
+    (f.msg ? '<p class="note ' + (f.bad ? "msg-bad" : "msg-ok") + '">' + esc(f.msg) + "</p>" : "") +
+    '<button class="btn" type="button" data-fbsend="1"' + (f.busy ? " disabled" : "") + ' style="width:100%">' + esc(t("fb_send")) + "</button>";
+}
+async function sendFb() {
+  const f = state.fb; if (!f || f.busy) return;
+  if (f.text.trim().length < 3) { f.msg = t("fb_need"); f.bad = true; renderOv(); return; }
+  f.busy = true; renderOv();
+  const pr = addDoc(collection(db, "feedback"), { uid: state.user.uid, email: state.user.email || "", name: state.user.displayName || "", type: f.type, text: f.text.trim().slice(0, 500), createdAt: serverTimestamp() });
+  if (!navigator.onLine) { pr.catch(() => {}); f.done = true; f.queued = true; f.busy = false; renderOv(); return; }
+  try { await pr; f.done = true; f.queued = false; } catch (e) { f.msg = t("fb_err") + " (" + ((e && e.code) || "") + ")"; f.bad = true; }
+  f.busy = false; renderOv();
+}
+async function saveAnno(text) {
+  try { await setDoc(doc(db, "settings", "announce"), { text: text, updatedAt: serverTimestamp() }); } catch (e) { alert("Erè: " + ((e && e.code) || "")); }
+}
+function sendNews() {
+  const ti = $("nw_title").value.trim(), tx = $("nw_text").value.trim();
+  if (!ti || !tx) { setMsg("nw_msg", "Ekri tit la ak mesaj la.", true); return; }
+  const pr = addDoc(collection(db, "news"), { title: ti, text: tx, createdAt: serverTimestamp() });
+  pr.then(() => setMsg("nw_msg", "Nouvèl la pibliye.", false)).catch((e) => setMsg("nw_msg", "Erè: " + ((e && e.code) || ""), true));
+  $("nw_title").value = ""; $("nw_text").value = "";
+}
+function communeCenter(depId, com) {
+  const ps = state.places.filter((p) => p.dep === depId && p.commune === com && hasPos(p));
+  if (ps.length) return { lat: ps.reduce((s, p) => s + parseFloat(p.lat), 0) / ps.length, lng: ps.reduce((s, p) => s + parseFloat(p.lng), 0) / ps.length, approx: false };
+  const d = depById(depId);
+  return { lat: d.lat, lng: d.lng, approx: com !== chefLieu(depId) };
+}
+function setCommunePos(depId, com) {
+  const c = communeCenter(depId, com);
+  store("dg-city", depId + "|" + com);
+  state.pos = { lat: c.lat, lng: c.lng, label: com + (c.approx ? " (≈)" : ""), src: "city", id: depId, com: com };
+}
+async function geoPlace(id) {
+  const p = findPlace(id); if (!p || !navigator.onLine) return;
+  const c = await geocode(p.name + ", " + p.commune + ", Haiti");
+  if (c) updateDoc(doc(db, "places", id), { lat: c.lat, lng: c.lng, posSrc: "osm" }).catch(() => {});
+}
+
 /* ---------- render prensipal ---------- */
 function render() {
   document.documentElement.lang = state.lang;
@@ -1077,6 +1189,8 @@ function render() {
   renderSheet();
   if (state.chatOpen) renderChat();
   if (state.reg) renderReg();
+  if (state.ov) renderOv();
+  renderBell();
 }
 
 /* ---------- gate: login / apwobasyon ---------- */
@@ -1092,7 +1206,7 @@ function renderGate() {
       (!state.online ? '<p class="gate-err">' + esc(t("gate_offline")) + "</p>" : "") +
       (state.gateMsg ? '<p class="gate-err">' + esc(state.gateMsg) + "</p>" : "");
     foot.innerHTML = '<button class="gbtn" type="button" data-signin="1"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + I.google + "</svg>" + esc(t("gate_btn")) + "</button>" +
-      '<p class="gate-small">' + esc(t("gate_priv")) + "</p>" + langs;
+      '<p class="gate-small">' + esc(t("gate_priv")) + "</p>" + (isStandalone() ? "" : '<button class="gbtn ghost" type="button" data-install="1">' + esc(t("inst_btn")) + "</button>" + (state.instHint ? '<p class="gate-small">' + esc(isIOS() ? t("inst_ios") : t("inst_hint")) + "</p>" : "")) + langs;
     return;
   }
   if (state.status === "blocked") {
@@ -1107,15 +1221,23 @@ function route() {
   const ok = !!state.user && state.status === "approved";
   $("app").hidden = !ok;
   $("gate").hidden = ok;
-  if (!ok) { closeChat(); closeReg(); }
+  if (!ok) { closeChat(); closeReg(); closeOv(); }
   if (ok) { render(); if (!state.tried && state.online && navigator.geolocation) locate(); } else renderGate();
 }
 
-let unsubUser = null, unsubPlaces = null, unsubUsers = null, unsubMine = null, unsubSubs = null;
+let unsubUser = null, unsubPlaces = null, unsubUsers = null, unsubMine = null, unsubSubs = null, unsubAnno = null, unsubNews = null, unsubFb = null;
 function cleanup() {
-  [unsubUser, unsubPlaces, unsubUsers, unsubMine, unsubSubs].forEach((f) => { if (f) f(); });
-  unsubUser = unsubPlaces = unsubUsers = unsubMine = unsubSubs = null;
+  [unsubUser, unsubPlaces, unsubUsers, unsubMine, unsubSubs, unsubAnno, unsubNews, unsubFb].forEach((f) => { if (f) f(); });
+  unsubUser = unsubPlaces = unsubUsers = unsubMine = unsubSubs = unsubAnno = unsubNews = unsubFb = null;
+  state.news = []; state.anno = ""; state.feedback = [];
   state.places = []; state.users = []; state.status = null; state.mine = []; state.subs = []; state.subCount = 0; state.photos = {};
+}
+function startExtras() {
+  unsubAnno = onSnapshot(doc(db, "settings", "announce"), (s) => { state.anno = s.exists() ? String(s.data().text || "") : ""; if (state.view === "home" && !state.q.trim() && state.status === "approved") renderHome(); if (state.view === "admin") renderAdminLists(); }, () => {});
+  unsubNews = onSnapshot(collection(db, "news"), (snap) => { state.news = snap.docs.map((d) => Object.assign({ id: d.id }, d.data())); renderBell(); if (state.ov === "news") renderOv(); if (state.view === "admin") renderAdminLists(); }, () => {});
+}
+function startFb() {
+  unsubFb = onSnapshot(collection(db, "feedback"), (snap) => { state.feedback = snap.docs.map((d) => Object.assign({ id: d.id }, d.data())); if (state.view === "admin") renderAdminLists(); }, () => {});
 }
 function startMine() {
   unsubMine = onSnapshot(query(collection(db, "submissions"), where("uid", "==", state.user.uid)), (snap) => {
@@ -1144,6 +1266,8 @@ function afterStatus() {
   if (state.status === "approved") {
     if (!unsubPlaces) startPlaces();
     if (!unsubMine) startMine();
+    if (!unsubAnno) startExtras();
+    if (isAdmin() && !unsubFb) startFb();
     if (isAdmin() && !unsubUsers) startUsers();
     if (isAdmin() && !unsubSubs) startSubs();
   } else {
@@ -1325,6 +1449,18 @@ document.addEventListener("click", (e) => {
     }, () => setMsg("f_msg", "GPS la pa disponib. Tape pozisyon an ak men.", true), { enableHighAccuracy: true, timeout: 10000 });
     return;
   }
+  if (tg.closest("[data-install]")) { doInstall(); return; }
+  if (tg.closest("#bellBtn")) { openOv("news"); return; }
+  if (tg.closest("[data-ovclose]")) { closeOv(); return; }
+  if ((el = tg.closest("[data-fbopen]"))) { openOv("fb"); state.fb.type = el.getAttribute("data-fbopen"); renderOv(); return; }
+  if ((el = tg.closest("[data-fbtype]"))) { state.fb.type = el.getAttribute("data-fbtype"); renderOv(); return; }
+  if (tg.closest("[data-fbsend]")) { sendFb(); return; }
+  if (tg.closest("#an_save")) { saveAnno($("an_text").value.trim()); return; }
+  if (tg.closest("#an_clear")) { $("an_text").value = ""; saveAnno(""); return; }
+  if (tg.closest("#nw_send")) { sendNews(); return; }
+  if ((el = tg.closest("[data-ndel]"))) { deleteDoc(doc(db, "news", el.getAttribute("data-ndel"))).catch(() => {}); return; }
+  if ((el = tg.closest("[data-fdel]"))) { deleteDoc(doc(db, "feedback", el.getAttribute("data-fdel"))).catch(() => {}); return; }
+  if ((el = tg.closest("[data-pgeo]"))) { geoPlace(el.getAttribute("data-pgeo")); return; }
   if (tg.closest("[data-regopen]")) { openReg(); return; }
   if (tg.closest("[data-regclose]")) { closeReg(); return; }
   if ((el = tg.closest("[data-regcat]"))) { state.reg.cat = el.getAttribute("data-regcat"); state.reg.step = 1; renderReg(); return; }
@@ -1354,6 +1490,8 @@ document.addEventListener("submit", (e) => {
   if (e.target.id === "chatForm") { e.preventDefault(); chatSend($("chatIn").value); return; } if (e.target.id === "plForm") { e.preventDefault(); savePlace(); } });
 document.addEventListener("change", (e) => {
   if (e.target.id === "citySel" && e.target.value) { setCity(e.target.value); state.locMsg = ""; render(); }
+  if (e.target.id === "lc_dep" && e.target.value) { setCity(e.target.value); state.locMsg = ""; render(); }
+  if (e.target.id === "lc_com" && e.target.value && state.pos.id) { setCommunePos(state.pos.id, e.target.value); state.locMsg = ""; render(); }
   if (e.target.id === "f_dep") fillCommune(e.target.value);
   if (e.target.id === "o_dep") fillOsmCom(e.target.value);
   if (e.target.dataset && e.target.dataset.osmcat && state.osm) { state.osm.on[e.target.dataset.osmcat] = e.target.checked; renderOsm(); }
@@ -1364,6 +1502,7 @@ document.addEventListener("change", (e) => {
 });
 document.addEventListener("input", (e) => {
   if (e.target.id === "q") { state.q = e.target.value; render(); queueLiveSearch(); }
+  if (e.target.dataset && e.target.dataset.fb === "text" && state.fb) state.fb.text = e.target.value;
   if (e.target.dataset && e.target.dataset.reg && e.target.tagName === "INPUT" && state.reg) state.reg[e.target.dataset.reg] = e.target.value;
   if (e.target.id === "lq") {
     state.lq = e.target.value; const pos = e.target.selectionStart; renderLoc();
@@ -1386,5 +1525,5 @@ try {
 } catch (e) {}
 
 state.lang = load("dg-lang") || "ht";
-setCity(load("dg-city") || "ouest");
+{ const sv = load("dg-city") || "ouest"; if (sv.indexOf("|") > 0) { const pr = sv.split("|"); setCommunePos(pr[0], pr[1]); } else setCity(sv); }
 showSplash(0);
