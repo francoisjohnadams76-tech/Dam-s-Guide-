@@ -216,7 +216,7 @@ const state = {
   lang: "ht", view: "home", cat: null, tip: null, dep: null, commune: null, dcat: "all", q: "", lq: "", pos: null, open: null,
   online: navigator.onLine !== false, locMsg: "", locBusy: false, tried: false,
   chat: [], chatOpen: false, reg: null, subCount: 0, mine: [], subs: [], photos: {}, osm: null, live: {}, liveRes: {}, liveSrch: {}, news: [], anno: "", ov: null, fb: null, instHint: false, feedback: [], stage: "splash", authReady: false, user: null, status: null, gateMsg: "",
-  places: [], users: [], edit: null, confirmDel: null
+  places: [], users: [], edit: null, confirmDel: null, me: null, refUi: { open: false, m: "", name: null, num: null, msg: "", bad: false }
 };
 const $ = (id) => document.getElementById(id);
 function t(k, v) {
@@ -350,6 +350,50 @@ const CHOOSE = { lek: ["leta", "prive"], uni: ["leta", "prive"], res: ["restoran
 const HOME_ORDER = ["otl", "lek", "uni", "leg", "ist", "biz", "res", "hop", "pol", "plj", "mer", "riv", "lak", "etn", "gro"];
 const CCOL = { hop: "var(--c-hop)", lek: "var(--c-lek)", leg: "var(--c-leg)", biz: "var(--c-biz)", otl: "var(--c-otl)", ist: "var(--c-ist)", uni: "var(--c-uni)", res: "var(--c-res)", pol: "#2f4fd0", etn: "#2a95b8", riv: "#2e86de", plj: "#d99a14", mer: "#1767b0", lak: "#1fa3a3", gro: "#8a6d3b" };
 
+/* ---------- envitasyon ak pwen ---------- */
+const REF_PTS = 10, REF_GOAL = 2500, REF_GOUD = 0; /* REF_GOUD: kantite goud pou 2500 pwen. 0 = poko fikse (app la ap di administratè a ap konfime l). */
+try { const rq = new URLSearchParams(location.search).get("ref"); if (rq && /^[A-Za-z0-9]{4,12}$/.test(rq) && !localStorage.getItem("dg-ref")) localStorage.setItem("dg-ref", rq); } catch (e) {}
+const myCode = () => (state.user ? state.user.uid.slice(0, 8) : "");
+const refLink = () => location.origin + location.pathname.replace(/index\.html$/, "") + "?ref=" + myCode();
+const REFT = {
+  ht: { title: "Envite zanmi ou yo", sub: "Pataje lyen pa w la. Chak moun ou envite ki antre epi administratè a apwouve li ba ou " + REF_PTS + " pwen.", code: "Kòd ou", share: "Envite zanmi ou yo (pataje lyen ou)", copied: "Lyen kopye", people: "moun antre", pts: "pwen",
+    ex: "Chanje pwen mwen yo an goud", need: "Tout pwen yo dwe totalize avan yo kredite", where: "Kote ou vle resevwa komisyon ou?", mc: "MonCash", nc: "NatCash", name: "Non ou", num: "Nimewo", save: "Anrejistre", saved: "Enfòmasyon anrejistre.", bad: "Mete non ou ak yon nimewo valab.",
+    info: "Kòb la ap voye sou", goud: "Ou ap resevwa", goudNo: "Montan an goud: administratè a ap konfime l lè ou rive 2500.", sent: "Demann ou voye. Administratè a ap peye ou epi li ap kontakte ou.", paid: "Deja peye", setpay: "Anrejistre nimewo ou anvan.", note: "Pwen yo konte sèlman lè administratè a apwouve moun ou envite a." },
+  fr: { title: "Invitez vos amis", sub: "Partagez votre lien. Chaque personne invitée et approuvée par l'administrateur vous rapporte " + REF_PTS + " points.", code: "Votre code", share: "Inviter vos amis (partager votre lien)", copied: "Lien copié", people: "personnes inscrites", pts: "points",
+    ex: "Convertir mes points en gourdes", need: "Tous les points doivent être totalisés avant d'être crédités", where: "Où voulez-vous recevoir votre commission ?", mc: "MonCash", nc: "NatCash", name: "Votre nom", num: "Numéro", save: "Enregistrer", saved: "Informations enregistrées.", bad: "Entrez votre nom et un numéro valide.",
+    info: "L'argent sera envoyé sur", goud: "Vous recevrez", goudNo: "Montant en gourdes : l'administrateur le confirmera à 2500.", sent: "Demande envoyée. L'administrateur vous paiera et vous contactera.", paid: "Déjà payé", setpay: "Enregistrez d'abord votre numéro.", note: "Les points comptent seulement quand l'administrateur approuve la personne invitée." },
+  en: { title: "Invite your friends", sub: "Share your link. Each person you invite who is approved by the admin earns you " + REF_PTS + " points.", code: "Your code", share: "Invite your friends (share your link)", copied: "Link copied", people: "people joined", pts: "points",
+    ex: "Convert my points to gourdes", need: "All points must be totaled before they are credited", where: "Where do you want to receive your commission?", mc: "MonCash", nc: "NatCash", name: "Your name", num: "Number", save: "Save", saved: "Details saved.", bad: "Enter your name and a valid number.",
+    info: "The money will be sent to", goud: "You will receive", goudNo: "Amount in gourdes: the admin will confirm it at 2500.", sent: "Request sent. The admin will pay you and contact you.", paid: "Already paid", setpay: "Save your number first.", note: "Points count only once the admin approves the person you invited." }
+};
+const rt = (k) => (REFT[state.lang] || REFT.ht)[k];
+function refHtml() {
+  const me = state.me || {}, ui = state.refUi, bal = (me.refCount || 0) * REF_PTS - (me.refPaid || 0), ok = bal >= REF_GOAL, shown = Math.max(0, bal);
+  const pct = Math.min(100, Math.round(shown / REF_GOAL * 100));
+  const hasPay = !!(me.payM && me.payNum);
+  const m = ui.m || me.payM || "", nm = ui.name != null ? ui.name : (me.payName || ""), nu = ui.num != null ? ui.num : (me.payNum || "");
+  const chip = (k, lab) => '<button class="chip" type="button" data-refm="' + k + '" aria-pressed="' + (m === k) + '">' + esc(lab) + "</button>";
+  return '<p class="sec">' + esc(rt("title")) + '</p><div class="card form">' +
+    '<p class="note" style="margin-top:0">' + esc(rt("sub")) + "</p>" +
+    '<dl class="kv"><dt>' + esc(rt("code")) + "</dt><dd><b>" + esc(myCode()) + '</b><button class="copy" type="button" data-copy="' + esc(refLink()) + '">' + esc(t("copy") || "Kopye") + "</button></dd></dl>" +
+    '<button class="btn" type="button" data-refshare="1" style="width:100%;margin:10px 0">' + esc(rt("share")) + "</button>" +
+    '<p class="note" id="refMsg" style="margin:0 0 10px;word-break:break-all">' + esc(refLink()) + "</p>" +
+    '<div style="display:flex;justify-content:space-between;font-weight:600"><span>' + shown + "/" + REF_GOAL + " " + esc(rt("pts")) + "</span><span>" + (me.refCount || 0) + " " + esc(rt("people")) + "</span></div>" +
+    '<div style="height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0 12px"><div style="height:100%;width:' + pct + '%;background:var(--accent,#1740b8)"></div></div>' +
+    (me.refPaid ? '<p class="note" style="margin:0 0 8px">' + esc(rt("paid")) + ": " + me.refPaid + " " + esc(rt("pts")) + "</p>" : "") +
+    '<button class="btn" type="button" data-refclaim="1" style="width:100%' + (ok && !me.claimAt ? "" : ";background:#c4c9d4;color:#fff") + '"' + (ok && !me.claimAt ? "" : " disabled") + ">" + esc(rt("ex")) + "</button>" +
+    (me.claimAt ? '<p class="note msg-ok">' + esc(rt("sent")) + "</p>" : "") +
+    '<details id="refDet"' + (ui.open ? " open" : "") + ' style="margin-top:12px"><summary style="font-weight:600;cursor:pointer">' + esc(rt("where")) + '</summary><div style="margin-top:10px">' +
+    '<div class="chips">' + chip("moncash", rt("mc")) + chip("natcash", rt("nc")) + "</div>" +
+    (m ? '<label for="rf_name">' + esc(rt("name")) + '</label><input id="rf_name" data-rf="name" value="' + esc(nm) + '" autocomplete="name">' +
+      '<label for="rf_num">' + esc(rt("num")) + " " + esc(m === "moncash" ? rt("mc") : rt("nc")) + '</label><input id="rf_num" data-rf="num" inputmode="tel" value="' + esc(nu) + '" placeholder="+509 ...">' +
+      '<p class="note" style="margin:10px 0 6px">' + esc(rt("need")) + ": " + shown + "/" + REF_GOAL + "</p>" +
+      '<button class="btn" type="button" data-refsave="1" style="width:100%">' + esc(rt("save")) + "</button>" : "") +
+    (ui.msg ? '<p class="note ' + (ui.bad ? "msg-bad" : "msg-ok") + '">' + esc(ui.msg) + "</p>" : "") +
+    "</div></details>" +
+    (hasPay ? '<p class="note">' + esc(rt("info")) + " <b>" + esc(me.payM === "moncash" ? rt("mc") : rt("nc")) + " " + esc(me.payNum) + "</b> (" + esc(me.payName || "") + ")<br>" + (REF_GOUD > 0 ? esc(rt("goud")) + " <b>" + REF_GOUD + " goud</b>." : esc(rt("goudNo"))) + "</p>" : '<p class="note">' + (REF_GOUD > 0 ? esc(rt("goud")) + " <b>" + REF_GOUD + " goud</b> / " + REF_GOAL + " " + esc(rt("pts")) + "." : esc(rt("goudNo"))) + "</p>") +
+    '<p class="note">' + esc(rt("note")) + "</p></div>";
+}
 const OWNER = { name: "John-Adams François", tel: "+509 3442 2018", email: "francoisjohnadams76@gmail.com" };
 const VERSION = "2.0";
 
@@ -397,7 +441,7 @@ function gpsBar() {
 function renderHome() {
   $("v-home").innerHTML = annoHtml() + gpsBar() + '<div class="imggrid">' + HOME_ORDER.map((k) =>
     '<button class="imgtile" type="button" data-catgo="' + k + '"><span class="pic">' + ART[k] + "</span><b>" + esc(t("c_" + k)) + "</b></button>"
-  ).join("") + '</div><button class="btn" type="button" data-regopen="1" style="width:100%;margin-top:16px">+ ' + esc(t("reg_add")) + (isAdmin() ? "" : " (" + quotaLeft() + "/" + REG_MAX + ")") + "</button>" + installHtml();
+  ).join("") + '</div><button class="btn" type="button" data-regopen="1" style="width:100%;margin-top:16px">+ ' + esc(t("reg_add")) + (isAdmin() ? "" : " (" + quotaLeft() + "/" + REG_MAX + ")") + '</button><button class="btn soft" type="button" data-go="info" style="width:100%;margin-top:10px">' + esc(rt("title")) + "</button>" + installHtml();
 }
 
 function renderCat() {
@@ -501,6 +545,7 @@ function renderInfo() {
     (u ? '<p class="sec">' + t("account") + '</p><div class="card"><dl class="kv">' + row(t("name"), u.displayName || "") + row(t("email"), u.email || "") + "</dl>" +
       '<div class="acts" style="margin-top:12px"><button class="sbtn" type="button" data-signout="1">' + t("signout") + "</button>" +
       (isAdmin() ? '<button class="sbtn ok" type="button" data-go="admin">' + t("admin_btn") + "</button>" : "") + "</div></div>" : "") +
+    (u && state.status === "approved" ? refHtml() : "") +
     '<div class="card"><dl class="kv">' + row(t("version"), VERSION) + row(t("mode"), t("mode_v")) + row(t("places"), String(state.places.length)) + row(t("depts"), "10") + row(t("communes"), String(comm)) + "</dl></div>" +
     '<p class="sec">' + t("owner") + '</p><div class="card"><dl class="kv">' + row(t("name"), OWNER.name) + row(t("phone"), OWNER.tel, true) + row(t("email"), OWNER.email, true) + "</dl></div>" +
     '<div class="acts" style="margin:14px 0"><button class="sbtn" type="button" data-fbopen="avi">' + esc(t("fb_avi")) + '</button><button class="sbtn" type="button" data-fbopen="kritik">' + esc(t("fb_kritik")) + "</button></div>" + installHtml() +
@@ -616,6 +661,8 @@ function renderAdminLists() {
     const acts = (u.status !== "approved" ? '<button class="sbtn ok" type="button" data-uset="approved" data-uid="' + esc(u.id) + '">Apwouve</button>' : "") +
       (u.status !== "blocked" ? '<button class="sbtn no" type="button" data-uset="blocked" data-uid="' + esc(u.id) + '">Bloke</button>' : "");
     return '<div class="urow"><div class="em">' + esc(u.name || "(san non)") + '</div><small>' + esc(u.email) + (fmtDate(u.createdAt) ? " · " + fmtDate(u.createdAt) : "") + '</small><div><span class="st ' + esc(u.status) + '">' + esc(lab[u.status] || u.status) + "</span></div>" +
+      ((u.refBy || u.refCount) ? "<small>Envitasyon: " + (u.refCount || 0) + " moun · pwen " + ((u.refCount || 0) * REF_PTS - (u.refPaid || 0)) + "/" + REF_GOAL + (u.refPaid ? " · peye " + u.refPaid : "") + (u.refBy ? " · envite pa " + esc(u.refBy) : "") + "</small>" : "") +
+      (u.claimAt ? '<div class="card" style="margin:6px 0"><b>Demann peman ' + REF_GOAL + ' pwen</b><br><small>' + esc(u.payM === "moncash" ? "MonCash" : "NatCash") + " · " + esc(u.payName || "") + " · " + esc(u.payNum || "") + '</small><div class="acts"><button class="sbtn ok" type="button" data-refpaid="' + esc(u.id) + '">Mwen peye l</button></div></div>' : "") +
       (u.email === ADMIN_EMAIL ? "" : "<small>Demand: " + (u.subCount || 0) + "/3</small>" + '<div class="acts">' + acts + '<button class="sbtn" type="button" data-ureset="' + esc(u.id) + '">Rann 3 demand ankò</button></div>') + "</div>";
   }).join("") : '<div class="empty">Poko gen itilizatè.</div>';
   $("admSubCount").textContent = state.subs.length;
@@ -1398,7 +1445,7 @@ function cleanup() {
   [unsubUser, unsubPlaces, unsubUsers, unsubMine, unsubSubs, unsubAnno, unsubNews, unsubFb].forEach((f) => { if (f) f(); });
   unsubUser = unsubPlaces = unsubUsers = unsubMine = unsubSubs = unsubAnno = unsubNews = unsubFb = null;
   state.news = []; state.anno = ""; state.feedback = [];
-  state.places = []; state.users = []; state.status = null; state.mine = []; state.subs = []; state.subCount = 0; state.photos = {};
+  state.me = null; state.places = []; state.users = []; state.status = null; state.mine = []; state.subs = []; state.subCount = 0; state.photos = {};
 }
 function startExtras() {
   unsubAnno = onSnapshot(doc(db, "settings", "announce"), (s) => { state.anno = s.exists() ? String(s.data().text || "") : ""; if (state.view === "home" && !state.q.trim() && state.status === "approved") renderHome(); if (state.view === "admin") renderAdminLists(); }, () => {});
@@ -1423,10 +1470,17 @@ function startPlaces() {
     route();
   }, () => {});
 }
+let recountT = null;
+function refRecount() {
+  if (!isAdmin()) return;
+  const cnt = {}; state.users.forEach((u) => { if (u.refBy && u.status === "approved") cnt[u.refBy] = (cnt[u.refBy] || 0) + 1; });
+  state.users.forEach((u) => { const n = cnt[u.id.slice(0, 8)] || 0; if ((u.refCount || 0) !== n) updateDoc(doc(db, "users", u.id), { refCount: n }).catch(() => {}); });
+}
 function startUsers() {
   unsubUsers = onSnapshot(collection(db, "users"), (snap) => {
     state.users = snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
     if (state.view === "admin") renderAdminLists();
+    clearTimeout(recountT); recountT = setTimeout(refRecount, 2000);
   }, () => {});
 }
 async function wipeCache() { try { await terminate(db); await clearIndexedDbPersistence(db); } catch (e) {} }
@@ -1455,11 +1509,12 @@ onAuthStateChanged(auth, async (u) => {
   route();
   try {
     const s = await getDoc(ref);
-    if (!s.exists()) await setDoc(ref, { email: u.email || "", name: u.displayName || "", status: admin ? "approved" : "pending", createdAt: serverTimestamp() });
+    if (!s.exists()) { const rb = load("dg-ref"), nd = { email: u.email || "", name: u.displayName || "", status: admin ? "approved" : "pending", createdAt: serverTimestamp() }; if (rb && rb !== u.uid.slice(0, 8) && !admin) nd.refBy = rb; await setDoc(ref, nd); }
   } catch (e) { /* san entènèt: nou itilize kopi lokal la */ }
   unsubUser = onSnapshot(ref, (s) => {
     const st = s.exists() ? s.data().status : "pending";
     state.subCount = s.exists() ? (s.data().subCount || 0) : 0;
+    state.me = s.exists() ? s.data() : {};
     state.status = admin ? "approved" : st;
     afterStatus();
   }, () => {});
@@ -1572,6 +1627,28 @@ document.addEventListener("click", (e) => {
     if (state.stage === "main") route();
     return;
   }
+  if ((el = tg.closest("[data-refpaid]"))) {
+    const uid = el.getAttribute("data-refpaid"), uu = state.users.filter((x) => x.id === uid)[0] || {};
+    updateDoc(doc(db, "users", uid), { refPaid: (uu.refPaid || 0) + REF_GOAL, claimAt: null }).catch(() => {}); return;
+  }
+  if ((el = tg.closest("[data-refm]"))) { state.refUi.m = el.getAttribute("data-refm"); state.refUi.msg = ""; renderInfo(); return; }
+  if (tg.closest("[data-refshare]")) {
+    const url = refLink(), txt = "Dam's Guide";
+    if (navigator.share) { navigator.share({ title: txt, text: txt, url: url }).catch(() => {}); }
+    else { try { navigator.clipboard.writeText(url); } catch (err) {} const m = $("refMsg"); if (m) m.textContent = rt("copied") + ": " + url; }
+    return;
+  }
+  if (tg.closest("[data-refsave]")) {
+    const ui = state.refUi, me = state.me || {}, m = ui.m || me.payM || "", nm = String(ui.name != null ? ui.name : (me.payName || "")).trim(), nu = String(ui.num != null ? ui.num : (me.payNum || "")).replace(/[^0-9+]/g, "");
+    if (!m || nm.length < 2 || nu.replace(/\D/g, "").length < 8) { ui.msg = rt("bad"); ui.bad = true; renderInfo(); return; }
+    updateDoc(doc(db, "users", state.user.uid), { payM: m, payName: nm.slice(0, 60), payNum: nu.slice(0, 20) }).then(() => {}).catch(() => {});
+    state.me = Object.assign({}, me, { payM: m, payName: nm, payNum: nu }); ui.msg = rt("saved"); ui.bad = false; ui.name = null; ui.num = null; renderInfo(); return;
+  }
+  if (tg.closest("[data-refclaim]")) {
+    const me = state.me || {};
+    if (!(me.payM && me.payNum)) { state.refUi.open = true; state.refUi.msg = rt("setpay"); state.refUi.bad = true; renderInfo(); return; }
+    updateDoc(doc(db, "users", state.user.uid), { claimAt: serverTimestamp() }).catch(() => {}); return;
+  }
   if ((el = tg.closest("[data-uset]"))) {
     updateDoc(doc(db, "users", el.getAttribute("data-uid")), { status: el.getAttribute("data-uset") }).catch(() => {});
     return;
@@ -1671,6 +1748,7 @@ document.addEventListener("change", (e) => {
 });
 document.addEventListener("input", (e) => {
   if (e.target.id === "q") { state.q = e.target.value; render(); queueLiveSearch(); }
+  if (e.target.dataset && e.target.dataset.rf) state.refUi[e.target.dataset.rf] = e.target.value;
   if (e.target.dataset && e.target.dataset.fb === "text" && state.fb) state.fb.text = e.target.value;
   if (e.target.dataset && e.target.dataset.reg && e.target.tagName === "INPUT" && state.reg) state.reg[e.target.dataset.reg] = e.target.value;
   if (e.target.id === "lq") {
@@ -1678,6 +1756,7 @@ document.addEventListener("input", (e) => {
     const n = $("lq"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (err) {} }
   }
 });
+document.addEventListener("toggle", (e) => { if (e.target && e.target.id === "refDet") state.refUi.open = e.target.open; }, true);
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && state.open !== null) { state.open = null; render(); } });
 $("searchBtn").addEventListener("click", function () {
   const open = $("searchRow").hidden;
