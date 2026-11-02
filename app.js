@@ -1119,15 +1119,22 @@ async function osmSave() {
   const o = state.osm; if (!o || !o.rows || o.busy) return;
   const rows = o.rows.filter((r) => o.on[r.cat]);
   if (!rows.length) return;
-  o.busy = true; renderOsm();
-  try {
-    for (let i = 0; i < rows.length; i += 400) {
+  o.busy = true; o.msg = "Y ap sove 0/" + rows.length + "... pa kite paj la.", o.bad = false; renderOsm();
+  let done = 0, err = "";
+  const keep = o.rows.filter((r) => !o.on[r.cat]), onMap = o.on;
+  for (let i = 0; i < rows.length; i += 200) {
+    const chunk = rows.slice(i, i + 200);
+    try {
       const b = writeBatch(db);
-      rows.slice(i, i + 400).forEach((r) => b.set(doc(collection(db, "places")), { name: r.name, cat: r.cat, dep: r.dep || o.dep, commune: r.com || o.com, lat: r.lat, lng: r.lng, posSrc: "osm", resp: r.resp, tel: r.tel, color: "", adr: r.adr, tip: r.tip, sub: r.sub, src: "osm", osmId: r.osmId, createdAt: serverTimestamp() }));
-      await b.commit();
-    }
-    state.osm = { msg: rows.length + " kote ajoute nan app la.", bad: false }; renderOsm();
-  } catch (e) { o.busy = false; o.msg = "Erè: " + ((e && e.code) || e.message); o.bad = true; renderOsm(); }
+      chunk.forEach((r) => b.set(doc(collection(db, "places")), { name: r.name, cat: r.cat, dep: r.dep || o.dep, commune: r.com || o.com, lat: r.lat, lng: r.lng, posSrc: "osm", resp: r.resp, tel: r.tel, color: "", adr: r.adr, tip: r.tip, sub: r.sub, src: "osm", osmId: r.osmId, createdAt: serverTimestamp() }));
+      if (navigator.onLine) await b.commit(); else b.commit().catch(() => {});
+      done += chunk.length;
+      o.msg = "Y ap sove " + done + "/" + rows.length + "... pa kite paj la."; renderOsm();
+    } catch (e) { err = (e && e.code) || (e && e.message) || "erè"; break; }
+  }
+  const msg = err ? done + " kote sove, men gen erè: " + err + ". Reeseye pou rès la." : done + " kote ajoute nan app la. Ale gade nan Kategori.";
+  state.osm = { msg: msg, bad: !!err, rows: keep, on: onMap };
+  renderOsm(); try { alert(msg); } catch (e) {}
 }
 async function loadPhoto(id) {
   try {
