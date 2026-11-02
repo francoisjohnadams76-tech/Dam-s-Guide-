@@ -1025,22 +1025,48 @@ function liveSave(key, rows) {
 const LIVE_ALL = ["hop", "lek", "uni", "leg", "otl", "res", "ist"];
 const liveKeyOf = (dep, com, cat) => dep + "|" + com + "|" + cat;
 function liveRegister(rows) { rows.forEach((r) => { state.live[r.id] = r; }); }
+const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter"];
+async function nomFind(com, depName) {
+  const qs = [com + ", " + depName + ", Haiti", com + ", Haiti", "commune de " + com + ", Haiti", com];
+  for (const q of qs) {
+    try {
+      const r = await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=ht&polygon_geojson=1&accept-language=fr&q=" + encodeURIComponent(q));
+      if (!r.ok) continue;
+      const l = await r.json();
+      const ok = l.filter((x) => x.boundingbox && /boundary|place/.test(x.class)).concat(l.filter((x) => x.boundingbox));
+      if (ok.length) return ok[0];
+    } catch (e) {}
+    await sleep(1100);
+  }
+  return null;
+}
+async function overpass(q) {
+  for (const u of OVERPASS) {
+    try {
+      const r = await fetch(u, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "data=" + encodeURIComponent(q) });
+      if (!r.ok) continue;
+      const d = await r.json();
+      if (d.remark && /error|timed out|out of memory/i.test(d.remark) && !(d.elements || []).length) continue;
+      return d;
+    } catch (e) {}
+  }
+  return null;
+}
 async function liveCommune(dep, com, cat) {
   const key = liveKeyOf(dep, com, cat);
   if (state.liveRes[key] && (state.liveRes[key].busy || state.liveRes[key].done)) return;
-  if (liveStore[key]) { liveRegister(liveStore[key]); state.liveRes[key] = { done: true, rows: liveStore[key] }; return; }
+  if (liveStore[key] && liveStore[key].length) { liveRegister(liveStore[key]); state.liveRes[key] = { done: true, rows: liveStore[key] }; return; }
   if (!navigator.onLine) { state.liveRes[key] = { done: true, rows: [], off: true }; return; }
   state.liveRes[key] = { busy: true, rows: [] };
   try {
-    const r1 = await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ht&polygon_geojson=1&q=" + encodeURIComponent(com + ", " + depById(dep).n + ", Haiti"));
-    const l1 = r1.ok ? await r1.json() : [];
-    if (!l1.length) { state.liveRes[key] = { done: true, rows: [] }; return; }
-    const bb = l1[0].boundingbox.map(parseFloat), geo = l1[0].geojson;
+    const hit = await nomFind(com, depById(dep).n);
+    if (!hit) { state.liveRes[key] = { done: true, rows: [], err: true }; return; }
+    const bb = hit.boundingbox.map(parseFloat), geo = hit.geojson;
     const cats = cat === "all" ? LIVE_ALL : [cat];
-    const q = "[out:json][timeout:60];(" + cats.map((c) => OSM_Q[c] + "(" + bb[0] + "," + bb[2] + "," + bb[1] + "," + bb[3] + ");").join("") + ");out center tags 400;";
-    const r2 = await fetch("https://overpass-api.de/api/interpreter", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "data=" + encodeURIComponent(q) });
-    if (!r2.ok) { state.liveRes[key] = { done: true, rows: [], err: true }; return; }
-    const data = await r2.json(), rows = [], seen = {};
+    const q = "[out:json][timeout:90];(" + cats.map((c) => OSM_Q[c] + "(" + bb[0] + "," + bb[2] + "," + bb[1] + "," + bb[3] + ");").join("") + ");out center tags 400;";
+    const data = await overpass(q);
+    if (!data) { state.liveRes[key] = { done: true, rows: [], err: true }; return; }
+    const rows = [], seen = {};
     (data.elements || []).forEach((el) => {
       const tg = el.tags || {}, name = (tg.name || tg["name:fr"] || "").trim();
       const lat = el.lat !== undefined ? el.lat : el.center && el.center.lat, lng = el.lon !== undefined ? el.lon : el.center && el.center.lon;
@@ -1051,10 +1077,14 @@ async function liveCommune(dep, com, cat) {
       rows.push({ id: id, live: true, name: name, cat: c.cat, sub: c.sub || "", tip: /public|government/.test(ot) ? "leta" : /private/.test(ot) ? "prive" : "", lat: lat, lng: lng, dep: dep, commune: com,
         adr: [tg["addr:housenumber"], tg["addr:street"]].filter(Boolean).join(" ") || tg["addr:full"] || "", tel: tg.phone || tg["contact:phone"] || "", resp: tg.operator || "" });
     });
-    liveRegister(rows); liveSave(key, rows);
+    liveRegister(rows); if (rows.length) liveSave(key, rows);
     state.liveRes[key] = { done: true, rows: rows };
   } catch (e) { state.liveRes[key] = { done: true, rows: [], err: true }; }
 }
+window.dgRetry = function (k) {
+  delete state.liveRes[decodeURIComponent(k)];
+  if (state.view === "dep") renderDep();
+};
 function liveSection(key, localList, emptyHtml) {
   const lr = state.liveRes[key];
   const names = {}; localList.forEach((p) => { names[norm(p.name)] = 1; });
@@ -1062,6 +1092,7 @@ function liveSection(key, localList, emptyHtml) {
   let h = "";
   if (lr && lr.busy) h += '<p class="note">' + esc(t("live_busy")) + "</p>";
   if (rows.length) h += '<p class="sec">' + esc(t("live_title")) + "</p>" + placeList(rows, "") + '<p class="note">' + esc(t("live_note")) + "</p>";
+  else if (lr && lr.done && lr.err) h += '<div class="empty">Koneksyon an te chaje oswa sèvè kat la okipe. <button class="btn" type="button" onclick="dgRetry(\'' + encodeURIComponent(key).replace(/'/g, "%27") + '\')">Eseye ankò</button></div>';
   else if (lr && lr.done && !localList.length) h += '<div class="empty">' + esc(lr.off ? emptyHtml : t("live_none")) + "</div>";
   else if (!lr && !localList.length) h += emptyHtml ? '<div class="empty">' + esc(emptyHtml) + "</div>" : "";
   return h;
