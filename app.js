@@ -57,7 +57,7 @@ const COMM = {
 const T = {
   ht: {
     nav_cat: "Kategori", nav_dep: "Depatman", nav_home: "Home", nav_loc: "Lokalizasyon", nav_info: "Info",
-    c_hop: "Lopital", c_uni: "Inivèsite", c_res: "Restoran ak Bar", c_lek: "Lekòl", c_leg: "Legliz", c_biz: "Biznis ak magazen", c_otl: "Otèl", c_ist: "Lye istorik",
+    c_hop: "Lopital", c_uni: "Inivèsite", c_res: "Restoran ak Bar", c_lek: "Lekòl", c_leg: "Legliz", c_biz: "Biznis ak magazen", c_otl: "Otèl", c_ist: "Lye istorik", c_pol: "Komisarya", c_etn: "Létan", c_riv: "Rivyè", c_plj: "Plaj", c_mer: "Lanmè", c_lak: "Lak", c_gro: "Gwòt",
     search_ph: "Chèche yon kote, kategori, komin...", search_aria: "Rechèch",
     cat_title: "Kategori", cat_sub: "Chwazi kalite kote w ap chèche a.", n_places: "{n} kote",
     cat_list_sub: "{n} kote nan tout peyi a, pi pre a anlè.", cat_empty: "Poko gen kote anrejistre nan kategori sa a.",
@@ -107,7 +107,7 @@ const T = {
   },
   fr: {
     nav_cat: "Catégories", nav_dep: "Départements", nav_home: "Accueil", nav_loc: "Localisation", nav_info: "Infos",
-    c_hop: "Hôpital", c_uni: "Université", c_res: "Restaurant et bar", c_lek: "École", c_leg: "Église", c_biz: "Commerces et magasins", c_otl: "Hôtel", c_ist: "Lieu historique",
+    c_hop: "Hôpital", c_uni: "Université", c_res: "Restaurant et bar", c_lek: "École", c_leg: "Église", c_biz: "Commerces et magasins", c_otl: "Hôtel", c_ist: "Lieu historique", c_pol: "Commissariat", c_etn: "Étang", c_riv: "Rivière", c_plj: "Plage", c_mer: "Mer", c_lak: "Lac", c_gro: "Grotte",
     search_ph: "Chercher un lieu, une catégorie, une commune...", search_aria: "Recherche",
     cat_title: "Catégories", cat_sub: "Choisissez le type de lieu que vous cherchez.", n_places: "{n} lieux",
     cat_list_sub: "{n} lieux dans tout le pays, du plus proche au plus loin.", cat_empty: "Aucun lieu enregistré dans cette catégorie pour l'instant.",
@@ -157,7 +157,7 @@ const T = {
   },
   en: {
     nav_cat: "Categories", nav_dep: "Departments", nav_home: "Home", nav_loc: "Location", nav_info: "Info",
-    c_hop: "Hospital", c_uni: "University", c_res: "Restaurant & bar", c_lek: "School", c_leg: "Church", c_biz: "Businesses & stores", c_otl: "Hotel", c_ist: "Historic site",
+    c_hop: "Hospital", c_uni: "University", c_res: "Restaurant & bar", c_lek: "School", c_leg: "Church", c_biz: "Businesses & stores", c_otl: "Hotel", c_ist: "Historic site", c_pol: "Police station", c_etn: "Pond", c_riv: "River", c_plj: "Beach", c_mer: "Sea", c_lak: "Lake", c_gro: "Cave",
     search_ph: "Search a place, category, commune...", search_aria: "Search",
     cat_title: "Categories", cat_sub: "Choose the kind of place you are looking for.", n_places: "{n} places",
     cat_list_sub: "{n} places across the country, nearest first.", cat_empty: "No places saved in this category yet.",
@@ -247,6 +247,13 @@ const I = {
   biz: '<path d="M4 9l1.6-5h12.8L20 9M4 9v11h16V9M4 9c0 1.7 1.3 3 2.7 3S9.4 10.7 9.4 9c0 1.7 1.3 3 2.6 3s2.6-1.3 2.6-3c0 1.7 1.3 3 2.7 3s2.7-1.3 2.7-3"/>',
   otl: '<path d="M3 19V6M3 15h18v4M21 15v-2.5A3.5 3.5 0 0 0 17.5 9H11v6"/><circle cx="7" cy="11.5" r="1.6"/>',
   ist: '<path d="M3 20h18M5 20V10M9.7 20V10M14.3 20V10M19 20V10M3 9l9-6 9 6z"/>',
+  pol: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z"/>',
+  etn: '<ellipse cx="12" cy="15" rx="9" ry="5"/><path d="M8 15c1.5-1 3-1 4 0s2.5 1 4 0M12 10V4M9 6l3-2 3 2"/>',
+  riv: '<path d="M6 3c4 3-2 6 2 9s-2 6 2 9M15 3c4 3-2 6 2 9s-2 6 2 9"/>',
+  plj: '<path d="M12 3a8 6 0 0 1 8 6H4a8 6 0 0 1 8-6zM12 9v9M2 21c3-2 5-2 8 0s5 2 8 0"/>',
+  mer: '<path d="M2 8c3-3 5 3 8 0s5 3 8 0 3 0 4 0M2 14c3-3 5 3 8 0s5 3 8 0 3 0 4 0M2 20c3-3 5 3 8 0s5 3 8 0"/>',
+  lak: '<circle cx="12" cy="12" r="9"/><path d="M6 13c2-2 3 2 6 0s4 2 6 0M8 9c1.5-1 2.5 1 4 0s2.5 1 4 0"/>',
+  gro: '<path d="M2 21c0-9 4-15 10-15s10 6 10 15M8 21c0-5 1.5-8 4-8s4 3 4 8M2 21h20"/>',
   uni: '<path d="M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5M22 9v6"/>',
   res: '<path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10"/>',
   chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/>',
@@ -300,11 +307,47 @@ ART.res = scene("#fdeadb", "#cfd6e6",
   '<g fill="#fff6ea"><rect x="36" y="38" width="10" height="12"/><rect x="58" y="38" width="10" height="12"/><rect x="80" y="38" width="10" height="12"/><rect x="102" y="38" width="10" height="12"/><rect x="124" y="38" width="10" height="12"/></g>' +
   '<rect x="34" y="60" width="50" height="24" fill="#bcd6f2"/><rect x="96" y="58" width="26" height="38" fill="#5a2d0c"/>' +
   '<circle cx="59" cy="76" r="9" fill="#fff"/><circle cx="59" cy="76" r="5" fill="#e8a33d"/><rect x="62" y="22" width="36" height="12" rx="3" fill="#0d1b36"/>');
-const CAT_KEYS = ["hop", "lek", "uni", "leg", "biz", "res", "otl", "ist"];
+ART.pol = scene("#e4e9f6", "#cfd6e6",
+  '<rect x="34" y="42" width="92" height="54" fill="#f1f3fa"/><rect x="28" y="36" width="104" height="10" fill="#1d2f6f"/>' +
+  '<rect x="72" y="24" width="16" height="12" fill="#1d2f6f"/><rect x="76" y="12" width="8" height="12" rx="4" fill="#c8102e"/><rect x="62" y="16" width="6" height="2.5" fill="#2f6bff"/><rect x="92" y="16" width="6" height="2.5" fill="#2f6bff"/>' +
+  '<polygon points="80,50 91,54 91,64 80,72 69,64 69,54" fill="#1d2f6f"/><circle cx="80" cy="61" r="4" fill="#ffd34d"/>' +
+  '<rect x="72" y="76" width="16" height="20" fill="#0d1b36"/><rect x="40" y="56" width="16" height="14" fill="#9fb4dc"/><rect x="104" y="56" width="16" height="14" fill="#9fb4dc"/>');
+ART.etn = scene("#dff1fa", "#8cc08a",
+  '<circle cx="128" cy="26" r="11" fill="#ffd34d"/><polygon points="0,62 30,40 62,60 96,38 160,66 160,96 0,96" fill="#9fcf9a"/>' +
+  '<ellipse cx="80" cy="96" rx="64" ry="15" fill="#4aa3d8"/><ellipse cx="62" cy="93" rx="22" ry="4" fill="#8fd0f2"/>' +
+  '<g stroke="#4f7a2e" stroke-width="2.5"><line x1="20" y1="100" x2="18" y2="78"/><line x1="26" y1="100" x2="28" y2="74"/><line x1="32" y1="100" x2="34" y2="82"/></g>' +
+  '<g fill="#6a4a2a"><rect x="16.5" y="72" width="3.5" height="9" rx="1.5"/><rect x="26.5" y="68" width="3.5" height="9" rx="1.5"/></g>' +
+  '<ellipse cx="102" cy="100" rx="9" ry="3.2" fill="#3f9a4f"/><circle cx="104" cy="98.5" r="2.2" fill="#f7b6d2"/>');
+ART.riv = scene("#e1f0fa", "#7fb77e",
+  '<polygon points="0,64 34,30 70,60 104,26 160,66 160,96 0,96" fill="#8cbf8a"/><polygon points="40,60 104,26 160,66 160,96 40,96" fill="#6aa772"/>' +
+  '<path d="M72 58 C 40 72, 112 84, 74 100 S 60 118, 74 124" fill="none" stroke="#3f9ad6" stroke-width="14" stroke-linecap="round"/>' +
+  '<path d="M72 58 C 40 72, 112 84, 74 100" fill="none" stroke="#8fd0f2" stroke-width="3" stroke-linecap="round"/>' +
+  '<g fill="#2d6a3f"><polygon points="14,96 20,78 26,96"/><polygon points="130,98 137,76 144,98"/></g><circle cx="132" cy="22" r="9" fill="#ffd34d"/>');
+ART.plj = scene("#fff1d6", "#f3d99b",
+  '<circle cx="128" cy="28" r="12" fill="#ffb347"/><rect y="56" width="160" height="42" fill="#3aa6d8"/>' +
+  '<g fill="none" stroke="#bfe6f7" stroke-width="2" stroke-linecap="round"><path d="M10 68c6-4 10 4 16 0s10 4 16 0"/><path d="M80 78c6-4 10 4 16 0s10 4 16 0"/><path d="M30 88c6-4 10 4 16 0"/></g>' +
+  '<path d="M30 112 C 34 90, 36 74, 42 56" fill="none" stroke="#7a5230" stroke-width="4" stroke-linecap="round"/>' +
+  '<g fill="#2f9a4f"><polygon points="42,56 18,60 34,52"/><polygon points="42,56 66,60 50,50"/><polygon points="42,56 28,40 42,48"/><polygon points="42,56 56,40 44,48"/></g>' +
+  '<rect x="108" y="78" width="2.5" height="30" fill="#7a5230"/><path d="M96 80a14 12 0 0 1 28 0z" fill="#e8453c"/><path d="M110 80a0 0 0 0 1 0 0" /><path d="M96 80a7 12 0 0 1 14 0z" fill="#fff"/>');
+ART.mer = scene("#d8ecfa", "#1f78b8",
+  '<circle cx="124" cy="28" r="12" fill="#ffd34d"/><rect y="58" width="160" height="62" fill="#2b8fd0"/><rect y="58" width="160" height="3" fill="#8fd0f2"/>' +
+  '<g fill="none" stroke="#cfeaf9" stroke-width="2" stroke-linecap="round"><path d="M8 78c8-5 14 5 22 0s14 5 22 0"/><path d="M96 86c8-5 14 5 22 0s14 5 22 0"/><path d="M30 104c8-5 14 5 22 0s14 5 22 0"/></g>' +
+  '<polygon points="52,70 94,70 86,82 60,82" fill="#7a3f1f"/><rect x="72" y="36" width="2.5" height="34" fill="#4a3320"/><polygon points="76,38 76,66 100,66" fill="#fff"/><polygon points="70,44 70,66 54,66" fill="#f4e7c8"/>');
+ART.lak = scene("#e4f1f7", "#86bd88",
+  '<polygon points="0,70 36,26 70,62 100,34 160,72 160,96 0,96" fill="#8aa7c4"/><polygon points="36,26 46,38 40,36 36,42 30,36 26,38" fill="#fff"/><polygon points="100,34 110,46 104,44 100,50 94,44 90,46" fill="#fff"/>' +
+  '<ellipse cx="80" cy="92" rx="62" ry="17" fill="#4fb0d6"/><ellipse cx="66" cy="89" rx="22" ry="4" fill="#9ad9ef"/>' +
+  '<g fill="#2d6a3f"><polygon points="14,96 20,66 26,96"/><polygon points="24,100 30,74 36,100"/><polygon points="132,98 138,68 144,98"/></g><circle cx="130" cy="20" r="8" fill="#ffd34d"/>');
+ART.gro = scene("#efe8dc", "#8a7a62",
+  '<polygon points="0,96 22,52 52,30 90,22 126,34 150,60 160,96" fill="#6f6552"/><polygon points="22,52 52,30 40,66" fill="#80745f"/>' +
+  '<path d="M46 96 C 46 62, 66 48, 80 48 S 114 62, 114 96 Z" fill="#241d15"/>' +
+  '<g fill="#6f6552"><polygon points="58,58 62,58 60,70"/><polygon points="72,50 77,50 74.5,66"/><polygon points="88,50 93,50 90.5,63"/><polygon points="100,58 104,58 102,68"/></g>' +
+  '<g fill="#d8cdb0"><polygon points="66,96 70,84 74,96"/><polygon points="90,96 93,80 97,96"/></g>' +
+  '<g fill="#3f8a4a"><circle cx="30" cy="92" r="8"/><circle cx="130" cy="92" r="9"/><circle cx="140" cy="86" r="6"/></g>');
+const CAT_KEYS = ["hop", "lek", "uni", "leg", "biz", "res", "otl", "ist", "pol", "etn", "riv", "plj", "mer", "lak", "gro"];
 const TIP_CATS = ["lek", "uni"];
 const CHOOSE = { lek: ["leta", "prive"], uni: ["leta", "prive"], res: ["restoran", "bar"] };
-const HOME_ORDER = ["otl", "lek", "uni", "leg", "ist", "biz", "res", "hop"];
-const CCOL = { hop: "var(--c-hop)", lek: "var(--c-lek)", leg: "var(--c-leg)", biz: "var(--c-biz)", otl: "var(--c-otl)", ist: "var(--c-ist)", uni: "var(--c-uni)", res: "var(--c-res)" };
+const HOME_ORDER = ["otl", "lek", "uni", "leg", "ist", "biz", "res", "hop", "pol", "plj", "mer", "riv", "lak", "etn", "gro"];
+const CCOL = { hop: "var(--c-hop)", lek: "var(--c-lek)", leg: "var(--c-leg)", biz: "var(--c-biz)", otl: "var(--c-otl)", ist: "var(--c-ist)", uni: "var(--c-uni)", res: "var(--c-res)", pol: "#2f4fd0", etn: "#2a95b8", riv: "#2e86de", plj: "#d99a14", mer: "#1767b0", lak: "#1fa3a3", gro: "#8a6d3b" };
 
 const OWNER = { name: "John-Adams François", tel: "+509 3442 2018", email: "francoisjohnadams76@gmail.com" };
 const VERSION = "2.0";
@@ -509,7 +552,7 @@ function renderSheet() {
 }
 
 /* ---------- panèl administratè (Kreyòl sèlman) ---------- */
-const CAT_NAMES = { hop: "Lopital", uni: "Inivèsite", res: "Restoran ak Bar", lek: "Lekòl", leg: "Legliz", biz: "Biznis ak magazen", otl: "Otèl", ist: "Lye istorik" };
+const CAT_NAMES = { hop: "Lopital", uni: "Inivèsite", res: "Restoran ak Bar", lek: "Lekòl", leg: "Legliz", biz: "Biznis ak magazen", otl: "Otèl", ist: "Lye istorik", pol: "Komisarya", etn: "Létan", riv: "Rivyè", plj: "Plaj", mer: "Lanmè", lak: "Lak", gro: "Gwòt" };
 function buildAdmin() {
   if ($("admUsers")) return;
   $("v-admin").innerHTML =
@@ -665,6 +708,13 @@ function catFromWord(w) {
   if (/lekol|ecole|school|college|lise/.test(n)) return "lek";
   if (/legliz|eglise|church|katedral|cathedrale|chapel|kapel/.test(n)) return "leg";
   if (/otel|hotel/.test(n)) return "otl";
+  if (/komisarya|commissariat|police|polis/.test(n)) return "pol";
+  if (/letan|etang|pond/.test(n)) return "etn";
+  if (/rivye|riviere|river/.test(n)) return "riv";
+  if (/plaj|plage|beach/.test(n)) return "plj";
+  if (/lanmer|oseyan|ocean|^mer$|^sea$/.test(n)) return "mer";
+  if (/^lak$|^lac$|^lake$/.test(n)) return "lak";
+  if (/gwot|grot|grotte|cave/.test(n)) return "gro";
   if (/istorik|historique|historic|fort|sitadel|citadelle|monimen|mize|musee|sit/.test(n)) return "ist";
   if (/biznis|magazen|commerce|store|business|boutik|machann|mache|market|supermarche/.test(n)) return "biz";
   return "";
@@ -731,7 +781,8 @@ const CHAT_CAT = [
   ["uni", /\b(inivesite|universite|university|fakilte|faculte)\b/], ["lek", /\b(lekol|ecole|ecoles|school|schools|lise|college)\b/],
   ["hop", /\b(lopital|hopital|hopitaux|hospital|hospitals|klinik|clinique|medikal)\b/], ["leg", /\b(legliz|eglise|eglises|church|churches|katedral|cathedrale|kapel|chapelle)\b/],
   ["otl", /\b(otel|hotel|hotels|loje|motel)\b/], ["res", /\b(restoran|restaurant|restaurants|resto|manje|kafe|cafe|food)\b/],
-  ["ist", /\b(istorik|historique|historic|sitadel|citadelle|mize|musee|museum|monimen|fort)\b/], ["biz", /\b(biznis|magazen|boutik|commerce|commerces|magasin|store|stores|shop|business|mache|market)\b/]
+  ["ist", /\b(istorik|historique|historic|sitadel|citadelle|mize|musee|museum|monimen|fort)\b/], ["pol", /\b(komisarya|commissariat|police|polis)\b/], ["etn", /\b(letan|etang|pond)\b/], ["riv", /\b(rivye|riviere|river)\b/], ["plj", /\b(plaj|plage|beach)\b/],
+  ["mer", /\b(lanmer|oseyan|ocean|mer|sea)\b/], ["lak", /\b(lak|lac|lake)\b/], ["gro", /\b(gwot|grot|grotte|cave)\b/], ["biz", /\b(biznis|magazen|boutik|commerce|commerces|magasin|store|stores|shop|business|mache|market)\b/]
 ];
 const CHAT_ALIAS = { "potoprens": "Port-au-Prince", "port au prince": "Port-au-Prince", "kap ayisyen": "Cap-Haïtien", "kap": "Cap-Haïtien", "cap haitien": "Cap-Haïtien", "okay": "Les Cayes", "jeremi": "Jérémie", "jakmel": "Jacmel", "gonayiv": "Gonaïves", "sen mak": "Saint-Marc", "mibelas": "Mirebalais", "petyonvil": "Pétion-Ville", "petion ville": "Pétion-Ville", "wanament": "Ouanaminthe", "miragwan": "Miragoâne", "hinch": "Hinche", "leogan": "Léogâne" };
 const wordsOf = (s) => " " + norm(s).replace(/[^a-z0-9]+/g, " ").trim() + " ";
@@ -914,7 +965,9 @@ function subHtml(s) {
 const OSM_Q = {
   lek: 'nwr["amenity"~"^(school|kindergarten)$"]', uni: 'nwr["amenity"~"^(university|college)$"]', hop: 'nwr["amenity"~"^(hospital|clinic)$"]',
   leg: 'nwr["amenity"="place_of_worship"]', otl: 'nwr["tourism"~"^(hotel|guest_house|motel|hostel)$"]', res: 'nwr["amenity"~"^(restaurant|bar|pub|fast_food|cafe)$"]',
-  ist: 'nwr["historic"]', biz: 'nwr["shop"]'
+  ist: 'nwr["historic"]', biz: 'nwr["shop"]',
+  pol: 'nwr["amenity"="police"]', etn: 'nwr["water"="pond"]', riv: 'nwr["waterway"="river"]', plj: 'nwr["natural"="beach"]',
+  mer: 'nwr["natural"~"^(bay|strait)$"]', lak: 'nwr["water"="lake"]', gro: 'nwr["natural"="cave_entrance"]'
 };
 function osmClass(tg) {
   const a = tg.amenity, tu = tg.tourism;
@@ -925,6 +978,13 @@ function osmClass(tg) {
   if (tu === "hotel" || tu === "guest_house" || tu === "motel" || tu === "hostel") return { cat: "otl" };
   if (a === "bar" || a === "pub") return { cat: "res", sub: "bar" };
   if (a === "restaurant" || a === "fast_food" || a === "cafe") return { cat: "res", sub: "restoran" };
+  if (a === "police") return { cat: "pol" };
+  if (tg.water === "pond") return { cat: "etn" };
+  if (tg.water === "lake") return { cat: "lak" };
+  if (tg.waterway === "river") return { cat: "riv" };
+  if (tg.natural === "beach") return { cat: "plj" };
+  if (tg.natural === "bay" || tg.natural === "strait") return { cat: "mer" };
+  if (tg.natural === "cave_entrance") return { cat: "gro" };
   if (tg.historic) return { cat: "ist" };
   if (tg.shop) return { cat: "biz" };
   return null;
@@ -978,6 +1038,7 @@ async function osmSearch() {
       if (!name || !c || cats.indexOf(c.cat) === -1 || !isFinite(lat) || !isFinite(lng) || !inGeo(lat, lng, geo)) return;
       const key = norm(name) + c.cat + lat.toFixed(3) + lng.toFixed(3);
       if (seen[key]) return; seen[key] = 1;
+      if (/^(riv|mer|lak|etn)$/.test(c.cat)) { const nk = c.cat + norm(name); if (seen[nk]) return; seen[nk] = 1; }
       if (state.places.some((p) => hasPos(p) && norm(p.name) === norm(name) && haversine(p, { lat: lat, lng: lng }) < 0.15)) return;
       const ot = tg["operator:type"] || "";
       rows.push({ name: name, cat: c.cat, sub: c.sub || "", tip: /public|government/.test(ot) ? "leta" : /private/.test(ot) ? "prive" : "", lat: lat, lng: lng,
@@ -1021,7 +1082,7 @@ function liveSave(key, rows) {
   const ks = Object.keys(liveStore); if (ks.length > 25) delete liveStore[ks[0]];
   lsSet("dg-live", liveStore);
 }
-const LIVE_ALL = ["hop", "lek", "uni", "leg", "otl", "res", "ist"];
+const LIVE_ALL = ["hop", "lek", "uni", "leg", "otl", "res", "ist", "pol", "etn", "riv", "plj", "mer", "lak", "gro"];
 const liveKeyOf = (dep, com, cat) => dep + "|" + com + "|" + cat;
 function liveRegister(rows) { rows.forEach((r) => { state.live[r.id] = r; }); }
 const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter"];
@@ -1074,6 +1135,7 @@ async function liveCommune(dep, com, cat) {
       const c = osmClass(tg);
       if (!name || !c || cats.indexOf(c.cat) === -1 || !isFinite(lat) || !isFinite(lng) || !inGeo(lat, lng, geo)) return;
       const id = "osm:" + el.type[0] + el.id; if (seen[id]) return; seen[id] = 1;
+      if (/^(riv|mer|lak|etn)$/.test(c.cat)) { const nk = c.cat + norm(name); if (seen[nk]) return; seen[nk] = 1; }
       const ot = tg["operator:type"] || "";
       rows.push({ id: id, live: true, name: name, cat: c.cat, sub: c.sub || "", tip: /public|government/.test(ot) ? "leta" : /private/.test(ot) ? "prive" : "", lat: lat, lng: lng, dep: dep, commune: com,
         adr: [tg["addr:housenumber"], tg["addr:street"]].filter(Boolean).join(" ") || tg["addr:full"] || "", tel: tg.phone || tg["contact:phone"] || "", resp: tg.operator || "" });
