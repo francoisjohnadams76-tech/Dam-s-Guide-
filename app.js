@@ -344,6 +344,7 @@ ART.gro = scene("#efe8dc", "#8a7a62",
   '<g fill="#d8cdb0"><polygon points="66,96 70,84 74,96"/><polygon points="90,96 93,80 97,96"/></g>' +
   '<g fill="#3f8a4a"><circle cx="30" cy="92" r="8"/><circle cx="130" cy="92" r="9"/><circle cx="140" cy="86" r="6"/></g>');
 const CAT_KEYS = ["hop", "lek", "uni", "leg", "biz", "res", "otl", "ist", "pol", "etn", "riv", "plj", "mer", "lak", "gro"];
+const NAT_KEYS = ["riv", "plj", "mer", "lak", "etn", "gro", "pol"];
 const TIP_CATS = ["lek", "uni"];
 const CHOOSE = { lek: ["leta", "prive"], uni: ["leta", "prive"], res: ["restoran", "bar"] };
 const HOME_ORDER = ["otl", "lek", "uni", "leg", "ist", "biz", "res", "hop", "pol", "plj", "mer", "riv", "lak", "etn", "gro"];
@@ -590,6 +591,10 @@ function buildAdmin() {
     '<div><label for="o_com">Komin</label><select id="o_com"></select></div></div>' +
     '<div><label for="o_cat">Kategori</label><select id="o_cat"><option value="all">Tout kategori</option>' + CAT_KEYS.map((k) => '<option value="' + k + '">' + CAT_NAMES[k] + "</option>").join("") + "</select></div>" +
     '<button class="btn" type="button" id="osmGo">Chèche</button><div id="osmOut"></div></div>' +
+    '<p class="sec">Enpòte kote nati ak komisarya nan tout peyi a</p><div class="card form"><p class="note">App la chèche rivyè, plaj, lanmè, lak, létan, gwòt ak komisarya nan OpenStreetMap, epi li mete chak youn nan komin li ye a. Pou chak depatman sa pran 1 a 3 minit, kite paj la louvri. Yon rivyè long antre nan yon sèl komin (kote mitan l ye a). Apre sa ou wè yon apèsi anvan ou enpòte.</p>' +
+    '<div class="two"><div><label for="o_ndep">Depatman</label><select id="o_ndep"><option value="all">Tout peyi a (10 depatman)</option>' + DEPS.map((d) => '<option value="' + d.id + '">' + esc(d.n) + "</option>").join("") + "</select></div>" +
+    '<div><label for="o_ncat">Kategori</label><select id="o_ncat"><option value="nat">Tout sa yo (7)</option>' + NAT_KEYS.map((k) => '<option value="' + k + '">' + CAT_NAMES[k] + "</option>").join("") + "</select></div></div>" +
+    '<button class="btn" type="button" id="natGo">Chèche nan peyi a</button></div>' +
     '<p class="sec">Kote anrejistre (<span id="admCount">0</span>)</p><div class="list" id="admPlaces"></div>';
   fillCommune("ouest"); fillOsmCom("ouest");
 }
@@ -1049,6 +1054,67 @@ async function osmSearch() {
     renderOsm();
   } catch (e) { state.osm = { msg: "Erè rezo. Verifye entènèt la epi eseye ankò.", bad: true }; renderOsm(); }
 }
+let natRun = false;
+async function natFind(com, d) {
+  const qs = [com + ", " + d.n + ", Haiti", com + ", Haiti"];
+  for (const q of qs) {
+    try {
+      const r = await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=3&countrycodes=ht&polygon_geojson=1&accept-language=fr&q=" + encodeURIComponent(q));
+      if (r.ok) {
+        const l = await r.json();
+        const ok = l.filter((x) => x.boundingbox && Math.abs(parseFloat(x.lat) - d.lat) < 1.3 && Math.abs(parseFloat(x.lon) - d.lng) < 1.6);
+        if (ok.length) { const x = ok.filter((y) => /boundary|place/.test(y.class))[0] || ok[0]; await sleep(1100); return x; }
+      }
+    } catch (e) {}
+    await sleep(1100);
+  }
+  return null;
+}
+async function natSearch() {
+  if (natRun) return;
+  if (!navigator.onLine) { state.osm = { msg: "Ou bezwen entènèt.", bad: true }; renderOsm(); return; }
+  const dv = $("o_ndep").value, cv = $("o_ncat").value;
+  const cats = cv === "nat" ? NAT_KEYS : [cv], deps = dv === "all" ? DEPS : [depById(dv)];
+  natRun = true;
+  const rows = [], seen = {}, missed = [];
+  const prog = (m) => { state.osm = { msg: m, bad: false, busy: true, rows: rows.slice(), on: {} }; cats.forEach((c) => { state.osm.on[c] = true; }); renderOsm(); };
+  try {
+    for (const d of deps) {
+      const comps = [], list = COMM[d.id] || [];
+      for (let i = 0; i < list.length; i++) {
+        prog(d.n + ": limit komin yo (" + (i + 1) + "/" + list.length + ")... " + rows.length + " kote jwenn");
+        const hit = await natFind(list[i], d);
+        if (!hit) { missed.push(list[i]); continue; }
+        const bb = hit.boundingbox.map(parseFloat);
+        comps.push({ n: list[i], bb: bb, geo: hit.geojson, lat: (bb[0] + bb[1]) / 2, lng: (bb[2] + bb[3]) / 2 });
+      }
+      if (!comps.length) continue;
+      const u = [Math.min.apply(null, comps.map((c) => c.bb[0])), Math.max.apply(null, comps.map((c) => c.bb[1])), Math.min.apply(null, comps.map((c) => c.bb[2])), Math.max.apply(null, comps.map((c) => c.bb[3]))];
+      prog(d.n + ": y ap rale kote yo nan OpenStreetMap... " + rows.length + " kote jwenn");
+      const q = "[out:json][timeout:120];(" + cats.map((c) => OSM_Q[c] + "(" + u[0] + "," + u[2] + "," + u[1] + "," + u[3] + ");").join("") + ");out center tags 6000;";
+      const data = await overpass(q);
+      if (!data) { missed.push(d.n + " (OpenStreetMap okipe)"); continue; }
+      (data.elements || []).forEach((el) => {
+        const tg = el.tags || {}, name = (tg.name || tg["name:fr"] || "").trim();
+        const lat = el.lat !== undefined ? el.lat : el.center && el.center.lat, lng = el.lon !== undefined ? el.lon : el.center && el.center.lon;
+        const c = osmClass(tg);
+        if (!name || !c || cats.indexOf(c.cat) === -1 || !isFinite(lat) || !isFinite(lng)) return;
+        let cm = comps.filter((x) => x.geo && lat >= x.bb[0] && lat <= x.bb[1] && lng >= x.bb[2] && lng <= x.bb[3] && inGeo(lat, lng, x.geo))[0];
+        if (!cm) { let bd = 12; comps.forEach((x) => { const dd = haversine({ lat: lat, lng: lng }, { lat: x.lat, lng: x.lng }); if (dd < bd) { bd = dd; cm = x; } }); }
+        if (!cm) return;
+        const key = c.cat + "|" + norm(name) + "|" + cm.n + (/^(riv|mer|lak|etn)$/.test(c.cat) ? "" : "|" + lat.toFixed(3) + lng.toFixed(3));
+        if (seen[key]) return; seen[key] = 1;
+        if (state.places.some((p) => p.cat === c.cat && norm(p.name) === norm(name) && p.commune === cm.n && p.dep === d.id)) return;
+        rows.push({ name: name, cat: c.cat, sub: "", tip: "", lat: lat, lng: lng, dep: d.id, com: cm.n, adr: "", tel: tg.phone || tg["contact:phone"] || "", resp: tg.operator || "", osmId: el.type + "/" + el.id });
+      });
+      await sleep(1500);
+    }
+    const on = {}; rows.forEach((r) => { on[r.cat] = true; });
+    state.osm = { rows: rows, on: on, msg: rows.length ? rows.length + " nouvo kote jwenn nan " + deps.length + " depatman. Retire kategori ou pa vle yo, epi enpòte." + (missed.length ? " Pa jwenn: " + missed.join(", ") + "." : "") : "Pa gen nouvo kote jwenn." + (missed.length ? " Pa jwenn: " + missed.join(", ") + "." : ""), bad: !rows.length };
+    renderOsm();
+  } catch (e) { state.osm = { msg: "Erè rezo. Eseye ankò.", bad: true }; renderOsm(); }
+  natRun = false;
+}
 async function osmSave() {
   const o = state.osm; if (!o || !o.rows || o.busy) return;
   const rows = o.rows.filter((r) => o.on[r.cat]);
@@ -1057,7 +1123,7 @@ async function osmSave() {
   try {
     for (let i = 0; i < rows.length; i += 400) {
       const b = writeBatch(db);
-      rows.slice(i, i + 400).forEach((r) => b.set(doc(collection(db, "places")), { name: r.name, cat: r.cat, dep: o.dep, commune: o.com, lat: r.lat, lng: r.lng, posSrc: "osm", resp: r.resp, tel: r.tel, color: "", adr: r.adr, tip: r.tip, sub: r.sub, src: "osm", osmId: r.osmId, createdAt: serverTimestamp() }));
+      rows.slice(i, i + 400).forEach((r) => b.set(doc(collection(db, "places")), { name: r.name, cat: r.cat, dep: r.dep || o.dep, commune: r.com || o.com, lat: r.lat, lng: r.lng, posSrc: "osm", resp: r.resp, tel: r.tel, color: "", adr: r.adr, tip: r.tip, sub: r.sub, src: "osm", osmId: r.osmId, createdAt: serverTimestamp() }));
       await b.commit();
     }
     state.osm = { msg: rows.length + " kote ajoute nan app la.", bad: false }; renderOsm();
@@ -1573,6 +1639,7 @@ document.addEventListener("click", (e) => {
   if ((el = tg.closest("[data-sreject]"))) { rejectSub(el.getAttribute("data-sreject")); return; }
   if ((el = tg.closest("[data-ureset]"))) { updateDoc(doc(db, "users", el.getAttribute("data-ureset")), { subCount: 0 }).catch(() => {}); return; }
   if (tg.closest("#osmGo")) { osmSearch(); return; }
+  if (tg.closest("#natGo")) { natSearch(); return; }
   if (tg.closest("#osmSave")) { osmSave(); return; }
   if (tg.closest("#chatFab")) { openChat(); return; }
   if (tg.closest("[data-chatclose]")) { closeChat(); return; }
