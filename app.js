@@ -1098,6 +1098,7 @@ const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent);
 window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstall = e; if (state.stage === "main") route(); });
 window.addEventListener("appinstalled", () => { deferredInstall = null; if (state.stage === "main") route(); });
 function installHtml() {
+  return "";
   if (isStandalone()) return "";
   return '<button class="btn" type="button" data-install="1" style="width:100%;margin-top:12px">' + esc(t("inst_btn")) + "</button>" + (state.instHint ? '<p class="note">' + esc(isIOS() ? t("inst_ios") : t("inst_hint")) + "</p>" : "");
 }
@@ -1206,7 +1207,7 @@ function renderGate() {
       (!state.online ? '<p class="gate-err">' + esc(t("gate_offline")) + "</p>" : "") +
       (state.gateMsg ? '<p class="gate-err">' + esc(state.gateMsg) + "</p>" : "");
     foot.innerHTML = '<button class="gbtn" type="button" data-signin="1"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + I.google + "</svg>" + esc(t("gate_btn")) + "</button>" +
-      '<p class="gate-small">' + esc(t("gate_priv")) + "</p>" + (isStandalone() ? "" : '<button class="gbtn ghost" type="button" data-install="1">' + esc(t("inst_btn")) + "</button>" + (state.instHint ? '<p class="gate-small">' + esc(isIOS() ? t("inst_ios") : t("inst_hint")) + "</p>" : "")) + langs;
+      '<p class="gate-small">' + esc(t("gate_priv")) + "</p>" + langs;
     return;
   }
   if (state.status === "blocked") {
