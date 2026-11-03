@@ -216,7 +216,7 @@ const state = {
   lang: "ht", view: "home", cat: null, tip: null, dep: null, commune: null, dcat: "all", q: "", lq: "", pos: null, open: null,
   online: navigator.onLine !== false, locMsg: "", locBusy: false, tried: false,
   chat: [], chatOpen: false, reg: null, subCount: 0, mine: [], subs: [], photos: {}, osm: null, live: {}, liveRes: {}, liveSrch: {}, news: [], anno: "", ov: null, fb: null, instHint: false, feedback: [], stage: "splash", authReady: false, user: null, status: null, gateMsg: "",
-  places: [], users: [], edit: null, confirmDel: null, me: null, refUi: { open: false, m: "", name: null, num: null, msg: "", bad: false }
+  places: [], users: [], edit: null, confirmDel: null, posts: [], myPosts: [], requests: [], chats: [], pay: {}, mk: null, me: null, refUi: { open: false, m: "", name: null, num: null, msg: "", bad: false }
 };
 const $ = (id) => document.getElementById(id);
 function t(k, v) {
@@ -441,7 +441,7 @@ function gpsBar() {
 function renderHome() {
   $("v-home").innerHTML = annoHtml() + gpsBar() + '<div class="imggrid">' + HOME_ORDER.map((k) =>
     '<button class="imgtile" type="button" data-catgo="' + k + '"><span class="pic">' + ART[k] + "</span><b>" + esc(t("c_" + k)) + "</b></button>"
-  ).join("") + '</div><button class="btn" type="button" data-regopen="1" style="width:100%;margin-top:16px">+ ' + esc(t("reg_add")) + (isAdmin() ? "" : " (" + quotaLeft() + "/" + REG_MAX + ")") + '</button><button class="btn soft" type="button" data-go="info" style="width:100%;margin-top:10px">' + esc(rt("title")) + "</button>" + installHtml();
+  ).join("") + '</div><button class="btn" type="button" data-regopen="1" style="width:100%;margin-top:16px">+ ' + esc(t("reg_add")) + (isAdmin() ? "" : " (" + quotaLeft() + "/" + REG_MAX + ")") + '</button><div class="two" style="margin-top:10px"><button class="btn" type="button" data-mkopen="biz">Sevis Biznis</button><button class="btn" type="button" data-mkopen="req">Sevis-Demann</button></div><button class="btn soft" type="button" data-mkopen="inbox" style="width:100%;margin-top:10px">Mesaj mwen yo' + (state.chats.filter((c) => state.user && c.unreadFor === state.user.uid).length ? " ●" : "") + '</button><button class="btn soft" type="button" data-go="info" style="width:100%;margin-top:10px">' + esc(rt("title")) + "</button>" + installHtml();
 }
 
 function renderCat() {
@@ -610,6 +610,12 @@ function buildAdmin() {
     '<label for="nw_title">Nouvèl (bouton klòch la)</label><input id="nw_title" type="text" maxlength="80" placeholder="Tit"><textarea id="nw_text" rows="3" maxlength="500" placeholder="Mesaj"></textarea><button class="btn" type="button" id="nw_send">Pibliye nouvèl</button><p class="note" id="nw_msg"></p><div class="list" id="admNews"></div></div>' +
     '<p class="sec">Kritik ak avi (<span id="admFbCount">0</span>)</p><div class="list" id="admFb"></div>' +
     '<p class="sec">Demand an atant (<span id="admSubCount">0</span>)</p><div class="list" id="admSubs"></div>' +
+    '<p class="sec">Sevis Biznis: piblikasyon (<span id="admPostCount">0</span> ap tann)</p><div class="list" id="admPosts"></div>' +
+    '<p class="sec">Frè pwomosyon ak nimewo peman</p><div class="card form"><p class="note">Itilizatè yo wè enfòmasyon sa yo lè yo chwazi piblikasyon peye.</p>' +
+    '<label for="ps_fee">Frè an goud</label><input id="ps_fee" inputmode="numeric"><label for="ps_mc">MonCash (nimewo)</label><input id="ps_mc" inputmode="tel"><label for="ps_nc">NatCash (nimewo)</label><input id="ps_nc" inputmode="tel"><label for="ps_sg">Sogebank (nimewo kont goud)</label><input id="ps_sg" inputmode="numeric">' +
+    '<button class="btn" type="button" data-paysave="1">Sove</button><p class="note" id="ps_msg"></p>' +
+    '<button class="sbtn" type="button" data-notif="1">Aktive notifikasyon sou telefòn sa a</button></div>' +
+    '<p class="sec">Sevis-Demann: demann yo</p><div class="list" id="admReqs"></div>' +
     '<p class="sec">Itilizatè</p><div class="list" id="admUsers"></div>' +
     '<p class="sec" id="formTitle">Ajoute yon kote</p>' +
     '<form class="card form" id="plForm" autocomplete="off">' +
@@ -670,6 +676,7 @@ function renderAdminLists() {
   $("admNews").innerHTML = state.news.slice().sort((x, y) => tsMs(y.createdAt) - tsMs(x.createdAt)).map((n) => '<div class="urow"><div class="em">' + esc(n.title) + "</div><small>" + esc(n.text) + '</small><div class="acts"><button class="sbtn no" type="button" data-ndel="' + esc(n.id) + '">Efase</button></div></div>').join("");
   $("admFbCount").textContent = state.feedback.length;
   $("admFb").innerHTML = state.feedback.length ? state.feedback.slice().sort((x, y) => tsMs(y.createdAt) - tsMs(x.createdAt)).map((f) => '<div class="urow"><div class="em">' + (f.type === "kritik" ? "Kritik" : "Avi") + " · " + esc(f.name || f.email) + "</div><small>" + esc(f.email) + " · " + new Date(tsMs(f.createdAt)).toLocaleDateString() + '</small><div style="white-space:pre-wrap">' + esc(f.text) + '</div><div class="acts"><button class="sbtn no" type="button" data-fdel="' + esc(f.id) + '">Efase</button></div></div>').join("") : '<div class="empty">Pa gen mesaj.</div>';
+  renderAdminMk();
   $("admSubs").innerHTML = state.subs.length ? state.subs.map(subHtml).join("") : '<div class="empty">Pa gen demand an atant.</div>';
   const ps = state.places.slice().sort((a, b) => String(a.name).localeCompare(String(b.name))).slice(0, 150);
   $("admCount").textContent = ps.length;
@@ -1325,20 +1332,22 @@ const tsMs = (v) => (v && v.toMillis ? v.toMillis() : Date.now());
 const newsSeen = () => Number(load("dg-news-seen") || 0);
 function newsUnread() { const s = newsSeen(); return state.news.filter((n) => tsMs(n.createdAt) > s).length; }
 function renderBell() {
-  const n = newsUnread(), b = $("bellBadge");
+  const n = newsUnread() + (state.user ? state.chats.filter((c) => c.unreadFor === state.user.uid).length : 0) + (isAdmin() ? adminPending() : 0), b = $("bellBadge");
   if (!b) return;
   b.hidden = n === 0; b.textContent = n > 9 ? "9+" : String(n);
 }
 function annoHtml() { return state.anno ? '<div class="anno" role="note"><div class="anno-in">' + esc(state.anno) + "</div></div>" : ""; }
 function openOv(kind) { state.ov = kind; if (kind === "fb") state.fb = state.fb && !state.fb.done ? state.fb : { type: "avi", text: "", msg: "", bad: false, done: false, busy: false }; if (kind === "news") store("dg-news-seen", String(Date.now())); $("ov").hidden = false; renderOv(); renderBell(); }
-function closeOv() { state.ov = null; $("ov").hidden = true; }
+function closeOv() { if (state.ov === "mk" && state.mk) mkSub(null); state.ov = null; $("ov").hidden = true; }
 function renderOv() {
   if (!state.ov) return;
+  if (state.ov === "mk") { renderMk(); return; }
   const body = $("ovBody");
   if (state.ov === "news") {
     $("ovTitle").textContent = t("news_title");
     const l = state.news.slice().sort((a, b) => tsMs(b.createdAt) - tsMs(a.createdAt));
     body.innerHTML = l.length ? l.map((n) => '<div class="card" style="margin-bottom:10px"><b>' + esc(n.title) + '</b><p style="margin:6px 0 0;white-space:pre-wrap">' + esc(n.text) + '</p><small style="color:var(--muted)">' + new Date(tsMs(n.createdAt)).toLocaleDateString() + "</small></div>").join("") : '<div class="empty">' + esc(t("news_none")) + "</div>";
+    body.insertAdjacentHTML("afterbegin", mkBellExtras());
     return;
   }
   const f = state.fb;
@@ -1445,8 +1454,287 @@ function cleanup() {
   [unsubUser, unsubPlaces, unsubUsers, unsubMine, unsubSubs, unsubAnno, unsubNews, unsubFb].forEach((f) => { if (f) f(); });
   unsubUser = unsubPlaces = unsubUsers = unsubMine = unsubSubs = unsubAnno = unsubNews = unsubFb = null;
   state.news = []; state.anno = ""; state.feedback = [];
-  state.me = null; state.places = []; state.users = []; state.status = null; state.mine = []; state.subs = []; state.subCount = 0; state.photos = {};
+  stopMk(); state.me = null; state.places = []; state.users = []; state.status = null; state.mine = []; state.subs = []; state.subCount = 0; state.photos = {};
 }
+/* ---------- SEVIS BIZNIS / SEVIS-DEMANN / MESAJ ---------- */
+const POST_LOCK_MS = 5 * 86400000;
+const MK_KIND = { stab: "Biznis Stab", anliy: "Biznis an liy" };
+const MK_ST = { pending: "Ap tann apwobasyon admin", paidwait: "Peman an verifikasyon", awaitpay: "Admin mande ou peye frè a", approved: "Pibliye", rejected: "Refize" };
+const profGet = () => { try { return JSON.parse(localStorage.getItem("dg-prof") || "{}"); } catch (e) { return {}; } };
+const profSet = (o) => { try { localStorage.setItem("dg-prof", JSON.stringify(o)); } catch (e) {} };
+const waLink = (tel) => { let d = String(tel || "").replace(/\D/g, ""); if (d.length === 8) d = "509" + d; return "https://wa.me/" + d; };
+const uname = () => (state.user && (state.user.displayName || String(state.user.email || "").split("@")[0])) || "Itilizatè";
+function postsAll() { const m = {}; state.posts.concat(state.myPosts).forEach((p) => { m[p.id] = p; }); return Object.keys(m).map((k) => m[k]); }
+function imgShrink(src, max, q, limit, cb) {
+  const img = new Image();
+  img.onload = () => {
+    let mx = max, qq = q;
+    for (let i = 0; i < 6; i++) {
+      const sc = Math.min(1, mx / Math.max(img.width, img.height)), cv = document.createElement("canvas");
+      cv.width = Math.max(1, Math.round(img.width * sc)); cv.height = Math.max(1, Math.round(img.height * sc));
+      cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+      const d = cv.toDataURL("image/jpeg", qq);
+      if (d.length < limit) { cb(d); return; }
+      mx = Math.round(mx * 0.8); qq = Math.max(0.4, qq - 0.07);
+    }
+    cb("");
+  };
+  img.onerror = () => cb("");
+  img.src = src;
+}
+function fileShrink(file, max, q, limit, cb) { const u = URL.createObjectURL(file); imgShrink(u, max, q, limit, (d) => { URL.revokeObjectURL(u); cb(d); }); }
+function blankForm() { const p = profGet(); return { title: "", resp: p.resp || "", adr: p.adr || "", tel: p.tel || "", dep: p.dep || "", commune: p.commune || "", desc: "", photos: [], plan: "free", payM: "", payRef: "" }; }
+function newMk() { return { s: "menu", kind: "stab", dep: "", id: null, f: blankForm(), t: {}, ph: {}, items: [], edit: null, msg: "", bad: false, busy: false, cid: null, rq: { dep: "", commune: "", text: "", photo: "" } }; }
+const depOpts = (sel, all) => (all ? '<option value="">Tout depatman</option>' : '<option value="">Chwazi depatman</option>') + DEPS.map((d) => '<option value="' + d.id + '"' + (d.id === sel ? " selected" : "") + ">" + esc(d.n) + "</option>").join("");
+const comOpts = (dep, sel) => '<option value="">Chwazi komin</option>' + (COMM[dep] || []).map((c) => '<option value="' + esc(c) + '"' + (c === sel ? " selected" : "") + ">" + esc(c) + "</option>").join("");
+function openMk(s) {
+  if (!state.mk) state.mk = newMk();
+  state.ov = "mk"; $("ov").hidden = false; mkGo(s || "menu"); renderBell();
+}
+let unsubMkSub = null;
+function mkSub(kind, id) {
+  if (unsubMkSub) { unsubMkSub(); unsubMkSub = null; }
+  state.mk.items = [];
+  if (!kind) return;
+  const col = kind === "chat" ? collection(db, "chats", id, "messages") : collection(db, "requests", id, "replies");
+  unsubMkSub = onSnapshot(col, (snap) => {
+    state.mk.items = snap.docs.map((d) => Object.assign({ id: d.id }, d.data())).sort((a, b) => tsMs(a.createdAt) - tsMs(b.createdAt));
+    if (state.ov === "mk" && (state.mk.s === "chat" || state.mk.s === "reqd")) renderMk();
+  }, () => {});
+}
+function mkLoadPhotos(id) {
+  const m = state.mk; if (m.ph[id] !== undefined) return;
+  m.ph[id] = null;
+  getDoc(doc(db, "postPhotos", id)).then((s) => { m.ph[id] = s.exists() ? (s.data().imgs || []) : []; if (state.ov === "mk") renderMk(); }).catch(() => { m.ph[id] = []; });
+}
+function mkGo(target) {
+  const m = state.mk, i = target.indexOf(":"), s = i < 0 ? target : target.slice(0, i), id = i < 0 ? null : target.slice(i + 1);
+  m.s = s; m.id = id; m.msg = ""; m.bad = false; m.busy = false;
+  if (s === "chat") {
+    m.cid = id; const c = state.chats.filter((x) => x.id === id)[0];
+    if (c) { mkSub("chat", id); if (c.unreadFor === state.user.uid) updateDoc(doc(db, "chats", id), { unreadFor: "" }).catch(() => {}); } else mkSub(null);
+  } else if (s === "reqd") mkSub("reply", id);
+  else mkSub(null);
+  if (s === "detail" && id) mkLoadPhotos(id);
+  if (s === "form" && !m.edit) m.f = blankForm();
+  if (s === "pay") m.f = blankForm();
+  renderOv();
+}
+function lockLeft(p) { const ms = tsMs(p.createdAt) + POST_LOCK_MS - Date.now(); return ms > 0 ? Math.ceil(ms / 86400000) : 0; }
+function payBox(m) {
+  const pay = state.pay || {}, f = m.f;
+  const meth = [["moncash", "MonCash", pay.moncash], ["natcash", "NatCash", pay.natcash], ["sogebank", "Sogebank (goud)", pay.sogebank]];
+  const cur = meth.filter((x) => x[0] === f.payM)[0];
+  return '<div class="card form" style="margin:10px 0"><p style="margin:0 0 8px"><b>Frè pwomosyon:</b> ' + (pay.fee ? esc(pay.fee) + " goud" : "administratè a ap di ou montan an") + "</p>" +
+    '<p class="note" style="margin:0 0 8px">Voye frè a sou youn nan nimewo sa yo, epi ekri non ou oswa kòd tranzaksyon an anba.</p>' +
+    '<div class="chips">' + meth.map((x) => '<button class="chip" type="button" data-mkpaym="' + x[0] + '" aria-pressed="' + (f.payM === x[0]) + '">' + esc(x[1]) + "</button>").join("") + "</div>" +
+    (cur ? '<p style="margin:10px 0 4px"><b>' + esc(cur[1]) + ":</b> " + (cur[2] ? esc(cur[2]) + ' <button class="copy" type="button" data-copy="' + esc(cur[2]) + '">Kopye</button>' : "(administratè a poko mete nimewo a)") + "</p>" : "") +
+    '<label for="mk_ref">Non ou oswa kòd tranzaksyon an</label><input id="mk_ref" data-mkf="payRef" value="' + esc(f.payRef) + '" maxlength="60"></div>';
+}
+function postCard(p, own) {
+  return '<button class="card" type="button" data-mkgo="detail:' + esc(p.id) + '" style="display:flex;gap:10px;text-align:left;width:100%;margin-bottom:10px;align-items:center">' +
+    (p.thumb ? '<img src="' + esc(p.thumb) + '" alt="" style="width:76px;height:76px;object-fit:cover;border-radius:10px;flex:none">' : "") +
+    '<span style="min-width:0"><b>' + esc(p.title) + "</b>" + (p.promo && p.status === "approved" ? ' <span class="st approved">Pwomosyon</span>' : "") + '<br><small style="color:var(--muted)">' + esc(MK_KIND[p.kind] || "") + " · " + esc(p.commune || "") + (p.dep ? " · " + esc(depById(p.dep).n) : "") + "<br>Pa " + esc(p.owner || "") + (own ? " · " + esc(MK_ST[p.status] || p.status) : "") + "</small></span></button>";
+}
+function renderMk() {
+  const m = state.mk, body = $("ovBody"); if (!m) return;
+  const back = (to, lab) => '<button class="back" type="button" data-mkgo="' + to + '">' + svg("back", 20, 2.2) + esc(lab || "Retounen") + "</button>";
+  const msg = m.msg ? '<p class="note ' + (m.bad ? "msg-bad" : "msg-ok") + '">' + esc(m.msg) + "</p>" : "";
+  const me = state.user ? state.user.uid : "";
+  let h = "", title = "Sevis";
+  if (m.s === "menu") {
+    const un = state.chats.filter((c) => c.unreadFor === me).length;
+    h = '<div class="tiles"><button class="tile" type="button" data-mkgo="biz"><b>Sevis Biznis</b><span>Biznis stab ak biznis an liy</span></button>' +
+      '<button class="tile" type="button" data-mkgo="req"><b>Sevis-Demann</b><span>Mande sa ou bezwen achte</span></button>' +
+      '<button class="tile" type="button" data-mkgo="inbox"><b>Mesaj mwen yo' + (un ? " (" + un + ")" : "") + "</b><span>Chat ak mèt piblikasyon yo</span></button>" +
+      '<button class="tile" type="button" data-mkgo="my"><b>Piblikasyon mwen yo</b><span>Wè estati yo, modifye</span></button></div>';
+  } else if (m.s === "biz") {
+    title = "Sevis Biznis";
+    const list = postsAll().filter((p) => p.status === "approved" && p.kind === m.kind && (!m.dep || p.dep === m.dep)).sort((a, b) => (b.promo ? 1 : 0) - (a.promo ? 1 : 0) || tsMs(b.createdAt) - tsMs(a.createdAt));
+    h = back("menu") + '<div class="chips" style="margin:8px 0">' + Object.keys(MK_KIND).map((k) => '<button class="chip" type="button" data-mkkind="' + k + '" aria-pressed="' + (m.kind === k) + '">' + esc(MK_KIND[k]) + "</button>").join("") + "</div>" +
+      '<select data-mkdep="1" aria-label="Depatman">' + depOpts(m.dep, true) + "</select>" +
+      '<button class="btn" type="button" data-mknew="1" style="width:100%;margin:10px 0">Kreye espas mwen</button>' +
+      (list.length ? list.map((p) => postCard(p, false)).join("") : '<div class="empty">Poko gen piblikasyon nan kategori sa a.</div>');
+  } else if (m.s === "my") {
+    title = "Piblikasyon mwen yo";
+    const list = state.myPosts.slice().sort((a, b) => tsMs(b.createdAt) - tsMs(a.createdAt));
+    h = back("menu") + (list.length ? list.map((p) => postCard(p, true) + (p.status === "awaitpay" ? '<button class="btn" type="button" data-mkgo="pay:' + esc(p.id) + '" style="width:100%;margin:-4px 0 10px">Peye frè a</button>' : "")).join("") : '<div class="empty">Ou poko pibliye anyen.</div>');
+  } else if (m.s === "detail") {
+    const p = postsAll().filter((x) => x.id === m.id)[0];
+    if (!p) { h = back("biz") + '<div class="empty">Piblikasyon sa a pa disponib ankò.</div>'; }
+    else {
+      const own = p.uid === me, imgs = m.ph[p.id], left = lockLeft(p);
+      title = p.title;
+      h = back(own ? "my" : "biz") + '<div class="card"><b style="font-size:18px">' + esc(p.title) + "</b>" + (p.promo && p.status === "approved" ? ' <span class="st approved">Pwomosyon</span>' : "") +
+        '<p style="margin:4px 0;color:var(--muted)">' + esc(MK_KIND[p.kind] || "") + " · " + esc(p.commune || "") + (p.dep ? " · " + esc(depById(p.dep).n) : "") + "</p>" +
+        (imgs && imgs.length ? '<div style="display:flex;gap:8px;overflow-x:auto;margin:8px 0">' + imgs.map((s) => '<img src="' + esc(s) + '" alt="" style="height:170px;border-radius:10px;flex:none">').join("") + "</div>" : (imgs === null && p.thumb ? '<img src="' + esc(p.thumb) + '" alt="" style="width:100%;max-height:200px;object-fit:cover;border-radius:10px;margin:8px 0">' : "")) +
+        '<dl class="kv"><dt>Mèt pòs la</dt><dd>' + esc(p.owner || "") + "</dd><dt>Responsab</dt><dd>" + esc(p.resp || "") + "</dd><dt>Adrès</dt><dd>" + esc(p.adr || "—") + "</dd><dt>Telefòn</dt><dd>" + esc(p.tel || "") + "</dd></dl>" +
+        (p.desc ? '<p style="white-space:pre-wrap">' + esc(p.desc) + "</p>" : "") +
+        (own ? '<p class="note">Estati: <b>' + esc(MK_ST[p.status] || p.status) + "</b></p>" : "") + "</div>" +
+        (!own && p.status === "approved" ? '<button class="btn" type="button" data-mkchat="' + esc(p.id) + '" style="width:100%;margin-top:10px">Chat ak mèt pòs la</button>' +
+          '<div class="acts" style="margin-top:8px"><a class="sbtn" href="tel:' + esc(p.tel) + '">Rele</a><a class="sbtn" href="' + esc(waLink(p.tel)) + '" target="_blank" rel="noopener">WhatsApp</a></div>' : "") +
+        (own ? '<div class="acts" style="margin-top:10px">' + (left ? '<span class="note">Ou ka modifye apre ' + left + " jou.</span>" : '<button class="sbtn" type="button" data-mkedit="' + esc(p.id) + '">Modifye</button>') + '<button class="sbtn no" type="button" data-mkdel="' + esc(p.id) + '">Siprime</button></div>' : "") +
+        (isAdmin() && !own ? '<div class="acts" style="margin-top:10px"><button class="sbtn no" type="button" data-mkdel="' + esc(p.id) + '">Siprime (admin)</button></div>' : "");
+    }
+  } else if (m.s === "form") {
+    const f = m.f; title = m.edit ? "Modifye espas mwen" : "Kreye espas mwen";
+    h = back(m.edit ? "detail:" + m.edit : "biz") +
+      (m.edit ? "" : '<div class="chips" style="margin:8px 0">' + Object.keys(MK_KIND).map((k) => '<button class="chip" type="button" data-mkkind="' + k + '" aria-pressed="' + (m.kind === k) + '">' + esc(MK_KIND[k]) + "</button>").join("") + "</div>") +
+      '<div class="card form"><label for="mk_t">Non biznis la *</label><input id="mk_t" data-mkf="title" maxlength="80" value="' + esc(f.title) + '">' +
+      '<label for="mk_r">Non responsab *</label><input id="mk_r" data-mkf="resp" maxlength="60" value="' + esc(f.resp) + '">' +
+      '<label for="mk_a">Adrès' + (m.kind === "stab" ? " *" : "") + '</label><input id="mk_a" data-mkf="adr" maxlength="120" value="' + esc(f.adr) + '">' +
+      '<label for="mk_tel">Nimewo pou kontakte *</label><input id="mk_tel" data-mkf="tel" inputmode="tel" maxlength="20" value="' + esc(f.tel) + '">' +
+      '<label for="mk_d">Depatman *</label><select id="mk_d" data-mkfs="dep">' + depOpts(f.dep, false) + "</select>" +
+      '<label for="mk_c">Komin *</label><select id="mk_c" data-mkfs="commune">' + comOpts(f.dep, f.commune) + "</select>" +
+      '<label for="mk_ds">Deskripsyon (opsyonèl)</label><textarea id="mk_ds" data-mkf="desc" rows="3" maxlength="500">' + esc(f.desc) + "</textarea>" +
+      '<label>' + (m.kind === "stab" ? "Foto biznis la" : "Foto pwodwi ou vann yo") + " (jiska 5) *</label>" +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0">' + f.photos.map((s, i) => '<span style="position:relative"><img src="' + esc(s) + '" alt="" style="width:70px;height:70px;object-fit:cover;border-radius:8px"><button type="button" data-mkrm="' + i + '" aria-label="Retire" style="position:absolute;top:-6px;right:-6px;border-radius:50%;width:22px;height:22px;border:0;background:#c8102e;color:#fff">×</button></span>').join("") + "</div>" +
+      (f.photos.length < 5 ? '<input id="mk_ph" type="file" accept="image/*" multiple>' : "") + "</div>" +
+      (m.edit ? '<p class="note">Apre ou modifye, piblikasyon an tounen "ap tann apwobasyon" jiskaske admin lan apwouve l ankò.</p>' :
+        '<p class="sec">Kijan ou vle pibliye?</p><div class="chips"><button class="chip" type="button" data-mkplan="free" aria-pressed="' + (f.plan === "free") + '">Pibliye gratis</button><button class="chip" type="button" data-mkplan="paid" aria-pressed="' + (f.plan === "paid") + '">Pibliye peye frè</button></div>' +
+        (f.plan === "paid" ? payBox(m) + '<p class="note">Piblikasyon peye a parèt kòm Pwomosyon. Admin lan ap verifye peman an anvan l pibliye l.</p>' : '<p class="note">Admin lan ap apwouve piblikasyon an. Li ka mande ou peye yon frè pwomosyon.</p>')) +
+      msg + '<button class="btn" type="button" data-mksubmit="1"' + (m.busy ? " disabled" : "") + ' style="width:100%;margin-top:10px">' + (m.edit ? "Sove modifikasyon yo" : "Pibliye") + "</button>";
+  } else if (m.s === "pay") {
+    const p = state.myPosts.filter((x) => x.id === m.id)[0]; title = "Peye frè a";
+    h = back("my") + (p ? "<p><b>" + esc(p.title) + "</b></p>" + payBox(m) + msg + '<button class="btn" type="button" data-mkpaysend="' + esc(p.id) + '" style="width:100%">Mwen peye, voye</button>' : '<div class="empty">Pa jwenn piblikasyon an.</div>');
+  } else if (m.s === "req") {
+    title = "Sevis-Demann";
+    const list = state.requests.filter((r) => !m.dep || r.dep === m.dep).sort((a, b) => tsMs(b.createdAt) - tsMs(a.createdAt)).slice(0, 80);
+    h = back("menu") + '<select data-mkdep="1" aria-label="Depatman" style="margin-top:8px">' + depOpts(m.dep, true) + "</select>" +
+      '<button class="btn" type="button" data-mkgo="reqnew" style="width:100%;margin:10px 0">Mande yon sèvis</button>' +
+      (list.length ? list.map((r) => '<button class="card" type="button" data-mkgo="reqd:' + esc(r.id) + '" style="display:block;text-align:left;width:100%;margin-bottom:10px"><b>' + esc(String(r.text).slice(0, 90)) + (String(r.text).length > 90 ? "…" : "") + '</b><br><small style="color:var(--muted)">Pa ' + esc(r.owner || "") + " · " + esc(r.commune || "") + (r.dep ? " · " + esc(depById(r.dep).n) : "") + (fmtDate(r.createdAt) ? " · " + fmtDate(r.createdAt) : "") + "</small></button>").join("") : '<div class="empty">Poko gen demann.</div>');
+  } else if (m.s === "reqnew") {
+    const q = m.rq; title = "Mande yon sèvis";
+    h = back("req") + '<div class="card form"><label for="rq_d">Depatman *</label><select id="rq_d" data-mkrs="dep">' + depOpts(q.dep, false) + "</select>" +
+      '<label for="rq_c">Komin *</label><select id="rq_c" data-mkrs="commune">' + comOpts(q.dep, q.commune) + "</select>" +
+      '<label for="rq_t">Sa ou bezwen achte oswa jwenn? *</label><textarea id="rq_t" data-mkr="text" rows="4" maxlength="600">' + esc(q.text) + "</textarea>" +
+      '<label>Foto sa ou bezwen an (opsyonèl)</label>' + (q.photo ? '<img src="' + esc(q.photo) + '" alt="" style="width:120px;border-radius:8px;margin:6px 0"><button class="sbtn" type="button" data-mkrmreq="1">Retire foto</button>' : '<input id="rq_ph" type="file" accept="image/*">') + "</div>" +
+      msg + '<button class="btn" type="button" data-mkreqsend="1"' + (m.busy ? " disabled" : "") + ' style="width:100%;margin-top:10px">Pibliye demann lan</button>';
+  } else if (m.s === "reqd") {
+    const r = state.requests.filter((x) => x.id === m.id)[0]; title = "Demann";
+    if (!r) h = back("req") + '<div class="empty">Demann sa a pa disponib ankò.</div>';
+    else h = back("req") + '<div class="card"><p style="white-space:pre-wrap;margin:0 0 6px"><b>' + esc(r.text) + '</b></p><small style="color:var(--muted)">Pa ' + esc(r.owner || "") + " · " + esc(r.commune || "") + (r.dep ? " · " + esc(depById(r.dep).n) : "") + "</small>" +
+      (r.photo ? '<img src="' + esc(r.photo) + '" alt="" style="width:100%;border-radius:10px;margin-top:8px">' : "") + "</div>" +
+      (r.uid === me || isAdmin() ? '<div class="acts" style="margin:8px 0"><button class="sbtn no" type="button" data-mkdelreq="' + esc(r.id) + '">Siprime demann lan</button></div>' : "") +
+      '<p class="sec">Repons (' + m.items.length + ")</p>" +
+      (m.items.length ? m.items.map((x) => '<div class="card" style="margin-bottom:8px"><b>' + esc(x.owner || "") + "</b><p style=\"margin:4px 0 0;white-space:pre-wrap\">" + esc(x.text) + "</p>" + (x.uid === me || isAdmin() ? '<button class="copy" type="button" data-mkdelrep="' + esc(x.id) + '">Siprime</button>' : "") + "</div>").join("") : '<div class="empty">Poko gen repons.</div>') +
+      '<div class="card form"><label for="rp_t">Reponn demann lan</label><textarea id="rp_t" data-mkt="reply" rows="3" maxlength="400">' + esc(m.t.reply || "") + "</textarea></div>" + msg +
+      '<button class="btn" type="button" data-mkreply="' + esc(r.id) + '" style="width:100%;margin-top:8px">Voye repons</button>';
+  } else if (m.s === "inbox") {
+    title = "Mesaj mwen yo";
+    const l = state.chats.slice().sort((a, b) => tsMs(b.lastAt) - tsMs(a.lastAt));
+    h = back("menu") + (l.length ? l.map((c) => '<button class="card" type="button" data-mkgo="chat:' + esc(c.id) + '" style="display:block;text-align:left;width:100%;margin-bottom:10px"><b>' + esc(c.title || "") + (c.unreadFor === me ? ' <span class="st pending">nouvo</span>' : "") + '</b><br><small style="color:var(--muted)">' + esc(c.ownerUid === me ? c.buyerName : c.ownerName) + " · " + esc(String(c.last || "").slice(0, 60)) + "</small></button>").join("") : '<div class="empty">Poko gen mesaj.</div>');
+  } else if (m.s === "chat") {
+    const c = state.chats.filter((x) => x.id === m.cid)[0] || (m.newChat && m.newChat.id === m.cid ? m.newChat : null); title = c ? c.title : "Chat";
+    h = back(c && c.postId ? "detail:" + c.postId : "inbox") + (c ? '<p class="note" style="margin:6px 0">Chat ak <b>' + esc(c.ownerUid === me ? c.buyerName : c.ownerName) + "</b></p>" : "") +
+      '<div id="chatLog">' + (m.items.length ? m.items.map((x) => '<div style="display:flex;justify-content:' + (x.uid === me ? "flex-end" : "flex-start") + ';margin:6px 0"><span style="max-width:80%;padding:8px 12px;border-radius:14px;background:' + (x.uid === me ? "var(--accent,#1740b8);color:#fff" : "var(--card,#eef1f8)") + ';white-space:pre-wrap">' + esc(x.text) + "</span></div>").join("") : '<div class="empty">Ekri premye mesaj la.</div>') + "</div>" +
+      '<div class="card form" style="margin-top:8px"><textarea id="ch_t" data-mkt="msg" rows="2" maxlength="500" placeholder="Ekri mesaj ou...">' + esc(m.t.msg || "") + "</textarea></div>" + msg +
+      '<button class="btn" type="button" data-mksend="1" style="width:100%;margin-top:8px">Voye</button>';
+  }
+  $("ovTitle").textContent = title; body.innerHTML = h;
+}
+async function mkSubmitPost() {
+  const m = state.mk, f = m.f; if (m.busy) return;
+  const fail = (t) => { m.msg = t; m.bad = true; m.busy = false; renderMk(); };
+  if (!f.title.trim() || !f.resp.trim() || !f.tel.trim() || !f.dep || !f.commune) return fail("Ranpli tout chan ki gen etwal yo.");
+  if (m.kind === "stab" && !f.adr.trim()) return fail("Adrès la obligatwa pou biznis stab.");
+  if (!f.photos.length) return fail("Mete omwen yon foto.");
+  if (!m.edit && f.plan === "paid" && (!f.payM || !f.payRef.trim())) return fail("Chwazi kote ou peye a epi ekri non ou oswa kòd tranzaksyon an.");
+  m.busy = true; m.msg = ""; renderMk();
+  imgShrink(f.photos[0], 340, 0.6, 45000, async (thumb) => {
+    try {
+      const pref = m.edit ? doc(db, "posts", m.edit) : doc(collection(db, "posts"));
+      const common = { title: f.title.trim(), resp: f.resp.trim(), adr: f.adr.trim(), tel: f.tel.trim(), desc: f.desc.trim(), dep: f.dep, commune: f.commune, thumb: thumb || "", n: f.photos.length, updatedAt: serverTimestamp() };
+      const b = writeBatch(db);
+      if (m.edit) b.update(pref, Object.assign({}, common, { status: "pending" }));
+      else b.set(pref, Object.assign({}, common, { uid: state.user.uid, owner: uname(), kind: m.kind, plan: f.plan, payM: f.plan === "paid" ? f.payM : "", payRef: f.plan === "paid" ? f.payRef.trim() : "", status: f.plan === "paid" ? "paidwait" : "pending", createdAt: serverTimestamp() }));
+      b.set(doc(db, "postPhotos", pref.id), { uid: state.user.uid, imgs: f.photos });
+      const pr = b.commit();
+      if (navigator.onLine) await pr; else pr.catch(() => {});
+      profSet({ resp: f.resp.trim(), adr: f.adr.trim(), tel: f.tel.trim(), dep: f.dep, commune: f.commune });
+      const wasEdit = !!m.edit; m.edit = null; m.f = blankForm(); m.busy = false; mkGo("my"); m.msg = wasEdit ? "Modifikasyon voye. Ap tann apwobasyon admin." : "Piblikasyon voye. Admin lan ap verifye l.";
+      renderMk();
+    } catch (e) { fail("Erè: " + ((e && e.code) || (e && e.message) || "?")); }
+  });
+}
+async function mkSendChat() {
+  const m = state.mk, text = String(m.t.msg || "").trim(); if (!text || m.busy) return;
+  const me = state.user.uid, c = state.chats.filter((x) => x.id === m.cid)[0] || (m.newChat && m.newChat.id === m.cid ? m.newChat : null); if (!c) return;
+  m.busy = true;
+  try {
+    const b = writeBatch(db), cref = doc(db, "chats", m.cid), other = c.ownerUid === me ? c.buyerUid : c.ownerUid;
+    if (state.chats.filter((x) => x.id === m.cid)[0]) b.update(cref, { last: text.slice(0, 80), lastAt: serverTimestamp(), unreadFor: other });
+    else b.set(cref, { postId: c.postId, title: c.title, ownerUid: c.ownerUid, ownerName: c.ownerName, buyerUid: me, buyerName: uname(), last: text.slice(0, 80), lastAt: serverTimestamp(), unreadFor: other, createdAt: serverTimestamp() });
+    b.set(doc(collection(db, "chats", m.cid, "messages")), { uid: me, text: text.slice(0, 500), createdAt: serverTimestamp() });
+    const pr = b.commit();
+    if (navigator.onLine) await pr; else pr.catch(() => {});
+    m.t.msg = ""; m.busy = false;
+    if (!unsubMkSub) mkSub("chat", m.cid);
+    renderMk();
+  } catch (e) { m.busy = false; m.msg = "Erè: " + ((e && e.code) || "?"); m.bad = true; renderMk(); }
+}
+function mkStartChat(pid) {
+  const p = postsAll().filter((x) => x.id === pid)[0]; if (!p) return;
+  const cid = pid + "_" + state.user.uid, m = state.mk;
+  m.newChat = { id: cid, postId: pid, title: p.title, ownerUid: p.uid, ownerName: p.owner || "", buyerUid: state.user.uid, buyerName: uname() };
+  mkGo("chat:" + cid);
+}
+function mkBellExtras() {
+  let h = "";
+  const me = state.user ? state.user.uid : "";
+  const un = state.chats.filter((c) => c.unreadFor === me).length;
+  if (un) h += '<div class="card" style="margin-bottom:10px"><b>Ou gen ' + un + ' nouvo mesaj</b><br><button class="sbtn" type="button" data-bellgo="inbox" style="margin-top:6px">Louvri mesaj yo</button></div>';
+  if (isAdmin()) { const pn = adminPending(); if (pn) h += '<div class="card" style="margin-bottom:10px"><b>' + pn + ' demann ap tann apwobasyon ou</b><br><button class="sbtn" type="button" data-bellgo="admin" style="margin-top:6px">Louvri panèl admin</button></div>'; }
+  return h;
+}
+const adminPending = () => state.posts.filter((p) => p.status === "pending" || p.status === "paidwait").length + state.subs.length;
+function adminPostHtml(p) {
+  const act = (a, lab, cls) => '<button class="sbtn ' + (cls || "") + '" type="button" data-padm="' + a + ":" + esc(p.id) + '">' + lab + "</button>";
+  let acts = "";
+  if (p.status === "pending") acts = act("ok", "Apwouve gratis", "ok") + act("ask", "Mande peye frè") + act("no", "Bloke", "no");
+  else if (p.status === "paidwait") acts = act("okpaid", "Konfime peman & apwouve", "ok") + act("no", "Bloke", "no");
+  else if (p.status === "approved") acts = (p.promo ? "" : act("okpaid", "Make kòm pwomosyon")) + act("no", "Retire", "no");
+  else if (p.status === "awaitpay") acts = act("okpaid", "Konfime peman & apwouve", "ok") + act("ok", "Apwouve gratis");
+  acts += act("del", "Siprime", "no");
+  return '<div class="urow" style="display:flex;gap:10px">' + (p.thumb ? '<img src="' + esc(p.thumb) + '" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none">' : "") + '<div style="min-width:0"><div class="em">' + esc(p.title) + '</div><small>' + esc(MK_KIND[p.kind] || "") + " · " + esc(p.owner || "") + " · " + esc(p.commune || "") + " · " + esc(p.tel || "") + '</small><div><span class="st ' + (p.status === "approved" ? "approved" : p.status === "rejected" ? "blocked" : "pending") + '">' + esc(MK_ST[p.status] || p.status) + "</span>" + (p.promo ? " Pwomosyon" : "") + "</div>" +
+    (p.payRef ? "<small>Peman: " + esc(p.payM) + " · " + esc(p.payRef) + "</small>" : "") + '<div class="acts"><button class="sbtn" type="button" data-mkview="' + esc(p.id) + '">Gade</button>' + acts + "</div></div></div>";
+}
+function renderAdminMk() {
+  if (!$("admPosts")) return;
+  const order = { pending: 0, paidwait: 0, awaitpay: 1, approved: 2, rejected: 3 };
+  const l = state.posts.slice().sort((a, b) => (order[a.status] || 0) - (order[b.status] || 0) || tsMs(b.createdAt) - tsMs(a.createdAt)).slice(0, 60);
+  $("admPostCount").textContent = state.posts.filter((p) => p.status === "pending" || p.status === "paidwait").length;
+  $("admPosts").innerHTML = l.length ? l.map(adminPostHtml).join("") : '<div class="empty">Poko gen piblikasyon.</div>';
+  $("admReqs").innerHTML = state.requests.length ? state.requests.slice().sort((a, b) => tsMs(b.createdAt) - tsMs(a.createdAt)).slice(0, 30).map((r) => '<div class="urow"><div class="em">' + esc(String(r.text).slice(0, 100)) + "</div><small>" + esc(r.owner || "") + " · " + esc(r.commune || "") + '</small><div class="acts"><button class="sbtn no" type="button" data-padm="delreq:' + esc(r.id) + '">Siprime</button></div></div>').join("") : '<div class="empty">Poko gen demann.</div>';
+  const pay = state.pay || {};
+  [["ps_fee", "fee"], ["ps_mc", "moncash"], ["ps_nc", "natcash"], ["ps_sg", "sogebank"]].forEach((x) => { const el = $(x[0]); if (el && !el.value && document.activeElement !== el) el.value = pay[x[1]] != null ? pay[x[1]] : ""; });
+}
+let lastPend = -1;
+function adminNotify() {
+  const n = adminPending();
+  if (lastPend >= 0 && n > lastPend) {
+    try { if ("Notification" in window && Notification.permission === "granted" && navigator.serviceWorker) navigator.serviceWorker.ready.then((r) => r.showNotification("Dam's Guide", { body: "Ou gen yon nouvo demann ki bezwen apwobasyon ou.", icon: "icon-192.png" })); } catch (e) {}
+  }
+  lastPend = n;
+}
+let unsubMk = [];
+function startMk() {
+  if (unsubMk.length) return;
+  const me = state.user.uid, redraw = () => { if (state.ov === "mk") renderMk(); renderBell(); if (state.view === "admin") renderAdminLists(); if (isAdmin()) adminNotify(); };
+  if (isAdmin()) unsubMk.push(onSnapshot(collection(db, "posts"), (s) => { state.posts = s.docs.map((d) => Object.assign({ id: d.id }, d.data())); state.myPosts = state.posts.filter((p) => p.uid === me); redraw(); }, () => {}));
+  else {
+    unsubMk.push(onSnapshot(query(collection(db, "posts"), where("status", "==", "approved")), (s) => { state.posts = s.docs.map((d) => Object.assign({ id: d.id }, d.data())); redraw(); }, () => {}));
+    unsubMk.push(onSnapshot(query(collection(db, "posts"), where("uid", "==", me)), (s) => { state.myPosts = s.docs.map((d) => Object.assign({ id: d.id }, d.data())); redraw(); }, () => {}));
+  }
+  unsubMk.push(onSnapshot(collection(db, "requests"), (s) => { state.requests = s.docs.map((d) => Object.assign({ id: d.id }, d.data())); redraw(); }, () => {}));
+  unsubMk.push(onSnapshot(doc(db, "settings", "pay"), (s) => { state.pay = s.exists() ? s.data() : {}; redraw(); }, () => {}));
+  const cm = {};
+  const chatSnap = (key) => (s) => { cm[key] = s.docs.map((d) => Object.assign({ id: d.id }, d.data())); const u = {}; (cm.o || []).concat(cm.b || []).forEach((c) => { u[c.id] = c; }); state.chats = Object.keys(u).map((k) => u[k]); redraw(); };
+  unsubMk.push(onSnapshot(query(collection(db, "chats"), where("ownerUid", "==", me)), chatSnap("o"), () => {}));
+  unsubMk.push(onSnapshot(query(collection(db, "chats"), where("buyerUid", "==", me)), chatSnap("b"), () => {}));
+}
+function stopMk() { unsubMk.forEach((f) => f()); unsubMk = []; if (unsubMkSub) { unsubMkSub(); unsubMkSub = null; } state.posts = []; state.myPosts = []; state.requests = []; state.chats = []; state.pay = {}; state.mk = null; lastPend = -1; }
+
 function startExtras() {
   unsubAnno = onSnapshot(doc(db, "settings", "announce"), (s) => { state.anno = s.exists() ? String(s.data().text || "") : ""; if (state.view === "home" && !state.q.trim() && state.status === "approved") renderHome(); if (state.view === "admin") renderAdminLists(); }, () => {});
   unsubNews = onSnapshot(collection(db, "news"), (snap) => { state.news = snap.docs.map((d) => Object.assign({ id: d.id }, d.data())); renderBell(); if (state.ov === "news") renderOv(); if (state.view === "admin") renderAdminLists(); }, () => {});
@@ -1489,6 +1777,7 @@ function afterStatus() {
     if (!unsubPlaces) startPlaces();
     if (!unsubMine) startMine();
     if (!unsubAnno) startExtras();
+    if (!unsubMk.length) startMk();
     if (isAdmin() && !unsubFb) startFb();
     if (isAdmin() && !unsubUsers) startUsers();
     if (isAdmin() && !unsubSubs) startSubs();
@@ -1627,6 +1916,63 @@ document.addEventListener("click", (e) => {
     if (state.stage === "main") route();
     return;
   }
+  if ((el = tg.closest("[data-mkopen]"))) { openMk(el.getAttribute("data-mkopen")); return; }
+  if ((el = tg.closest("[data-mkgo]"))) { if (state.ov === "mk") mkGo(el.getAttribute("data-mkgo")); return; }
+  if ((el = tg.closest("[data-mkkind]"))) { state.mk.kind = el.getAttribute("data-mkkind"); renderMk(); return; }
+  if (tg.closest("[data-mknew]")) { state.mk.edit = null; mkGo("form"); return; }
+  if ((el = tg.closest("[data-mkplan]"))) { state.mk.f.plan = el.getAttribute("data-mkplan"); renderMk(); return; }
+  if ((el = tg.closest("[data-mkpaym]"))) { state.mk.f.payM = el.getAttribute("data-mkpaym"); renderMk(); return; }
+  if (tg.closest("[data-mksubmit]")) { mkSubmitPost(); return; }
+  if ((el = tg.closest("[data-mkrm]"))) { state.mk.f.photos.splice(Number(el.getAttribute("data-mkrm")), 1); renderMk(); return; }
+  if ((el = tg.closest("[data-mkedit]"))) {
+    const p = postsAll().filter((x) => x.id === el.getAttribute("data-mkedit"))[0], m = state.mk; if (!p) return;
+    m.edit = p.id; m.kind = p.kind; m.f = { title: p.title || "", resp: p.resp || "", adr: p.adr || "", tel: p.tel || "", dep: p.dep || "", commune: p.commune || "", desc: p.desc || "", photos: (m.ph[p.id] || []).slice(), plan: p.plan || "free", payM: "", payRef: "" };
+    mkGo("form"); return;
+  }
+  if ((el = tg.closest("[data-mkdel]"))) {
+    const id = el.getAttribute("data-mkdel");
+    if (!confirm("Siprime piblikasyon sa a?")) return;
+    deleteDoc(doc(db, "postPhotos", id)).catch(() => {}); deleteDoc(doc(db, "posts", id)).catch(() => {});
+    state.myPosts = state.myPosts.filter((x) => x.id !== id); state.posts = state.posts.filter((x) => x.id !== id); mkGo(isAdmin() ? "biz" : "my"); return;
+  }
+  if ((el = tg.closest("[data-mkchat]"))) { mkStartChat(el.getAttribute("data-mkchat")); return; }
+  if (tg.closest("[data-mksend]")) { mkSendChat(); return; }
+  if (tg.closest("[data-mkrmreq]")) { state.mk.rq.photo = ""; renderMk(); return; }
+  if (tg.closest("[data-mkreqsend]")) {
+    const m = state.mk, q = m.rq;
+    if (!q.dep || !q.commune || q.text.trim().length < 5) { m.msg = "Chwazi depatman, komin epi ekri sa ou bezwen."; m.bad = true; renderMk(); return; }
+    const pr = addDoc(collection(db, "requests"), { uid: state.user.uid, owner: uname(), dep: q.dep, commune: q.commune, text: q.text.trim().slice(0, 600), photo: q.photo || "", createdAt: serverTimestamp() });
+    if (!navigator.onLine) pr.catch(() => {});
+    m.rq = { dep: q.dep, commune: q.commune, text: "", photo: "" }; mkGo("req"); return;
+  }
+  if ((el = tg.closest("[data-mkreply]"))) {
+    const m = state.mk, text = String(m.t.reply || "").trim(); if (!text) return;
+    addDoc(collection(db, "requests", el.getAttribute("data-mkreply"), "replies"), { uid: state.user.uid, owner: uname(), text: text.slice(0, 400), createdAt: serverTimestamp() }).catch(() => {});
+    m.t.reply = ""; renderMk(); return;
+  }
+  if ((el = tg.closest("[data-mkdelreq]"))) { if (confirm("Siprime demann sa a?")) { deleteDoc(doc(db, "requests", el.getAttribute("data-mkdelreq"))).catch(() => {}); state.requests = state.requests.filter((x) => x.id !== el.getAttribute("data-mkdelreq")); mkGo("req"); } return; }
+  if ((el = tg.closest("[data-mkdelrep]"))) { deleteDoc(doc(db, "requests", state.mk.id, "replies", el.getAttribute("data-mkdelrep"))).catch(() => {}); return; }
+  if ((el = tg.closest("[data-mkpaysend]"))) {
+    const m = state.mk, f = m.f;
+    if (!f.payM || !f.payRef.trim()) { m.msg = "Chwazi kote ou peye a epi ekri non ou oswa kòd tranzaksyon an."; m.bad = true; renderMk(); return; }
+    updateDoc(doc(db, "posts", el.getAttribute("data-mkpaysend")), { status: "paidwait", payM: f.payM, payRef: f.payRef.trim().slice(0, 60), plan: "paid" }).catch(() => {});
+    m.f = blankForm(); mkGo("my"); m.msg = "Peman voye. Admin lan ap verifye l."; renderMk(); return;
+  }
+  if ((el = tg.closest("[data-bellgo]"))) { const k = el.getAttribute("data-bellgo"); closeOv(); if (k === "admin" && isAdmin()) { state.view = "admin"; route(); } else openMk(k); return; }
+  if ((el = tg.closest("[data-mkview]"))) { openMk("detail:" + el.getAttribute("data-mkview")); return; }
+  if ((el = tg.closest("[data-padm]"))) {
+    const v = el.getAttribute("data-padm"), i = v.indexOf(":"), a = v.slice(0, i), id = v.slice(i + 1);
+    if (a === "del") { if (confirm("Siprime piblikasyon sa a?")) { deleteDoc(doc(db, "postPhotos", id)).catch(() => {}); deleteDoc(doc(db, "posts", id)).catch(() => {}); } return; }
+    if (a === "delreq") { deleteDoc(doc(db, "requests", id)).catch(() => {}); return; }
+    const upd = a === "ok" ? { status: "approved" } : a === "okpaid" ? { status: "approved", promo: true, plan: "paid" } : a === "ask" ? { status: "awaitpay" } : { status: "rejected" };
+    updateDoc(doc(db, "posts", id), upd).catch(() => {}); return;
+  }
+  if (tg.closest("[data-paysave]")) {
+    const g = (k) => ($(k).value || "").trim();
+    setDoc(doc(db, "settings", "pay"), { fee: g("ps_fee"), moncash: g("ps_mc"), natcash: g("ps_nc"), sogebank: g("ps_sg") }).then(() => setMsg("ps_msg", "Sove.", false)).catch((e) => setMsg("ps_msg", "Erè: " + ((e && e.code) || "?"), true));
+    if (!navigator.onLine) setMsg("ps_msg", "Sove (ap voye lè entènèt la tounen).", false); return;
+  }
+  if (tg.closest("[data-notif]")) { try { Notification.requestPermission().then((p) => setMsg("ps_msg", p === "granted" ? "Notifikasyon aktive (li mache lè app la ouvè oswa nan background)." : "Notifikasyon pa aktive.", p !== "granted")); } catch (e) { setMsg("ps_msg", "Telefòn sa a pa sipòte notifikasyon.", true); } return; }
   if ((el = tg.closest("[data-refpaid]"))) {
     const uid = el.getAttribute("data-refpaid"), uu = state.users.filter((x) => x.id === uid)[0] || {};
     updateDoc(doc(db, "users", uid), { refPaid: (uu.refPaid || 0) + REF_GOAL, claimAt: null }).catch(() => {}); return;
@@ -1738,6 +2084,17 @@ document.addEventListener("change", (e) => {
   if (e.target.id === "citySel" && e.target.value) { setCity(e.target.value); state.locMsg = ""; render(); }
   if (e.target.id === "lc_dep" && e.target.value) { setCity(e.target.value); state.locMsg = ""; render(); }
   if (e.target.id === "lc_com" && e.target.value && state.pos.id) { setCommunePos(state.pos.id, e.target.value); state.locMsg = ""; render(); }
+  if (state.mk && e.target.dataset) {
+    const d = e.target.dataset, m = state.mk;
+    if (d.mkfs) { m.f[d.mkfs] = e.target.value; if (d.mkfs === "dep") m.f.commune = ""; renderMk(); }
+    if (d.mkrs) { m.rq[d.mkrs] = e.target.value; if (d.mkrs === "dep") m.rq.commune = ""; renderMk(); }
+    if (d.mkdep) { m.dep = e.target.value; renderMk(); }
+  }
+  if (e.target.id === "mk_ph" && state.mk && e.target.files) {
+    const files = Array.prototype.slice.call(e.target.files, 0, 5 - state.mk.f.photos.length), m = state.mk;
+    let i = 0; const next = () => { if (i >= files.length) { renderMk(); return; } fileShrink(files[i++], 800, 0.72, 110000, (d) => { if (d && m.f.photos.length < 5) m.f.photos.push(d); next(); }); }; next();
+  }
+  if (e.target.id === "rq_ph" && state.mk && e.target.files && e.target.files[0]) fileShrink(e.target.files[0], 800, 0.72, 110000, (d) => { state.mk.rq.photo = d; renderMk(); });
   if (e.target.id === "f_dep") fillCommune(e.target.value);
   if (e.target.id === "o_dep") fillOsmCom(e.target.value);
   if (e.target.dataset && e.target.dataset.osmcat && state.osm) { state.osm.on[e.target.dataset.osmcat] = e.target.checked; renderOsm(); }
@@ -1749,6 +2106,7 @@ document.addEventListener("change", (e) => {
 document.addEventListener("input", (e) => {
   if (e.target.id === "q") { state.q = e.target.value; render(); queueLiveSearch(); }
   if (e.target.dataset && e.target.dataset.rf) state.refUi[e.target.dataset.rf] = e.target.value;
+  if (state.mk && e.target.dataset) { const d = e.target.dataset; if (d.mkf) state.mk.f[d.mkf] = e.target.value; if (d.mkr) state.mk.rq[d.mkr] = e.target.value; if (d.mkt) state.mk.t[d.mkt] = e.target.value; }
   if (e.target.dataset && e.target.dataset.fb === "text" && state.fb) state.fb.text = e.target.value;
   if (e.target.dataset && e.target.dataset.reg && e.target.tagName === "INPUT" && state.reg) state.reg[e.target.dataset.reg] = e.target.value;
   if (e.target.id === "lq") {
