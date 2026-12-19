@@ -1,6 +1,6 @@
 // Dam's Guide: kache fichye yo pou app la mache san entènèt.
 // Li eseye entènèt la anvan (pou nouvèl vèsyon parèt vit), epi li itilize kopi sou telefòn lan si pa gen entènèt.
-var CACHE = "dams-guide-v96";
+var CACHE = "dams-guide-v97";
 var TILES = "dams-tiles";
 var FILES = ["./", "./index.html", "./manifest.webmanifest", "./app.js", "./icon-192.png"];
 
@@ -18,6 +18,7 @@ self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET") return;
   var u = e.request.url;
   if (u.indexOf("/cdn-cgi/") !== -1) return;
+  if (u.indexOf("wikimedia.org") !== -1 || u.indexOf("wikipedia.org") !== -1) return;
   if (u.indexOf("nominatim.openstreetmap.org") !== -1 || u.indexOf("routing.openstreetmap.de") !== -1 || u.indexOf("router.project-osrm.org") !== -1) return;
   if (u.indexOf("tile.openstreetmap.org") !== -1) {
     e.respondWith(caches.open(TILES).then(function (c) {
