@@ -1,0 +1,34 @@
+name: Export places JSON
+on:
+  schedule:
+    - cron: "0 7 * * *"   # chak jou 2è maten (lè Ayiti)
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "1 = rebati tout fichye yo (li tout kote yo)"
+        default: "0"
+permissions:
+  contents: write
+concurrency:
+  group: export-places
+  cancel-in-progress: false
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save --no-package-lock firebase-admin@12
+      - name: Export
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FULL: ${{ github.event.inputs.full }}
+        run: node scripts/export-places.mjs
+      - name: Commit
+        run: |
+          git config user.name "dams-guide-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || (git commit -m "data: mizajou kote yo" && git push)
