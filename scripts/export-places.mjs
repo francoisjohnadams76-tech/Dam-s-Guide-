@@ -28,6 +28,7 @@ export function toPlace(id, data) {
 const ms = (x) => (typeof x === "number" ? x : 0);
 export const maxT = (p) => Math.max(0, ms(p.updatedAt), ms(p.createdAt));
 
+const MAX_BYTES = Number(process.env.MAX_FILE_BYTES || 20e6); // Cloudflare Pages: 25 MB max pa fichye
 export async function run(db, dir, opts = {}) {
   fs.mkdirSync(dir, { recursive: true });
   const stF = path.join(dir, "_state.json");
@@ -39,6 +40,7 @@ export async function run(db, dir, opts = {}) {
   const dn = dd.n || 0, dl = dd.l || [];
   if (!full && st.dn != null && dn - st.dn > dl.length) full = true;
 
+  const big = new Set(full ? [] : st.big || []);
   const all = new Map();
   if (!full) {
     for (const f of fs.readdirSync(dir)) {
@@ -56,7 +58,7 @@ export async function run(db, dir, opts = {}) {
   }
 
   const by = {};
-  for (const p of all.values()) (by[ccOf(p.dep)] = by[ccOf(p.dep)] || []).push(p);
+  for (const p of all.values()) { const c = ccOf(p.dep); if (big.has(c)) continue; (by[c] = by[c] || []).push(p); }
   let changed = 0, tAll = st.t || 0;
   const present = new Set();
   for (const cc of Object.keys(by)) {
@@ -66,6 +68,7 @@ export async function run(db, dir, opts = {}) {
     const file = path.join(dir, "places-" + cc + ".json");
     present.add(path.basename(file));
     const body = JSON.stringify({ v: 1, cc, t, dn, p: arr });
+    if (body.length > MAX_BYTES) { big.add(cc); continue; }
     let old = "";
     try { old = fs.readFileSync(file, "utf8"); } catch {}
     if (old !== body) { fs.writeFileSync(file, body); changed++; }
@@ -73,8 +76,9 @@ export async function run(db, dir, opts = {}) {
   for (const f of fs.readdirSync(dir)) {
     if (/^places-[a-z]{2}\.json$/.test(f) && !present.has(f)) { fs.unlinkSync(path.join(dir, f)); changed++; }
   }
-  fs.writeFileSync(stF, JSON.stringify({ t: tAll, dn, at: Date.now() }));
-  return { full, total: all.size, countries: Object.keys(by).length, changed };
+  for (const c of big) { try { fs.unlinkSync(path.join(dir, "places-" + c + ".json")); changed++; } catch {} }
+  fs.writeFileSync(stF, JSON.stringify({ t: tAll, dn, big: [...big].sort(), at: Date.now() }));
+  return { full, total: all.size, countries: Object.keys(by).length, big: [...big].sort(), changed };
 }
 
 if (process.argv[1] && process.argv[1].endsWith("export-places.mjs") && process.env.FIREBASE_SERVICE_ACCOUNT) {
